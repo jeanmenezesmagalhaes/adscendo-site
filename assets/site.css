@@ -314,6 +314,10 @@ section.band { padding: clamp(88px, 13vw, 160px) 0; }
 .proj .cta { position: relative; z-index: 1; }
 .proj .browser { transition: transform .6s var(--ease); }
 .proj:hover .browser { transform: translateY(-4px); }
+/* A card that shows the site and the app together (cardDuo in content.mjs): the phone overlaps the browser's corner. */
+.proj .duo--card { margin: 0; padding-right: clamp(28px, 7%, 64px); padding-bottom: clamp(20px, 5%, 40px); }
+.proj .duo--card .phone { width: clamp(96px, 27%, 190px); transition: transform .6s var(--ease); }
+.proj:hover .duo--card .phone { transform: translateY(-8px); }
 @media (max-width: 820px) {
   .proj { grid-template-columns: 1fr; }
   .proj .media { order: -1; }

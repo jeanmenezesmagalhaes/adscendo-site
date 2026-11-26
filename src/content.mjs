@@ -113,10 +113,11 @@ export const workPage = {
   // pic: "phone" uses the project's phone screenshot (tall tiles), "wide" its computer one.
   tiles: {
     prospector: { size: "xl", pic: "wide", en: "Finds customers with AI", pt: "Encontra clientes com IA" },
-    "minha-companhia": { size: "sq", pic: "phone", en: "Care for older parents", pt: "Cuidado para os pais" },
+    tom: { size: "tall", pic: "phone", en: "Travel insurance by chat", pt: "Seguro viagem por conversa" },
+    "minha-companhia": { size: "tall", pic: "phone", en: "Care for older parents", pt: "Cuidado para os pais" },
     sidemed: { size: "tall", pic: "phone", en: "Global health passport", pt: "Passaporte de saúde global" },
-    adscendo: { size: "sq", pic: "wide", en: "The studio", pt: "O estúdio" },
-    blip: { size: "sq", pic: "phone", en: "AI job search", pt: "Busca de vagas com IA" },
+    adscendo: { size: "full", pic: "wide", en: "The studio", pt: "O estúdio" },
+    blip: { size: "tall", pic: "phone", en: "AI job search", pt: "Busca de vagas com IA" },
     orbit: { size: "full", pic: "wide", en: "AI productivity app", pt: "App de produtividade com IA" },
   },
 };
@@ -1222,7 +1223,7 @@ export const servicePages = {
   },
   apps: {
     hero: "sidemed",
-    work: ["sidemed", "prospector", "orbit", "blip", "minha-companhia"],
+    work: ["tom", "sidemed", "prospector", "orbit", "blip", "minha-companhia"],
     prices: false,
     serviceType: "Mobile and web app development",
     en: {
@@ -1497,7 +1498,8 @@ export const privacy = {
 export const timeline = [
   { en: ["2026", "We create Sidemed, a health passport now used in 17 countries."], pt: ["2026", "Criamos a Sidemed, um passaporte de saúde hoje usado em 17 países."], slug: "sidemed" },
   { en: ["October", "We launch Minha companhia, helping families across Brazil find trusted help for their parents."], pt: ["Outubro", "Lançamos a Minha companhia, que ajuda famílias do Brasil todo a encontrar apoio de confiança para os pais."], slug: "minha-companhia" },
-  { en: ["October", "Adscendo opens its doors, with Prospector as its first product."], pt: ["Outubro", "A Adscendo abre as portas, com o Prospector como primeiro produto."], slug: "prospector", now: true },
+  { en: ["October", "Adscendo opens its doors, with Prospector as its first product."], pt: ["Outubro", "A Adscendo abre as portas, com o Prospector como primeiro produto."], slug: "prospector" },
+  { en: ["November", "We design and build Tom, travel insurance you buy in a conversation."], pt: ["Novembro", "Desenhamos e construímos o Tom, um seguro viagem que se compra conversando."], slug: "tom", now: true },
 ];
 
 const img = (src, w, h) => ({ src: `/assets/work/${src}`, w, h });
@@ -1608,9 +1610,128 @@ export const projects = [
     },
   },
   {
+    slug: "tom",
+    tint: "#f4e6ea", // card hover tone on the home page: a light rosé of Tom's wine #8e3b4f
+    cursor: ["#8e3b4f", "#ffffff"], // pointer over the work: Tom's one color
+    cardDuo: true, // the home card shows the site and the app together
+    cta: "seeIt",
+    url: "https://falacomotom.com.br/",
+    host: "falacomotom.com.br",
+    cover: img("tom/home.webp", 1600, 1000),
+    coverPhone: img("tom/app-m.webp", 780, 1599),
+    phoneBar: "#fff",
+    en: {
+      name: "Tom",
+      kind: "Insurance",
+      tagline: "A Brazilian travel insurance app that talks like a person.",
+      seoTitle: "Tom: travel insurance you buy in a conversation | Adscendo",
+      summary: "Travel insurance you buy by chatting: what it covers, what it doesn't and the price, all on one screen.",
+      description: "How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026.",
+      facts: [["What we did", "Brand, app, site and systems"], ["When", "November 2026"], ["Platform", "iPhone and web"], ["Status", "Waitlist open, App Store soon"]],
+      chapters: [
+        {
+          h: "Insurance spoke like a contract.",
+          p: [
+            "Fine print, legal jargon and a little fear of reading to the end. Tom is a Brazilian app where you buy travel insurance in a conversation, and everything stays in the app.",
+          ],
+          fig: { kind: "browser", img: img("tom/como-funciona.webp", 1600, 1000), cap: "What it covers, what it doesn't and what it costs, on one screen." },
+        },
+        {
+          h: "A quote is a chat.",
+          p: [
+            "No form. Tom, an AI agent, asks where you're going and who's going with you, then shows the options side by side. Before you pay, it lists what's covered and, just as clearly, what isn't.",
+            "You pay in the app with Pix, a card in up to 10 interest-free installments, Apple Pay or NuPay. Partner insurers issue the policy.",
+          ],
+          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Three options for 15 days in Italy, then a last check before paying. Sample data." },
+        },
+        {
+          h: "A name with a tune.",
+          p: [
+            "The name comes from Tom Jobim, who made Brazilian music sound simple without losing its sophistication. <em>Tom</em> also means tone in Portuguese: the idea was to change the tone of travel insurance.",
+            "One color, a wine rosé, with no gradients or shadows. The “o” in the wordmark is a speech bubble.",
+          ],
+          fig: { kind: "browser", img: img("tom/menos-burocracia.webp", 1600, 1000), cap: "Traditional insurance next to how Tom says it." },
+        },
+        {
+          h: "Help on the other side.",
+          p: [
+            "Get sick abroad and the app shows the doctor a health summary in English or Spanish, with allergies first, shared only with your permission.",
+          ],
+          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "The summary a doctor abroad reads, and the site on a phone. Sample data." },
+        },
+        {
+          h: "It grows by invitation.",
+          p: ["Tom opens by invitation. Each person who joins through your link moves you up the waitlist, and travel agencies sell it with their own portal and commission. We built every piece:"],
+          list: [
+            ["iPhone app", "The conversation, payment and the policy, in one place."],
+            ["Server", "Quotes, payments and the waitlist."],
+            ["Agency portal", "Agencies quote and follow their sales."],
+            ["Back office", "The team's own tool, for support and partners."],
+            ["Site and brand", "falacomotom.com.br, the logo and the brand manual."],
+          ],
+          fig: { kind: "browser", img: img("tom/agencias.webp", 1600, 1000), cap: "The section for travel agencies, with its own sign-up." },
+        },
+      ],
+    },
+    pt: {
+      name: "Tom",
+      kind: "Seguros",
+      tagline: "Um app brasileiro de seguro viagem que fala como gente.",
+      seoTitle: "Tom: seguro viagem que se compra conversando | Adscendo",
+      summary: "Seguro viagem que você compra conversando: o que cobre, o que não cobre e quanto custa, na mesma tela.",
+      description: "Como o Tom, um app brasileiro de seguro viagem com agente de IA, site, portal das agências e marca própria, foi desenhado e construído em novembro de 2026.",
+      facts: [["O que fizemos", "Marca, app, site e sistemas"], ["Quando", "Novembro de 2026"], ["Plataforma", "iPhone e web"], ["Status", "Lista de espera aberta, App Store em breve"]],
+      chapters: [
+        {
+          h: "Seguro sempre falou como contrato.",
+          p: [
+            "Letra miúda, juridiquês e um pouco de medo de ler até o fim. O Tom é um app brasileiro onde você compra seguro viagem numa conversa, e tudo fica no app.",
+          ],
+          fig: { kind: "browser", img: img("tom/como-funciona.webp", 1600, 1000), cap: "O que cobre, o que não cobre e quanto custa, na mesma tela." },
+        },
+        {
+          h: "A cotação é uma conversa.",
+          p: [
+            "Sem formulário. O Tom, um agente de IA, pergunta para onde você vai e quem vai junto, e mostra as opções lado a lado. Antes de pagar, ele lista o que cobre e, com a mesma clareza, o que não cobre.",
+            "O pagamento é no app, com Pix, cartão em até 10x sem juros, Apple Pay ou NuPay. Seguradoras parceiras emitem o seguro.",
+          ],
+          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Três opções para 15 dias na Itália, e a conferência antes de pagar. Dados de exemplo." },
+        },
+        {
+          h: "Um nome com música.",
+          p: [
+            "O nome vem de Tom Jobim, que fez a música brasileira soar simples sem deixar de ser sofisticada. E tom é o jeito de dizer as coisas: a ideia foi subir o tom do seguro viagem.",
+            "Uma cor só, um bordô rosado, sem gradiente nem sombra. O “o” do logo é um balão de conversa.",
+          ],
+          fig: { kind: "browser", img: img("tom/menos-burocracia.webp", 1600, 1000), cap: "O seguro tradicional ao lado do jeito do Tom de dizer." },
+        },
+        {
+          h: "Gente do outro lado.",
+          p: [
+            "Passou mal lá fora? O app mostra ao médico um resumo de saúde em inglês ou espanhol, com as alergias primeiro, compartilhado só com a sua autorização.",
+          ],
+          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "O resumo que o médico lá fora lê, e o site no celular. Dados de exemplo." },
+        },
+        {
+          h: "Cresce por convite.",
+          p: ["O Tom abre por convite. Cada pessoa que entra pelo seu link faz você subir na fila, e as agências de viagem vendem com portal e comissão próprios. Construímos cada parte:"],
+          list: [
+            ["App para iPhone", "A conversa, o pagamento e o seguro, num lugar só."],
+            ["Servidor", "Cotações, pagamentos e a fila."],
+            ["Portal das agências", "A agência cota e acompanha as vendas."],
+            ["Back-office", "A ferramenta do time, para atendimento e parceiros."],
+            ["Site e marca", "falacomotom.com.br, o logo e o manual da marca."],
+          ],
+          fig: { kind: "browser", img: img("tom/agencias.webp", 1600, 1000), cap: "A seção para agências de viagem, com cadastro próprio." },
+        },
+      ],
+    },
+  },
+  {
     slug: "minha-companhia",
     tint: "#e5efe8", // card hover tone on the home page
     cursor: ["#f18eb2", "#0f281f"], // pointer over the work: the site's pink, its dark green on top
+    inWork: false, // on the work page, not on the home or the menu (Tom took its place on 2026-11-23)
     cta: "seeIt",
     url: "https://minhacompanhia.com.br/",
     host: "minhacompanhia.com.br",

@@ -285,7 +285,7 @@ const projCard = (p, lang, { cta = false } = {}) => {
   const btn = cta && p.cta ? `<a class="btn btn--sm cta" href="${p.ctaUrl || p.url}" target="_blank" rel="noopener">${t[p.cta]}${icon("out")}</a>` : "";
   return `<li class="proj"${p.tint ? ` style="--tint:${p.tint}"` : ""}${cursorTo(p)}>
         <div class="text"><p class="eyebrow">${d.kind}</p><h3>${d.name}</h3><p>${d.summary}</p><div class="proj-actions"><a class="link stretch" href="${casePath(lang, p.slug)}">${t.readStory}${icon("arrow")}</a>${btn}</div></div>
-        <div class="media">${shot(p, lang, d.name)}</div>
+        <div class="media">${p.cardDuo ? `<div class="duo duo--card">${shot(p, lang, `${d.name}, site`)}${phone(coverPhone(p, lang), `${d.name}, app`, false, p.phoneBar)}</div>` : shot(p, lang, d.name)}</div>
       </li>`;
 };
 const duo = (p, lang, eager) => {

@@ -8,9 +8,9 @@
 
 /* ---------- light and dark, in step with the city ---------- */
 /* Text color fades on the page and on the parts that set their own; everything else inherits it, frame by frame. */
-/* The sky stays bright for the first part of nightfall and brightens early at dawn, so the text waits for the dark only. */
-.theme-turn { --turn: .45s ease 1.15s; }
-.theme-turn[data-turn="day"] { --turn: .45s ease .55s; }
+/* The words turn together with the veil behind them, so they are readable through the whole dusk and dawn. */
+.theme-turn { --turn: .4s ease .4s; }
+.theme-turn[data-turn="day"] { --turn: .4s ease .3s; }
 .theme-turn .home, .theme-turn .home * { transition: background-color var(--turn) !important; }
 .theme-turn .home, .theme-turn .home :is(.nav, .nav ul, .btn, .lang, .theme, .lede, .say, .link, .area-tabs button, .area-text p, .sample, .sample *, .made-foot span, .channels a span, .outro) { transition: background-color var(--turn), color var(--turn) !important; }
 
@@ -22,26 +22,34 @@
 .nav--clear .lang, .nav--clear .theme, .nav--clear .burger { background: light-dark(rgba(255,255,255,.7), rgba(40,44,60,.7)); }
 .city-hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; margin-top: -52px; overflow: hidden; background: light-dark(#bcd9f2, #070b1c); }
 .city, .city canvas, .city video, .city-still, .city-still img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.city canvas, .city video, .city-still img { object-fit: cover; object-position: 72% 100%; }
+/* The film is taller than the screen, so the skyline sits below the words at any window height. */
+.city { bottom: auto; height: 122%; }
+.city canvas, .city video, .city-still img { object-fit: cover; object-position: 72% 0; }
 .city video { opacity: 0; transition: opacity .6s ease; }
 .city video.on { opacity: 1; z-index: 1; transition-duration: .45s; }
 .city canvas { z-index: 2; opacity: 0; }
 .city canvas.on { opacity: 1; transition: opacity .8s ease .4s; }
 /* A veil of daylight behind the words, so dark clouds never pass under dark text. */
 .city::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(100deg, rgba(240,246,252,.78), rgba(240,246,252,.5) 34%, rgba(240,246,252,0) 62%); mask-image: linear-gradient(#000 36%, transparent 58%); transition: opacity .8s ease; pointer-events: none; }
+/* At night the same veil is dark: distant lights never compete with the words. */
+.city::before { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(100deg, rgba(10,14,38,.66), rgba(10,14,38,.64) 56%, rgba(10,14,38,0) 80%); mask-image: linear-gradient(#000 48%, transparent 62%); opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+.theme-turn .city::before, .theme-turn .city::after { transition: opacity .5s ease .35s; }
+.theme-turn[data-turn="day"] .city::before, .theme-turn[data-turn="day"] .city::after { transition: opacity .5s ease .25s; }
 /* The still pictures wait under the films, and stay when nothing plays. */
 .city-still--night { display: none; }
 :root[data-theme="dark"] .city-still--night { display: block; }
 :root[data-theme="dark"] .city-still--day { display: none; }
 :root[data-theme="dark"] .city::after { opacity: 0; }
+:root[data-theme="dark"] .city::before { opacity: 1; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .city-still--night { display: block; }
   :root:not([data-theme="light"]) .city-still--day { display: none; }
   :root:not([data-theme="light"]) .city::after { opacity: 0; }
+  :root:not([data-theme="light"]) .city::before { opacity: 1; }
 }
-.city-hero .wrap { position: relative; z-index: 3; padding-top: clamp(104px, 17vh, 190px); }
-.city-hero h1 { font-size: clamp(42px, 7.2vw, 112px); line-height: .98; letter-spacing: -0.05em; }
-.city-sub { margin-top: 28px; max-width: 58ch; text-wrap: pretty; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.36; letter-spacing: -0.02em; }
+.city-hero .wrap { position: relative; z-index: 3; padding-top: clamp(88px, 13vh, 170px); }
+.city-hero h1 { font-size: clamp(42px, min(7.2vw, 12.4vh), 112px); line-height: .98; letter-spacing: -0.05em; }
+.city-sub { margin-top: 24px; max-width: 54ch; text-wrap: balance; font-weight: 500; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.36; letter-spacing: -0.015em; }
 .city-hero .actions-row { margin-top: 32px; align-items: center; }
 .city-hero .wrap > * { animation: rise 1s var(--ease) both; }
 .city-hero .city-sub { animation-delay: .08s; }

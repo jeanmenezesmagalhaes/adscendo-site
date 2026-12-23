@@ -901,6 +901,7 @@ export const aiGuides = {
     },
   },
   agents: {
+    service: "AI agent development",
     published: "2026-11-11", modified: "2026-12-22",
     en: {
       slug: "ai-agents",

@@ -6,7 +6,8 @@
 // Worked out from the source: 1.7x is 40% less time (1 / 0.6); 1.6x is 18.9% / 11.6%; 1.5x is a 55% rise, rounded down.
 // The article is a blog post with one argument, not a list of figures (user decision, 2026-12-23): companies that apply AI
 // get ahead, and AI goes far beyond asking a chat. In `sections`, a string is a paragraph, { id, t } one with an anchor,
-// an array a list. Each study is quoted with its source linked in the sentence.
+// an array a list, { chart } a chart (build.mjs, `chart`) that repeats the paragraph above it: `h` says the finding, `p` what
+// is counted, `rows` are [label, value, what is written, 1 = with AI]. Each study is quoted with its source linked.
 const src = {
   bis: "https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf",
   census: "https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf",
@@ -29,7 +30,17 @@ export const studies = {
     description: "Why companies that apply AI produce more with the same team, and why AI goes far beyond asking ChatGPT questions. With studies from MIT, Stanford and Harvard.",
     h1: ["Companies with AI", "get ahead."],
     lede: "They get more done with the same team. And they use AI for much more than asking questions.",
-    by: "By Jean Menezes, founder of Adscendo. December 23, 2026.",
+    date: "December 23, 2026", by: "Written by Jean Menezes, founder of Adscendo.", dated: "Published on December 23, 2026.",
+    source: "Source", sourcesTitle: "Sources",
+    sources: [
+      ["Study finds ChatGPT boosts worker productivity for some writing tasks", "MIT News and Science, 2023", src.writing],
+      ["Human + AI in Accounting: Early Evidence from the Field", "Stanford and MIT, 2025", src.accounting],
+      ["The Uneven Impact of Generative AI on Entrepreneurial Performance", "Harvard and Berkeley, 2026 version", src.kenya],
+      ["AI Adoption and Firm Size: Employment Effects in Monthly Administrative Data", "Danmarks Nationalbank, 2026", src.team],
+      ["AI adoption, productivity and employment: evidence from European firms", "Bank for International Settlements, 2026", src.bis],
+      ["Mapping AI into Production: A Field Experiment on Firm Performance", "INSEAD and Harvard, 2026", src.startups],
+      ["The Microstructure of AI Diffusion", "US Census Bureau, 2026", src.census],
+    ],
     coverAlt: "São Paulo at night, seen from above, with office windows lit",
     numbersTitle: "How much AI multiplies.",
     numbers: [
@@ -46,7 +57,9 @@ export const studies = {
     sections: [
       { h: "More work, same team", p: [
         { id: "output", t: `In ${a(src.writing, "an MIT experiment")}, 453 professionals wrote everyday work texts, such as short reports and delicate emails. Those who used AI took 40% less time, and quality went up 18%. Put simply: in the time it takes to write 10, almost 17 get done.` },
+        { chart: "units", h: "In the time of 10 texts, almost 17", p: "Work texts finished in the same time", rows: [["Without AI", 10, "10"], ["With AI", 16.7, "almost 17", 1]], src: ["MIT, 2023", src.writing], note: "Worked out from the 40% cut in time." },
         { id: "clients", t: `With accountants, it happened inside real companies. Researchers from ${a(src.accounting, "Stanford and MIT")} looked at 79 small and mid-size firms. Accountants using AI supported 55% more clients a week and closed the month 7.5 days sooner. Part of the time that went into data entry went to clients instead.` },
+        { chart: "bars", h: "Same week, 55% more clients", p: "Clients each accountant supports in a week", rows: [["Without AI", 100, ""], ["With AI", 155, "+55%", 1]], src: ["Stanford and MIT, 2025", src.accounting] },
       ] },
       { h: "AI goes far beyond ChatGPT", p: [
         "Say AI and most people think of ChatGPT: you ask, it answers. That helps. But someone still has to open the screen, ask, copy the answer and do the rest of the work.",
@@ -62,11 +75,14 @@ export const studies = {
       ] },
       { h: "Growing without hiring as fast", p: [
         { id: "team", t: `Denmark's central bank followed ${a(src.team, "companies with fewer than 100 people")}. Those that adopted AI started hiring less, with no wave of layoffs. In the study's example, a company of 50 people was on its way to 60 and got to 53. The authors don't claim AI was the cause, but the pattern is worth noting: the company keeps growing, and the team grows less.` },
+        { chart: "lines", h: "The company grows, the team grows less", p: "People in a company that started with 50", from: ["January 2023", 50, "50"], to: ["Late 2025", [["At the old pace", 60, "60"], ["With AI", 53, "53", 1]]], src: ["Danmarks Nationalbank, 2026", src.team], note: "The study's own example. The lines join its first and last figures." },
       ] },
       { h: "Knowing where to use it makes the difference", p: [
         `Buying a tool and waiting for results pays off little. Across ${a(src.bis, "more than 12,000 companies")} in Europe and the US, the average productivity gain was 4%.`,
         { id: "revenue", t: `The leap comes from knowing where to put AI. ${a(src.startups, "INSEAD and Harvard")} gave AI and training to 515 startups. Only part of them also saw how other companies had reorganized their work around it. That group made 1.9 times the revenue of the other one.` },
+        { chart: "bars", h: "AI in the right place almost doubled revenue", p: "Revenue of startups that all had AI and training", rows: [["Weren't shown where to use it", 100, ""], ["Saw where to use it", 190, "1.9x", 1]], src: ["INSEAD and Harvard, 2026", src.startups] },
         { id: "sales", t: `The difference shows up in sales too. When the ${a(src.census, "US Census Bureau")} asked companies how they were doing, 19 in every 100 that use AI said sales had gone up. Among those that don't, 12. That alone doesn't prove AI was the cause, but there are more companies growing on the side that uses it.` },
+        { chart: "dots", h: "More companies growing among those that use AI", p: "Out of every 100 companies, how many said sales went up", rows: [["Without AI", 12, "12"], ["With AI", 19, "19", 1]], src: ["US Census Bureau, 2026", src.census] },
       ] },
       { h: "Where to start", p: [
         "Pick one task that repeats every day, takes hours from your team and has clear rules. Start with it. Measure how long it takes today and how long it takes afterwards. Then move on to the next one.",
@@ -83,7 +99,18 @@ export const studies = {
     description: "Por que empresas que aplicam IA produzem mais com a mesma equipe, e por que a IA vai muito além de fazer perguntas ao ChatGPT. Com estudos do MIT, de Stanford e de Harvard.",
     h1: ["Empresas com IA", "saem na frente."],
     lede: "Elas produzem mais com a mesma equipe. E usam a IA para muito mais do que fazer perguntas.",
-    by: "Por Jean Menezes, fundador da Adscendo. 23 de dezembro de 2026.",
+    date: "23 de dezembro de 2026", by: "Escrito por Jean Menezes, fundador da Adscendo.", dated: "Publicado em 23 de dezembro de 2026.",
+    source: "Fonte", sourcesTitle: "Fontes",
+    sources: [
+      ["Study finds ChatGPT boosts worker productivity for some writing tasks", "MIT News e Science, 2023", src.writing],
+      ["Human + AI in Accounting: Early Evidence from the Field", "Stanford e MIT, 2025", src.accounting],
+      ["The Uneven Impact of Generative AI on Entrepreneurial Performance", "Harvard e Berkeley, versão de 2026", src.kenya],
+      ["AI Adoption and Firm Size: Employment Effects in Monthly Administrative Data", "Banco Central da Dinamarca, 2026", src.team],
+      ["AI adoption, productivity and employment: evidence from European firms", "Banco de Compensações Internacionais (BIS), 2026", src.bis],
+      ["Mapping AI into Production: A Field Experiment on Firm Performance", "INSEAD e Harvard, 2026", src.startups],
+      ["The Microstructure of AI Diffusion", "Censo dos EUA, 2026", src.census],
+      ["TIC Empresas 2025", "Cetic.br, 2025", src.brazil],
+    ],
     coverAlt: "São Paulo à noite, vista do alto, com janelas de escritórios acesas",
     numbersTitle: "Quanto a IA multiplica.",
     numbers: [
@@ -100,7 +127,9 @@ export const studies = {
     sections: [
       { h: "Mais trabalho, a mesma equipe", p: [
         { id: "producao", t: `Em ${a(src.writing, "um experimento do MIT")}, 453 profissionais escreveram textos comuns de trabalho, como relatórios curtos e emails delicados. Quem usou IA levou 40% menos tempo, e a qualidade subiu 18%. Traduzindo: no tempo de escrever 10, saem quase 17.` },
+        { chart: "units", h: "No tempo de 10 textos, saem quase 17", p: "Textos de trabalho prontos no mesmo tempo", rows: [["Sem IA", 10, "10"], ["Com IA", 16.7, "quase 17", 1]], src: ["MIT, 2023", src.writing], note: "Cálculo a partir dos 40% de tempo a menos." },
         { id: "clientes", t: `Com contadores, aconteceu dentro de empresas de verdade. Pesquisadores de ${a(src.accounting, "Stanford e do MIT")} olharam para 79 pequenas e médias empresas. Os contadores que usavam IA atendiam 55% mais clientes por semana e fechavam o mês 7,5 dias antes. Parte do tempo que ia para a digitação passou a ir para o cliente.` },
+        { chart: "bars", h: "Na mesma semana, 55% mais clientes", p: "Clientes que cada contador atende por semana", rows: [["Sem IA", 100, ""], ["Com IA", 155, "+55%", 1]], src: ["Stanford e MIT, 2025", src.accounting] },
       ] },
       { h: "A IA vai muito além do ChatGPT", p: [
         "Quando se fala em IA, quase todo mundo pensa no ChatGPT: você pergunta, ele responde. Isso ajuda. Mas alguém ainda precisa abrir a tela, perguntar, copiar a resposta e fazer o resto do trabalho.",
@@ -116,14 +145,18 @@ export const studies = {
       ] },
       { h: "Crescer sem contratar no mesmo ritmo", p: [
         { id: "equipe", t: `O Banco Central da Dinamarca acompanhou ${a(src.team, "empresas com menos de 100 pessoas")}. As que adotaram IA passaram a contratar menos, sem onda de demissões. No exemplo do estudo, uma empresa de 50 pessoas caminhava para ter 60 e chegou a 53. Os autores não afirmam que a IA foi a causa, mas o padrão chama a atenção: a empresa continua crescendo, e a equipe cresce menos.` },
+        { chart: "lines", h: "A empresa cresce, a equipe cresce menos", p: "Pessoas em uma empresa que começou com 50", from: ["Janeiro de 2023", 50, "50"], to: ["Fim de 2025", [["No ritmo de antes", 60, "60"], ["Com IA", 53, "53", 1]]], src: ["Banco Central da Dinamarca, 2026", src.team], note: "Exemplo do próprio estudo. As linhas ligam o primeiro e o último número." },
       ] },
       { h: "Saber onde usar faz a diferença", p: [
         `Comprar uma ferramenta e esperar o resultado rende pouco. Em ${a(src.bis, "mais de 12 mil empresas")} da Europa e dos EUA, o ganho médio de produtividade foi de 4%.`,
         { id: "faturamento", t: `O salto vem de saber onde colocar a IA. ${a(src.startups, "INSEAD e Harvard")} deram IA e treinamento a 515 startups. Só uma parte delas viu também como outras empresas tinham reorganizado o trabalho em volta da IA. Esse grupo faturou 1,9 vez o que o outro faturou.` },
+        { chart: "bars", h: "IA no lugar certo quase dobrou o faturamento", p: "Faturamento de startups que tinham IA e treinamento", rows: [["Não viram onde usar", 100, ""], ["Viram onde usar", 190, "1,9x", 1]], src: ["INSEAD e Harvard, 2026", src.startups] },
         { id: "vendas", t: `A diferença aparece nas vendas também. Quando o ${a(src.census, "Censo dos EUA")} perguntou às empresas como elas iam, 19 em cada 100 das que usam IA disseram que as vendas subiram. Entre as que não usam, 12. Só isso não prova que a IA foi a causa, mas há mais empresas crescendo do lado de quem usa.` },
+        { chart: "dots", h: "Mais empresas crescendo entre as que usam IA", p: "De cada 100 empresas, quantas disseram que as vendas subiram", rows: [["Sem IA", 12, "12"], ["Com IA", 19, "19", 1]], src: ["Censo dos EUA, 2026", src.census] },
       ] },
       { h: "No Brasil, dá tempo de sair na frente", p: [
         { id: "brasil", t: `Só ${a(src.brazil, "17% das empresas brasileiras")} com 10 pessoas ou mais usam IA. Entre as pequenas, são 15 em cada 100. Entre as grandes, metade. Se a sua empresa é pequena ou média, é provável que a maioria dos seus concorrentes ainda não tenha começado.` },
+        { chart: "cols", h: "Nas pequenas, poucas começaram", p: "Empresas brasileiras que usam IA, por tamanho", rows: [["Pequenas", 15, "15%"], ["Médias", 32, "32%"], ["Grandes", 50, "50%"]], src: ["Cetic.br, TIC Empresas 2025", src.brazil] },
       ] },
       { h: "Por onde começar", p: [
         "Escolha uma tarefa que se repete todo dia, toma horas da equipe e tem regras claras. Comece por ela. Meça quanto tempo leva hoje e quanto leva depois. Só então passe para a próxima.",

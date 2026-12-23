@@ -387,7 +387,9 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 
 ## The article
 
-`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. Title, text and picture share one width, 1080px (user decision, 2026-12-23: a narrow column makes the text look longer), with text at 18 to 24px, short paragraphs, headings of up to two lines, sources linked inside the sentences. No figures as large type, no bars: those belong to the home.
+`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. Title, text and picture share one width, 1080px (user decision, 2026-12-23: a narrow column makes the text look longer), with text at 18 to 24px, short paragraphs, headings of up to two lines, sources linked inside the sentences. The header has only the title, one sentence and the date; author and full source list close the page (user decision, 2026-12-23).
+
+**Charts (`.chart`).** After the paragraph with a study, a chart repeats it, newspaper style: the finding as title, what is counted, the drawing, the source with its year. One form per kind of data: units for work done, bars for a multiple, lines for a team over time, dots for "out of every 100", columns for company sizes. Gray is without AI, ink is with AI. Only numbers from the study; anything worked out says so beside the source.
 
 ## Pointer
 

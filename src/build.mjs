@@ -831,36 +831,62 @@ const guidePageHtml = (lang, key) => {
 ` + footer(lang, altPath);
 };
 
+// A chart of the article, newspaper style: the finding as its title, what is counted, the drawing, the source. HTML and CSS
+// only, except the two lines of "lines". The drawing is hidden from screen readers, which get the same data as a sentence.
+const chart = (c, d) => {
+  const rows = c.rows || c.to[1], max = Math.max(...rows.map(r => r[1])), on = r => r[3] ? " on" : "", range = n => [...Array(n).keys()];
+  const y = v => +(100 - (v - 46) / 16 * 100).toFixed(1); // "lines": 46 to 62 people from bottom to top
+  const draw = {
+    bars: () => rows.map(r => `<div class="c-row${on(r)}"><span>${r[0]}</span><div><i style="width:${+(r[1] / max * 76).toFixed(1)}%"></i><b>${r[2]}</b></div></div>`).join(""),
+    units: () => rows.map(r => `<div class="c-row${on(r)}"><span>${r[0]}: <b>${r[2]}</b></span><div class="c-units">${range(Math.ceil(r[1])).map(n => `<i${r[1] - n < 1 ? ` style="--part:${Math.round((r[1] - n) * 100)}%"` : ""}></i>`).join("")}</div></div>`).join(""),
+    dots: () => rows.map(r => `<div class="c-set${on(r)}"><div class="c-dots">${range(100).map(n => n < r[1] ? `<i class="full"></i>` : "<i></i>").join("")}</div><p><b>${r[2]}</b> ${r[0]}</p></div>`).join(""),
+    cols: () => rows.map(r => `<div class="c-col"><b>${r[2]}</b><i style="height:calc((100% - 84px) * ${+(r[1] / max).toFixed(3)})"></i><span>${r[0]}</span></div>`).join(""),
+    lines: () => `<div class="c-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${rows.map(r => `<path class="${r[3] ? "on" : ""}" d="M0 ${y(c.from[1])}L100 ${y(r[1])}"/>`).join("")}</svg><b class="c-start" style="top:${y(c.from[1])}%">${c.from[2]}</b>${rows.map(r => `<p class="c-end${on(r)}" style="top:${y(r[1])}%"><b>${r[2]}</b> ${r[0]}</p>`).join("")}</div><div class="c-x"><span>${c.from[0]}</span><span>${c.to[0]}</span></div>`,
+  }[c.chart]();
+  const said = c.chart === "lines" ? `${c.from[0]}: ${c.from[2]}. ${c.to[0]}: ${rows.map(r => `${r[0]}, ${r[2]}`).join("; ")}.` : `${rows.map(r => `${r[0]}: ${r[2] || "1x"}`).join("; ")}.`;
+  return `<figure class="chart">
+        <figcaption><b>${c.h}</b><span>${c.p}</span></figcaption>
+        <div class="c-draw c-draw--${c.chart}" aria-hidden="true">${draw}</div>
+        <p class="sr">${said}</p>
+        <p class="c-src">${d.source}: <a href="${c.src[1]}" target="_blank" rel="noopener">${c.src[0]}</a>.${c.note ? ` ${c.note}` : ""}</p>
+      </figure>`;
+};
+
 // The article on what studies show about companies with AI (studies.mjs): a blog post, one column, sources linked in the text.
 const studiesPageHtml = lang => {
   const d = studies[lang], path = studiesPath(lang), altPath = studiesPath(other(lang)), h1 = d.h1.join(" ");
   const image = { src: `/assets/og/studies${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
-  const org = { "@id": abs("/#org") }, cited = [...new Set(JSON.stringify([d.sections]).match(/https:[^"\\]+/g))], contactHref = sectionHref(lang, "contact");
+  const org = { "@id": abs("/#org") }, contactHref = sectionHref(lang, "contact");
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       orgStub(), siteStub(), founderStub(),
-      { "@type": "BlogPosting", "@id": abs(`${path}#article`), headline: h1, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: { "@type": "ImageObject", url: abs(image.src), width: image.w, height: image.h }, datePublished: studies.published, dateModified: studies.modified, author: { "@id": abs("/#jean") }, publisher: org, isPartOf: { "@id": abs("/#website") }, citation: cited },
+      { "@type": "BlogPosting", "@id": abs(`${path}#article`), headline: h1, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: { "@type": "ImageObject", url: abs(image.src), width: image.w, height: image.h }, datePublished: studies.published, dateModified: studies.modified, author: { "@id": abs("/#jean") }, publisher: org, isPartOf: { "@id": abs("/#website") }, citation: d.sources.map(([name, , url]) => ({ "@type": "CreativeWork", name, url })) },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Adscendo", item: abs(homePath(lang)) },
         { "@type": "ListItem", position: 2, name: d.name, item: abs(path) },
       ] },
     ],
   };
-  const part = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : x.id ? `<p id="${x.id}">${x.t}</p>` : `<p>${x}</p>`;
+  const part = x => x.chart ? chart(x, d) : Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : x.id ? `<p id="${x.id}">${x.t}</p>` : `<p>${x}</p>`;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath) + `
 <main id="main">
   <article class="post">
     <header class="post-head">
       <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
       <p class="lede">${d.lede}</p>
-      <p class="post-by">${d.by}</p>
+      <p class="post-date"><time datetime="${studies.published}">${d.date}</time></p>
     </header>
     <img class="post-cover" src="/assets/city/night.webp" alt="${d.coverAlt}" width="1920" height="1080">
     <div class="post-text">
       ${d.intro.map(part).join("\n      ")}
       ${d.sections.map(x => `<h2>${x.h}</h2>\n      ${x.p.map(part).join("\n      ")}`).join("\n      ")}
     </div>
+    <footer class="post-end">
+      <div class="post-by">${founderPhoto ? `<img src="${founderPhoto}" alt="" width="840" height="1050" loading="lazy">` : ""}<p><b>${d.by}</b> ${d.dated}</p></div>
+      <h2>${d.sourcesTitle}</h2>
+      <ul>${d.sources.map(([name, by, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a>. ${by}.</li>`).join("")}</ul>
+    </footer>
   </article>
 
   <section class="band band--black">

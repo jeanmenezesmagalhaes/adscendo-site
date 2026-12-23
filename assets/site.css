@@ -901,10 +901,10 @@ html.chat-open, html.chat-open body { overflow: hidden; }
 
 /* ---------- the article (/ai-studies): the text as wide as the picture ---------- */
 .post { padding: clamp(40px, 8vh, 88px) clamp(20px, 5vw, 48px) clamp(72px, 9vw, 120px); }
-.post-head, .post-text { max-width: 1080px; margin-inline: auto; }
+.post-head, .post-text, .post-end { max-width: 1080px; margin-inline: auto; }
 .post-head h1 { font-size: clamp(32px, 9.6vw, 96px); line-height: 1; letter-spacing: -0.05em; }
 .post-head .lede { max-width: none; font-size: clamp(21px, 2.5vw, 30px); }
-.post-by { margin-top: 24px; font-size: 16px; color: var(--muted); }
+.post-date { margin-top: 20px; font-size: 16px; color: var(--muted); }
 .post-cover { display: block; width: 100%; max-width: 1080px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; margin: clamp(36px, 5vw, 56px) auto clamp(40px, 6vw, 72px); border-radius: 20px; }
 .post-text { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.55; letter-spacing: -0.016em; }
 .post-text h2 { margin: 2em 0 .7em; font-size: clamp(27px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
@@ -915,3 +915,27 @@ html.chat-open, html.chat-open body { overflow: hidden; }
 @media (max-width: 560px) { .post-cover { aspect-ratio: 4 / 3; } }
 /* The text runs the full width here, so the floating button would cover it; the bar keeps the same action in view. */
 @media (min-width: 821px) { body:has(.post) .float-cta { display: none; } }
+.post-text figure + p, .post-text figure + figure { margin-top: 1.8em; }
+.post-end { margin-top: clamp(56px, 7vw, 96px); }
+.post-by { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; align-items: center; font-size: 18px; line-height: 1.45; color: var(--graphite); }
+.post-by img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--band); } .post-by b { font-weight: 600; color: var(--ink); }
+.post-end h2 { margin-top: 44px; font-size: 22px; letter-spacing: -0.02em; }
+.post-end ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; color: var(--graphite); } .post-end a { color: var(--ink); text-underline-offset: 3px; }
+/* Charts: gray is without AI, full ink is with AI, in every one. Words and numbers are always in ink. */
+.chart { --off: light-dark(#a3a3a9, #6b6b71); display: grid; grid-template: "cap draw" auto "src draw" 1fr / minmax(0, 4fr) minmax(0, 7fr); gap: 14px clamp(32px, 5vw, 72px); margin: clamp(28px, 3vw, 40px) 0 0; padding: clamp(24px, 3.4vw, 44px); border-radius: 20px; background: var(--band); line-height: 1.4; }
+.chart figcaption { grid-area: cap; display: grid; gap: 10px; align-content: start; } .chart figcaption b { color: var(--ink); font-size: clamp(22px, 2.1vw, 27px); font-weight: 600; line-height: 1.14; letter-spacing: -0.035em; text-wrap: balance; } .chart figcaption span { text-wrap: pretty; font-size: 17px; color: var(--graphite); }
+.c-src { grid-area: src; align-self: end; font-size: 15px; letter-spacing: 0; color: var(--graphite); } .post-text .c-src { margin: 0; }
+.c-draw { grid-area: draw; align-self: center; min-width: 0; font-size: 17px; } .c-draw b { font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; } .c-draw p { margin: 0; }
+.c-draw i { background: var(--off); } .c-draw .on i { background: var(--ink); }
+.c-row + .c-row { margin-top: 26px; } .c-row > div { margin-top: 8px; }
+.c-draw--bars .c-row > div { display: flex; align-items: center; gap: 14px; } .c-draw--bars i { flex: none; height: 52px; border-radius: 0 6px 6px 0; } .c-draw--bars b { font-size: clamp(24px, 2.4vw, 32px); }
+.c-units { display: grid; grid-template-columns: repeat(17, minmax(0, 1fr)); gap: clamp(3px, .6vw, 8px); } .c-units i { aspect-ratio: 3 / 4; border-radius: 3px; }
+.c-draw .c-units i[style] { background: linear-gradient(90deg, var(--ink) var(--part), transparent 0); }
+.c-draw--dots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 56px); } .c-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(3px, .5vw, 6px); } .c-dots i { aspect-ratio: 1; border-radius: 50%; }
+.c-draw .c-dots i:not(.full) { background: light-dark(#dcdce1, #38383c); } .c-draw .c-set:not(.on) .full { background: light-dark(#77777e, #a0a0a7); } .c-set p { margin-top: 14px; } .c-set b { margin-right: 4px; font-size: clamp(28px, 3vw, 38px); line-height: 1; }
+.c-draw--cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 40px); } .c-col { display: flex; flex-direction: column; justify-content: flex-end; height: 280px; } .c-col b { font-size: clamp(24px, 2.4vw, 32px); } .c-draw .c-col i { flex: none; margin: 8px 0 10px; border-radius: 6px 6px 0 0; background: var(--ink); min-height: 0; }
+.c-area { position: relative; height: 220px; margin: 16px clamp(112px, 15vw, 170px) 0 44px; } .c-area svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.c-area path { fill: none; stroke: var(--off); stroke-width: 3; stroke-dasharray: 7 7; vector-effect: non-scaling-stroke; } .c-area path.on { stroke: var(--ink); stroke-width: 4; stroke-dasharray: none; }
+.c-area > b, .c-area > p { position: absolute; transform: translateY(-50%); } .c-start { right: calc(100% + 10px); } .c-end { left: calc(100% + 12px); width: clamp(100px, 15vw, 165px); line-height: 1.2; } .c-area b { font-size: clamp(24px, 2.4vw, 32px); } .c-end b { display: block; line-height: 1; }
+.c-x { display: flex; justify-content: space-between; margin: 14px clamp(40px, 10vw, 120px) 0 44px; gap: 16px; font-size: 15px; color: var(--graphite); }
+@media (max-width: 860px) { .chart { grid-template: "cap" auto "draw" auto "src" auto / minmax(0, 1fr); gap: 22px; } .c-col { height: 220px; } }

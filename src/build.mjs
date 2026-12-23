@@ -342,7 +342,7 @@ const homePage = lang => {
   const st = studies[lang], sh = st.home;
   return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
     .replace("<body>", `<body class="home">`)
-    + nav(lang, altPath, { clear: true, cta: meet }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
+    + nav(lang, altPath, { clear: true }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
   <section class="city-hero">
     <div class="city" data-city role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas aria-hidden="true"></canvas></div>
@@ -924,9 +924,8 @@ const consultoriaPageHtml = lang => {
   const work = consultoriaPage.work.map(slug => projects.find(p => p.slug === slug)).map(p => projCard(p, lang)).join("\n      ");
   const steps = d.how.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n          ");
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  const navCta = wa ? { href: wa, label: d.ctaNav, attrs: out + waAd } : undefined;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1, extra: pixel })
-    + nav(lang, altPath, { cta: navCta }) + banner + `
+    + nav(lang, altPath) + banner + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>
@@ -1068,7 +1067,7 @@ const partnerPageHtml = lang => {
   // consulting page's cookie banner; a sent form counts as Lead.
   const pixelOn = d.pixel && META_PIXEL;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt, extra: pixelOn ? metaPixel() : "" })
-    + nav(lang, altPath, { cta }) + (pixelOn ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
+    + nav(lang, altPath) + (pixelOn ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>

@@ -64,13 +64,19 @@
   .city-hero .twice { margin-top: 6px; }
 }
 
-/* ---------- the numbers: four multiples side by side, then our job in one sentence (bars in site.css) ---------- */
+/* ---------- the numbers: four multiples side by side, then our job in one sentence (`bars` in build.mjs) ---------- */
 .gain { list-style: none; margin: clamp(40px, 4.4vw, 60px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 56px clamp(24px, 3vw, 44px); }
 .gain li { display: grid; grid-template-rows: auto auto 1fr auto auto; }
-.gain .times-x { font-size: clamp(76px, 8.2vw, 116px); }
+.gain-x { font-size: clamp(76px, 8.2vw, 116px); font-weight: 600; line-height: .86; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Gray is without AI, full ink is with AI; the words beside each bar say the same. */
+.vs { margin: 0 0 6px; display: grid; gap: 14px; }
+.vs dt { font-size: 16px; color: var(--graphite); }
+.vs dd { margin: 6px 0 0; display: flex; align-items: center; gap: 14px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; font-size: 20px; }
+.vs i { flex: none; width: calc(var(--w) * .7); height: 26px; border-radius: 0 6px 6px 0; background: light-dark(#a3a3a9, #6b6b71); }
+.vs .vs-ai dt { color: var(--ink); font-weight: 500; }
+.vs .vs-ai i { background: var(--ink); }
 .gain h3 { margin-top: 22px; font-size: clamp(23px, 2vw, 27px); line-height: 1.1; letter-spacing: -0.035em; }
 .gain h3 + p { text-wrap: balance; margin: 10px 0 24px; font-size: 18px; line-height: 1.42; letter-spacing: -0.015em; }
-.gain .vs dd { font-size: 20px; } .gain .vs i { height: 26px; }
 .gain li > a { justify-self: start; margin-top: 10px; padding: 4px 0; font-size: 15px; color: var(--graphite); text-underline-offset: 3px; }
 .job { display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 5vw, 72px); align-items: center; justify-content: space-between; margin-top: clamp(64px, 6vw, 88px); padding: clamp(28px, 4.6vw, 64px); border-radius: 28px; background: light-dark(#12173a, #1c2350); color: #f5f5f7; scroll-margin-top: 100px; }
 .job h2 { font-size: clamp(30px, 3.9vw, 54px); line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }

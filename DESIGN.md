@@ -383,4 +383,8 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 
 ## Study comparisons
 
-`.vs` in `assets/site.css`: two or three bars on one scale. Gray is without AI, full ink is with AI, and the value is written beside each bar. Used on the home (`.gain`) and on the studies page (`.times`: the multiple, the scene, then the bars with the limit and the source). No other color, no axis, no icon. If a study found no clear effect, the figure is 1x and there are no bars.
+`.vs` in `assets/home.css`: two bars on one scale. Gray is without AI, full ink is with AI, and only the value with AI is written. Used on the home (`.gain`). No other color, no axis, no icon.
+
+## The article
+
+`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. One column of 720px, a wide picture under the title, text at 18 to 20px, short paragraphs, headings of up to two lines, sources linked inside the sentences. No figures as large type, no bars: those belong to the home.

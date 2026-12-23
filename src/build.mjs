@@ -289,10 +289,9 @@ const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=docu
 const cookieBanner = k => META_PIXEL ? `<div class="cc" role="region" aria-label="${k.label}"><p>${k.text} <a href="${k.href}">${k.more}</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">${k.deny}</button><button type="button" class="btn btn--sm" data-consent="granted">${k.accept}</button></div></div>
 ` : "";
 
-// Two or three bars on one scale: a study's comparison (home and studies page). The value is written beside each bar,
-// so the bar itself is hidden from screen readers. `finding` is the whole row: the multiple, the scene and the bars.
+// Two bars on one scale: a study's comparison, on the home. The value is written beside the bar,
+// so the bar itself is hidden from screen readers.
 const bars = rows => { const max = Math.max(...rows.map(r => r[1])); return `<dl class="vs">${rows.map(([h, n, text, ai]) => `<div${ai ? ` class="vs-ai"` : ""}><dt>${h}</dt><dd><i aria-hidden="true" style="--w:${+(n / max * 100).toFixed(1)}%"></i>${text}</dd></div>`).join("")}</dl>`; };
-const finding = (x, extra = "", id = "") => `<article class="times"${id}><p class="times-x">${x.x}</p><div class="times-text"><h3>${x.h}</h3><p>${x.p}</p></div><div class="times-data">${x.bars ? bars(x.bars) : ""}${extra}</div></article>`;
 
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
@@ -371,9 +370,9 @@ const homePage = lang => {
 
   <section class="band band--gray" id="${lang === "pt" ? "numeros" : "numbers"}">
     <div class="wrap" data-rise=".h2, .gain li, .job">
-      <h2 class="h2">${st.groups[0].h}</h2>
+      <h2 class="h2">${st.numbersTitle}</h2>
       <ul class="gain">
-        ${st.groups[0].items.map(x => `<li><p class="times-x">${x.x}</p><h3>${x.h}</h3><p>${x.short}</p>${bars(x.bars)}<a href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
+        ${st.numbers.map(x => `<li><p class="gain-x">${x.x}</p><h3>${x.h}</h3><p>${x.short}</p>${bars(x.bars)}<a href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
       </ul>
       <div class="job" ${sectionAttrs(lang, "build")}><h2>${sh.text}</h2><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
     </div>
@@ -836,37 +835,37 @@ const guidePageHtml = (lang, key) => {
 ` + footer(lang, altPath);
 };
 
-// The studies page (studies.mjs): companies with AI and without it, one finding per study, with its limit and its source.
+// The article on what studies show about companies with AI (studies.mjs): a blog post, one column, sources linked in the text.
 const studiesPageHtml = lang => {
   const d = studies[lang], path = studiesPath(lang), altPath = studiesPath(other(lang)), h1 = d.h1.join(" ");
   const image = { src: `/assets/og/studies${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
-  const org = { "@id": abs("/#org") }, items = d.groups.flatMap(g => g.items), contactHref = sectionHref(lang, "contact");
+  const org = { "@id": abs("/#org") }, cited = [...new Set(JSON.stringify([d.sections]).match(/https:[^"\\]+/g))], contactHref = sectionHref(lang, "contact");
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       orgStub(), siteStub(), founderStub(),
-      { "@type": "Article", "@id": abs(`${path}#article`), headline: h1, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: { "@type": "ImageObject", url: abs(image.src), width: image.w, height: image.h }, datePublished: studies.published, dateModified: studies.modified, author: { "@id": abs("/#jean") }, publisher: org, isPartOf: { "@id": abs("/#website") }, citation: items.map(x => ({ "@type": "CreativeWork", name: x.by, url: x.url })) },
+      { "@type": "BlogPosting", "@id": abs(`${path}#article`), headline: h1, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: { "@type": "ImageObject", url: abs(image.src), width: image.w, height: image.h }, datePublished: studies.published, dateModified: studies.modified, author: { "@id": abs("/#jean") }, publisher: org, isPartOf: { "@id": abs("/#website") }, citation: cited },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Adscendo", item: abs(homePath(lang)) },
         { "@type": "ListItem", position: 2, name: d.name, item: abs(path) },
       ] },
     ],
   };
-  const study = x => finding(x, `<p><b>${d.limit}:</b> ${x.limit}</p><p>${d.source}: <a href="${x.url}" target="_blank" rel="noopener">${x.by}</a></p>`, ` id="${x.id}"`);
+  const part = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : x.id ? `<p id="${x.id}">${x.t}</p>` : `<p>${x}</p>`;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath) + `
 <main id="main">
-  <section class="case-head wrap studies-head">
-    <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
-    <p class="lede">${d.lede}</p>
-    <p class="legal-date">${d.note}</p>
-  </section>
-
-  ${d.groups.map((g, n) => `<section class="band${n % 2 ? "" : " band--gray"} studies">
-    <div class="wrap" data-rise=".h2, .times">
-      <h2 class="h2">${g.h}</h2>
-      ${g.items.map(study).join("\n      ")}
+  <article class="post">
+    <header class="post-head">
+      <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
+      <p class="lede">${d.lede}</p>
+      <p class="post-by">${d.by}</p>
+    </header>
+    <img class="post-cover" src="/assets/city/night.webp" alt="${d.coverAlt}" width="1920" height="1080">
+    <div class="post-text">
+      ${d.intro.map(part).join("\n      ")}
+      ${d.sections.map(x => `<h2>${x.h}</h2>\n      ${x.p.map(part).join("\n      ")}`).join("\n      ")}
     </div>
-  </section>`).join("\n\n  ")}
+  </article>
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>

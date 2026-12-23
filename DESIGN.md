@@ -231,6 +231,8 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 ### Named Rules
 **The Neutral Home Rule (2026-12-22).** The home has no accent color. Color comes only from the city film and from the products' own screens. Yellow windows, drawn buildings and any flat illustration of the city were tried and rejected by the user as childish for a serious B2B company: don't bring them back.
 
+**The One Light Rule (2026-12-22).** The period of "Adscendo." is a window: ink in the light theme, `#ffc24b` in the dark one (`.dot`, nav and footer). It is the only brand color on the site and it is never used for text, buttons, links or on a light background. The full identity is in `brand/guia-da-marca.html`.
+
 **The No-Accent Rule.** Adscendo's own chrome has no brand hue. Saturated color (pine green #1f4d3f, terracotta #b5401f, plum #6b3a4e, star gold #e3a008) is allowed only inside illustrated client work, in device frames or mini screens, and each illustrated client brings its own palette. One exception: on hover, each project card on the home page takes a very light tint drawn from that project's own palette (cool slate for Prospector, rosé for Tom, sage for Minha companhia, light blue for Sidemed), all at the same lightness as mist.
 
 **The One Black Band Rule.** A page carries at most one full-bleed #000 band, and it holds the page's key moment: the next-project link on a story page. Gray bands alternate with white around it.
@@ -361,7 +363,7 @@ The house ease is `cubic-bezier(.16, 1, .3, 1)`. When section parts (headline, l
 - **Do** keep content visible without script and give every scroll-driven effect a reduced-motion fallback.
 
 ### Don't:
-- **Don't** introduce a brand accent color in page chrome, links, buttons or focus states.
+- **Don't** introduce a brand accent color in page chrome, links, buttons or focus states (the lit period of the wordmark is the only exception).
 - **Don't** draw hairline dividers between sections, list rows or cards. The #d2d2d7 line is for form fields and the browser frame only.
 - **Don't** put eyebrows or kickers above headings. The headline opens the section.
 - **Don't** add shadows at rest to anything that is not a device frame or mini screen.

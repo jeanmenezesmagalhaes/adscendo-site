@@ -35,6 +35,7 @@ partners/, pt/parceiros/                   AI partner program: 15% per closed co
 privacy/, pt/privacidade/                  Privacy policy (generated from `privacy` in src/content.mjs; linked in the footer and on Google's sign-in screen)
 src/content.mjs                            All copy, EN and PT
 src/build.mjs                              Page templates and generator
+brand/                                     Visual identity v2: guide (html, pdf) and kit (logo, social, stationery), written by `node brand/build.mjs`; `v1/` is the previous one. Not deployed
 src/serve.mjs                              Local server with the production URL rules
 assets/site.css, assets/site.js            Shared styles and script
 assets/home.css, assets/home.js            The home only: city hero layout, areas and their example screens, method, work tiles

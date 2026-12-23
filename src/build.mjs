@@ -169,7 +169,7 @@ ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
 </div>
 ` : ""}<header class="nav${clear ? " nav--clear" : ""}" id="top">
   <div class="wrap">
-    <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}Adscendo.</a>
+    <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></a>
     <ul>
       ${dropdown(sectionHref(lang, "build"), t.nav.services, t.menu.services.map(x => [toPath(lang, x.to), x.h, x.p]))}
       ${dropdown(sectionHref(lang, "work"), t.nav.work, [
@@ -198,7 +198,7 @@ const footer = (lang, altPath, { cta } = {}) => {
   return `<a class="btn float-cta" href="${c.href}"${c.attrs} hidden>${c.label}</a>
 <footer class="outro">
   <div class="outro-pin">
-    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo.</span></p>
+    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></p>
     <div class="outro-meta wrap">
       <div class="outro-top">
       <div class="outro-main">

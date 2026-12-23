@@ -417,6 +417,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   if (sign) {
     const word = sign.querySelector("span");
     const chars = letters(word);
+    chars.at(-1).classList.add("dot"); // the period, lit at night
     sign.querySelector("svg").classList.add("rb");
     rubber(sign, [sign.querySelector("svg"), ...chars]);
   }

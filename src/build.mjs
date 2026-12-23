@@ -159,7 +159,7 @@ ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
 </div>
 ` : ""}<header class="nav${clear ? " nav--clear" : ""}" id="top">
   <div class="wrap">
-    <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></a>
+    <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}<span>Adscendo.</span></a>
     <ul>${navLinks(lang, altPath)}</ul>
     <a class="btn btn--sm" href="${c.href}"${c.attrs}>${c.label}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="${t.menuOpen}" data-open="${t.menuOpen}" data-close="${t.menuClose}" hidden><i></i><i></i></button>
@@ -178,7 +178,7 @@ const footer = (lang, altPath, { cta } = {}) => {
   return `<a class="btn float-cta" href="${c.href}"${c.attrs} hidden>${c.label}</a>
 <footer class="outro">
   <div class="outro-pin">
-    <p class="outro-sign" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></p>
+    <p class="outro-sign" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo.</span></p>
     <div class="outro-meta wrap">
       <div class="outro-top">
       <div class="outro-main">

@@ -25,14 +25,14 @@ export const contact = {
 
 export const ui = {
   en: {
-    nav: { services: "What we do", work: "Projects", process: "How it works", about: "About", cta: "Schedule a meeting" },
+    nav: { services: "What we do", work: "Projects", process: "How it works", studies: "AI studies", about: "About", cta: "Schedule a meeting" },
     // Drop-down under "Services" in the nav, also the phone menu's list (`to`: a service page key,
     // "consultoria" for the AI consulting page, "ai" for the AI page or a home section id). The one under
     // "Portfolio" lists the projects, then `allWork`.
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
-        { h: "AI consulting", p: "We find the job, then build the agent", to: "consultoria" },
+        { h: "AI consulting", p: "We study your process and find where AI helps", to: "consultoria" },
         { h: "AI automation", p: "For what your team copies and pastes", to: "automation" },
         { h: "AI agents", p: "Orders, payments, purchasing and scheduling", to: "agents" },
       ],
@@ -52,7 +52,7 @@ export const ui = {
     download: "Download free now",
     studioStory: "Read about Adscendo",
     next: "Next project",
-    footer: "AI agents, made for one company at a time.",
+    footer: "An AI implementation agency.",
     backTop: "Back to top",
     privacy: "Privacy",
     // Footer card linking to the partner program (its only link on the site); {rate} is partnerPage.rate.
@@ -60,11 +60,11 @@ export const ui = {
     googleProfile: "Business Profile",
   },
   pt: {
-    nav: { services: "O que fazemos", work: "Projetos", process: "Como funciona", about: "Sobre", cta: "Agendar uma reunião" },
+    nav: { services: "O que fazemos", work: "Projetos", process: "Como funciona", studies: "Estudos", about: "Sobre", cta: "Agendar uma reunião" },
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
-        { h: "Consultoria de IA", p: "Achamos a tarefa e criamos o agente", to: "consultoria" },
+        { h: "Consultoria de IA", p: "Estudamos seu processo e achamos onde a IA ajuda", to: "consultoria" },
         { h: "Automação com IA", p: "Para o que sua equipe copia e cola", to: "automation" },
         { h: "Agentes de IA", p: "Pedidos, cobrança, compras e agenda", to: "agents" },
       ],
@@ -83,7 +83,7 @@ export const ui = {
     download: "Baixe grátis agora",
     studioStory: "Conhecer a Adscendo",
     next: "Próximo projeto",
-    footer: "Agentes de IA, feitos para uma empresa por vez.",
+    footer: "Agência de implementação de IA.",
     backTop: "Voltar ao topo",
     privacy: "Privacidade",
     partners: "Indique clientes e ganhe {rate}%",
@@ -140,13 +140,13 @@ const costPt = `Um agente para uma tarefa só parte de ${AP.one}. Ligado ao seu 
 
 export const home = {
   en: {
-    title: "Custom AI Agents for Businesses | Adscendo",
-    description: "We build custom AI agents that do the repetitive work in your company: orders, payments, purchasing and scheduling, in the systems you already use.",
-    h1: ["Your customer typed it.", "Why type it again?"],
-    sub: "We build AI agents that do the repetitive work in your company.",
+    title: "AI Implementation Agency for Businesses | Adscendo",
+    description: "Adscendo is an AI implementation agency. We learn how your company works and build the AI that makes your team more productive.",
+    h1: ["Get more done", "with the same team."],
+    sub: "We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.",
     ctaMain: "Schedule a meeting", ctaNote: "The first meeting is free.",
     cityAlt: "São Paulo, Brazil, seen from above",
-    areasTitle: "Does this happen to you too?",
+    areasTitle: "Where AI goes in.",
     areasLabel: "Examples by area of the business",
     areasMore: ["orders", "See an order, step by step"],
     demo: { note: "Example", today: "Today", agent: "With the agent", screen: "screen", screens: "screens", per: "for", pause: "Pause the animation", play: "Resume the animation" },
@@ -217,11 +217,11 @@ export const home = {
           { say: "Fills the opening.", doc: "Tomorrow, 3 pm", rows: [["Carla", "Confirmed", 1]] },
         ], end: "Done. The hour didn't stay empty." },
     ],
-    processTitle: "You show it. It learns.",
+    processTitle: "First, your process.",
     steps: [
-      ["Show us one task", "The one your team repeats every day."],
-      ["We build the agent", "It learns your rules and uses your systems."],
-      ["Check it until you trust it", "At first, nothing goes out without your yes."],
+      ["We learn your process", "We watch how your team works and find where the time goes."],
+      ["We build the AI", "It follows your rules and uses your systems."],
+      ["We compare before and after", "At first, nothing goes out without your yes."],
     ],
     workTitle: "What we have built.",
     works: {
@@ -236,6 +236,7 @@ export const home = {
     // Also the FAQPage data and llms.txt.
     faqTitle: "Quick questions.",
     faq: [
+      ["What does an AI implementation agency do?", "It finds where AI saves time in your company, builds it, connects it to your systems and trains your team."],
       ["What is an AI agent?", "It is software that does one job in your company from start to finish, in your systems and by your rules."],
       ["I already use ChatGPT. What's different?", "ChatGPT helps when someone opens it and asks. An agent works without anyone opening anything."],
       ["Do I have to change systems?", "Before the proposal, we check whether the agent can work with what you already use."],
@@ -243,17 +244,17 @@ export const home = {
       ["How much does it cost?", `From ${AE.one} for a simple task, and from ${AE.system} when the agent uses your system. The final price depends on your case and comes in the proposal.`],
       ["Who owns the agent?", "Your company does. The code, the accounts and the phone number stay in your name."],
     ],
-    contactTitle: "What leaves your desk first?",
+    contactTitle: "Where does your team lose time?",
     contactLede: "Tell us in one sentence. The first meeting is free.",
   },
   pt: {
-    title: "Agentes de IA sob medida para empresas | Adscendo",
-    description: "Criamos agentes de IA sob medida que fazem o trabalho repetitivo da sua empresa: pedidos, cobrança, compras e agenda, nos sistemas que você já usa.",
-    h1: ["O cliente já digitou.", "Por que digitar de novo?"],
-    sub: "Criamos agentes de IA que fazem o trabalho repetitivo da sua empresa.",
+    title: "Agência de Implementação de IA para Empresas | Adscendo",
+    description: "A Adscendo é uma agência de implementação de IA. Entendemos seus processos e desenvolvemos agentes de IA que aumentam a produtividade da sua empresa.",
+    h1: ["Faça mais", "com a mesma equipe."],
+    sub: "Somos uma agência de implementação de&nbsp;IA. Entendemos seus processos e desenvolvemos a IA que aumenta a produtividade da sua empresa.",
     ctaMain: "Agendar uma reunião", ctaNote: "A primeira reunião é gratuita.",
     cityAlt: "São Paulo vista do alto",
-    areasTitle: "Acontece aí também?",
+    areasTitle: "Onde a IA entra.",
     areasLabel: "Exemplos por área da empresa",
     areasMore: ["orders", "Ver um pedido, passo a passo"],
     demo: { note: "Exemplo", today: "Hoje", agent: "Com o agente", screen: "tela", screens: "telas", per: "para", pause: "Pausar a animação", play: "Continuar a animação" },
@@ -319,11 +320,11 @@ export const home = {
           { say: "Preenche o horário.", doc: "Amanhã, 15h", rows: [["Carla", "Confirmada", 1]] },
         ], end: "Pronto. O horário não ficou vazio." },
     ],
-    processTitle: "Você mostra. Ele aprende.",
+    processTitle: "Primeiro, o seu processo.",
     steps: [
-      ["Mostre uma tarefa", "Aquela que sua equipe repete todo dia."],
-      ["Nós criamos o agente", "Ele aprende as suas regras e usa os seus sistemas."],
-      ["Confira até confiar", "No começo, nada sai sem o seu sim."],
+      ["Entendemos o seu processo", "Vemos como sua equipe trabalha e onde o tempo se perde."],
+      ["Desenvolvemos a IA", "Ela segue as suas regras e usa os seus sistemas."],
+      ["Comparamos antes e depois", "No começo, nada sai sem o seu sim."],
     ],
     workTitle: "O que já construímos.",
     works: {
@@ -337,6 +338,7 @@ export const home = {
     sigRole: "Fundador da Adscendo",
     faqTitle: "Perguntas rápidas.",
     faq: [
+      ["O que faz uma agência de implementação de IA?", "Descobre onde a IA economiza tempo na sua empresa, desenvolve, liga aos seus sistemas e treina a sua equipe."],
       ["O que é um agente de IA?", "É um programa que faz uma tarefa da sua empresa do começo ao fim, nos seus sistemas e com as suas regras."],
       ["Já uso o ChatGPT. Qual a diferença?", "O ChatGPT ajuda quando alguém abre e pergunta. O agente trabalha sem ninguém abrir nada."],
       ["Preciso trocar de sistema?", "Antes da proposta, verificamos se o agente consegue trabalhar com o que você já usa."],
@@ -344,7 +346,7 @@ export const home = {
       ["Quanto custa?", `A partir de ${AP.one} para uma tarefa simples e de ${AP.system} quando o agente usa o seu sistema. O valor final depende do seu caso e vem na proposta.`],
       ["De quem é o agente?", "Da sua empresa. O código, as contas e o número de telefone ficam no seu nome."],
     ],
-    contactTitle: "Que tarefa sai da sua mesa?",
+    contactTitle: "Onde sua equipe perde tempo?",
     contactLede: "Conte em uma frase. A primeira reunião é gratuita.",
   },
 };

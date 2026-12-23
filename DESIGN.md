@@ -382,3 +382,7 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 - **One language per section.** Hero is cinema, areas are the same demo with other tasks, method is type, work is real demos, questions are reading, contact is the conversation.
 - **One action, one name.** "Agendar uma reunião" / "Schedule a meeting" everywhere on the home.
 - **Work tiles.** Each in its project's tint; in dark, a deep tone of the same hue.
+
+## Study comparisons
+
+`.vs` in `assets/site.css`: two or three bars on one scale. Gray is without AI, full ink is with AI, and the value is written beside each bar. Used on the home (`.proof`) and on the studies page (`.study`). No other color, no axis, no icon. If a study found no clear effect, the bar is a 3px mark with the words beside it.

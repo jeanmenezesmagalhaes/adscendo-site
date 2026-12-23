@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Companies With and Without AI: What Studies Show | Adscendo</title>
+<meta name="description" content="Productivity, sales and team size in companies with AI and without it: twelve studies with their sources and limits.">
+<meta property="og:site_name" content="Adscendo">
+<meta property="og:title" content="Companies With and Without AI: What Studies Show | Adscendo">
+<meta property="og:description" content="Productivity, sales and team size in companies with AI and without it: twelve studies with their sources and limits.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:url" content="https://adscendo.pro/ai-studies">
+<meta property="og:image" content="https://adscendo.pro/assets/og/studies.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Companies with AI and without it.">
+<link rel="canonical" href="https://adscendo.pro/ai-studies">
+<link rel="alternate" hreflang="en" href="https://adscendo.pro/ai-studies">
+<link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/estudos-de-ia">
+<link rel="alternate" hreflang="x-default" href="https://adscendo.pro/ai-studies">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/cursor.css">
+<script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
+<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+// way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
+// <head>, because "pagereveal" has to be heard before the new page first paints.
+// Names go only on the project involved, and only for the duration of the transition, since a name
+// must be unique on the page and every card has the same parts.
+(() => {
+  if (!("onpagereveal" in window)) return;
+  const slug = url => { try { return new URL(url, location.href).pathname.match(/\/work\/([^/]+)\/?$/)?.[1]; } catch { return; } };
+  let picked; // the last link clicked, so a project linked twice morphs from the one actually used
+  addEventListener("click", e => { picked = e.target.closest?.("a[href]"); }, true);
+
+  // This page's screenshot and title for project `s`: the story's own head, or the card that opens it.
+  // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
+  // scroll is restored after this runs, so where things sit on screen can't decide it).
+  const parts = s => {
+    const head = document.querySelector(".case-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
+    if (!box) return {};
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+  };
+
+  let named = [];
+  const clear = () => { named.forEach(el => el.style.removeProperty("view-transition-name")); named = []; };
+  const mark = (from, to) => {
+    clear();
+    const s = slug(to) || slug(from);
+    if (!s) return;
+    const p = parts(s);
+    for (const k of ["shot", "name"]) if (p[k]) { p[k].style.viewTransitionName = `project-${k}`; named.push(p[k]); }
+  };
+
+  addEventListener("pageswap", e => { if (e.viewTransition && e.activation) mark(location.href, e.activation.entry.url); });
+  addEventListener("pagereveal", e => {
+    if (!e.viewTransition) return;
+    mark(navigation.activation?.from?.url, location.href);
+    // Leaving again before this ends finishes it early: keep the names the way out has set by then.
+    const mine = named;
+    e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
+  });
+})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","alternateName":"Jean Menezes Magalhães","jobTitle":"Founder","url":"https://adscendo.pro/","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"Article","@id":"https://adscendo.pro/ai-studies#article","headline":"Companies with AI and without it.","description":"Productivity, sales and team size in companies with AI and without it: twelve studies with their sources and limits.","inLanguage":"en","url":"https://adscendo.pro/ai-studies","mainEntityOfPage":"https://adscendo.pro/ai-studies","image":{"@type":"ImageObject","url":"https://adscendo.pro/assets/og/studies.jpg","width":1200,"height":630},"datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@id":"https://adscendo.pro/#jean"},"publisher":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/#website"},"citation":[{"@type":"CreativeWork","name":"US Census Bureau, 2026 (paper CES 26-25R)","url":"https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf"},{"@type":"CreativeWork","name":"Bank for International Settlements, 2026","url":"https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf"},{"@type":"CreativeWork","name":"Quarterly Journal of Economics, 2025","url":"https://doi.org/10.1093/qje/qjae044"},{"@type":"CreativeWork","name":"Stanford and MIT, 2025","url":"https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff"},{"@type":"CreativeWork","name":"MIT, 2023","url":"https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714"},{"@type":"CreativeWork","name":"Harvard, MIT and others, 2023","url":"https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf"},{"@type":"CreativeWork","name":"Danmarks Nationalbank, 2026","url":"https://www.nationalbanken.dk/media/m2rn4owp/ai-adoption-and-firm-size-employment-effects-in-monthly-administrative-data.pdf"},{"@type":"CreativeWork","name":"Ramp and Revelio Labs, 2026","url":"https://ramp.com/data/ai-jobs-impact/paper"},{"@type":"CreativeWork","name":"Harvard and Berkeley, 2026 version","url":"https://www.hbs.edu/ris/Publication%20Files/24-042_567db548-5b24-4182-b703-9d5ef1328043.pdf"},{"@type":"CreativeWork","name":"European Central Bank, 2026","url":"https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op395.en.pdf"},{"@type":"CreativeWork","name":"INSEAD and Harvard, 2026","url":"https://www.insead.edu/faculty-research/publications/working-papers/mapping-ai-production-a-field-experiment-firm"},{"@type":"CreativeWork","name":"Cetic.br, ICT Enterprises 2025","url":"https://cetic.br/pt/publicacao/pesquisa-sobre-o-uso-das-tecnologias-de-informacao-e-comunicacao-nas-empresas-brasileiras-tic-empresas-2025/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"AI studies","item":"https://adscendo.pro/ai-studies"}]}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9G2FPBFF2S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("consent","default",{analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});gtag("js",new Date());gtag("config","G-9G2FPBFF2S")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.8" r=".55"/><circle cx="4.5" cy="1.8" r=".55"/><circle cx="7.4" cy="1.8" r=".55"/><circle cx="10.299999999999999" cy="1.8" r=".55"/><circle cx="1.6" cy="5.3" r=".55"/><circle cx="4.5" cy="5.3" r=".55"/><circle cx="7.4" cy="5.3" r=".55"/><circle cx="10.299999999999999" cy="5.3" r=".55"/><circle cx="1.6" cy="8.8" r=".55"/><circle cx="4.5" cy="8.8" r=".55"/><circle cx="7.4" cy="8.8" r=".55"/><circle cx="10.299999999999999" cy="8.8" r=".55"/></g></symbol>
+  <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
+  <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
+</svg><a class="btn btn--sm skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
+    <ul>
+      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
+      <li class="has-menu"><a href="/#work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
+      <li><a href="/#process">How it works</a></li>
+      <li><a href="/ai-studies">AI studies</a></li>
+      <li><a href="/#about">About</a></li>
+    </ul>
+    <a class="lang" href="/pt/estudos-de-ia" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
+    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="nav-sheet" hidden>
+    <nav class="sheet-body wrap" aria-label="Menu">
+      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
+      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
+      <ul class="sheet-more"><li><a href="/#process">How it works</a></li><li><a href="/ai-studies">AI studies</a></li><li><a href="/#about">About</a></li></ul>
+      <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
+      <div class="sheet-prefs">
+        <a class="lang" href="/pt/estudos-de-ia" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
+        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
+      </div>
+    </nav>
+  </div>
+<main id="main">
+  <section class="case-head wrap studies-head">
+    <h1>Companies with AI <br>and without it.</h1>
+    <p class="lede">What changed in productivity, sales and team size, according to people who measured it.</p>
+    <p class="legal-date">These are third-party studies, not results of Adscendo clients. Read at the source on December 23, 2026.</p>
+  </section>
+
+  <section class="band band--gray studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">In the whole company</h2>
+      <article class="study" id="sales">
+        <div class="study-text"><h3>More companies with rising sales</h3><p>In the US, 19% of companies using AI said sales had just gone up. Among those not using it, 12% did.</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:61.4%"></i>12%</dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>19%</dd></div></dl><p><b>Keep in mind:</b> It doesn't prove AI was the cause. Comparing similar companies, the gap is about 6 points.</p><p>Source: <a href="https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf" target="_blank" rel="noopener">US Census Bureau, 2026 (paper CES 26-25R)</a></p></div>
+      </article>
+      <article class="study" id="productivity">
+        <div class="study-text"><h3>4% more productivity</h3><p>More than 12,000 companies in Europe and the US. Each employee produced more, with no drop in jobs in the short run.</p></div>
+        <div class="study-data"><dl class="vs"><div class="vs-ai"><dt>Small</dt><dd><i aria-hidden="true" style="--w:0%"></i>No clear gain</dd></div><div class="vs-ai"><dt>Medium</dt><dd><i aria-hidden="true" style="--w:50.6%"></i>4%</dd></div><div class="vs-ai"><dt>Large</dt><dd><i aria-hidden="true" style="--w:100%"></i>8%</dd></div></dl><p><b>Keep in mind:</b> Companies with fewer than 50 people showed no clear gain. Those that also invested in training gained more.</p><p>Source: <a href="https://www.bis.org/publications/working-paper-1325-ai-adoption-productivity-and-employment-evidence-european-firms.pdf" target="_blank" rel="noopener">Bank for International Settlements, 2026</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">In everyday work</h2>
+      <article class="study" id="support">
+        <div class="study-text"><h3>15% more customers helped</h3><p>5,172 support agents at one company got an AI assistant. They solved more problems per hour, and beginners improved the most.</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:87%"></i>100 problems</dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>115 problems</dd></div></dl><p><b>Keep in mind:</b> The most experienced agents gained little speed and lost a little quality.</p><p>Source: <a href="https://doi.org/10.1093/qje/qjae044" target="_blank" rel="noopener">Quarterly Journal of Economics, 2025</a></p></div>
+      </article>
+      <article class="study" id="accounting">
+        <div class="study-text"><h3>Books closed 7.5 days sooner</h3><p>At 79 small and mid-size companies, accountants who used AI finished the month earlier and spent 8.5% less time on routine work.</p></div>
+        <div class="study-data"><p><b>Keep in mind:</b> Participants weren't chosen at random, so part of the gap may come from who chose to use AI.</p><p>Source: <a href="https://www.gsb.stanford.edu/insights/ai-reshaping-accounting-jobs-doing-boring-stuff" target="_blank" rel="noopener">Stanford and MIT, 2025</a></p></div>
+      </article>
+      <article class="study" id="writing">
+        <div class="study-text"><h3>40% less time writing</h3><p>453 professionals wrote reports, emails and plans. With AI, they finished sooner and quality went up 18%.</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>1 hour</dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:60%"></i>36 minutes</dd></div></dl><p><b>Keep in mind:</b> Short tasks in an experiment. The bars apply the 40% to one hour of work.</p><p>Source: <a href="https://news.mit.edu/2023/study-finds-chatgpt-boosts-worker-productivity-writing-0714" target="_blank" rel="noopener">MIT, 2023</a></p></div>
+      </article>
+      <article class="study" id="consultants">
+        <div class="study-text"><h3>12% more tasks done</h3><p>758 consultants worked on 18 tasks. With AI, they did more of them, and 25% faster.</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:89.1%"></i>100 tasks</dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>112</dd></div></dl><p><b>Keep in mind:</b> On a task AI wasn't good at, those who used it got the answer right less often: 19 points less.</p><p>Source: <a href="https://mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf" target="_blank" rel="noopener">Harvard, MIT and others, 2023</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--gray studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">In the size of the team</h2>
+      <article class="study" id="team">
+        <div class="study-text"><h3>11% fewer people than expected</h3><p>In Denmark, companies that started using AI went on to hire less. There was no wave of layoffs. The study's own example is a company with 50 people:</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>At the old pace</dt><dd><i aria-hidden="true" style="--w:100%"></i>60 people</dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:88.3%"></i>53 people</dd></div></dl><p><b>Keep in mind:</b> It happened in companies with fewer than 100 people. The authors don't claim AI was the cause, and saw no significant change in revenue or profit.</p><p>Source: <a href="https://www.nationalbanken.dk/media/m2rn4owp/ai-adoption-and-firm-size-employment-effects-in-monthly-administrative-data.pdf" target="_blank" rel="noopener">Danmarks Nationalbank, 2026</a></p></div>
+      </article>
+      <article class="study" id="growth">
+        <div class="study-text"><h3>Heavy users: teams 10% bigger</h3><p>In 21,559 US companies, those that spent the most on AI had grown their teams two years later. Those that spent little saw no change.</p></div>
+        <div class="study-data"><dl class="vs"><div class="vs-ai"><dt>Little AI</dt><dd><i aria-hidden="true" style="--w:0%"></i>No clear change</dd></div><div class="vs-ai"><dt>A lot of AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>10%</dd></div></dl><p><b>Keep in mind:</b> These companies were already growing faster. The data comes from Ramp, which sells corporate cards.</p><p>Source: <a href="https://ramp.com/data/ai-jobs-impact/paper" target="_blank" rel="noopener">Ramp and Revelio Labs, 2026</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">Where AI didn't help</h2>
+      <article class="study" id="advice">
+        <div class="study-text"><h3>The tool alone didn't raise profit</h3><p>In Kenya, 640 small business owners took part and half got an AI assistant. On average, there was no clear effect. Those already doing well may have gained 15%. Those struggling lost almost 10%.</p></div>
+        <div class="study-data"><p><b>Keep in mind:</b> The difference was in which advice each owner chose to follow.</p><p>Source: <a href="https://www.hbs.edu/ris/Publication%20Files/24-042_567db548-5b24-4182-b703-9d5ef1328043.pdf" target="_blank" rel="noopener">Harvard and Berkeley, 2026 version</a></p></div>
+      </article>
+      <article class="study" id="europe">
+        <div class="study-text"><h3>No clear difference on average</h3><p>In the euro area, companies with AI and without it showed no clear difference in productivity. Technology companies were the exception.</p></div>
+        <div class="study-data"><p><b>Keep in mind:</b> It is based on what companies answered in a survey.</p><p>Source: <a href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op395.en.pdf" target="_blank" rel="noopener">European Central Bank, 2026</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--gray studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">What made the difference</h2>
+      <article class="study" id="where">
+        <div class="study-text"><h3>1.9 times the revenue</h3><p>515 startups took part. One group saw how other companies had reorganized their work around AI. That group found 44% more places to use it, and earned more.</p></div>
+        <div class="study-data"><dl class="vs"><div><dt>Without the examples</dt><dd><i aria-hidden="true" style="--w:52.6%"></i>1×</dd></div><div class="vs-ai"><dt>With the examples</dt><dd><i aria-hidden="true" style="--w:100%"></i>1.9×</dd></div></dl><p><b>Keep in mind:</b> They were fast-growing startups, and the biggest gains went to the best ones.</p><p>Source: <a href="https://www.insead.edu/faculty-research/publications/working-papers/mapping-ai-production-a-field-experiment-firm" target="_blank" rel="noopener">INSEAD and Harvard, 2026</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">In Brazil</h2>
+      <article class="study" id="brazil">
+        <div class="study-text"><h3>17% of companies use AI</h3><p>Among companies with 10 people or more. Most of those that use it automate processes: 68%.</p></div>
+        <div class="study-data"><dl class="vs"><div class="vs-ai"><dt>Small</dt><dd><i aria-hidden="true" style="--w:30%"></i>15%</dd></div><div class="vs-ai"><dt>Medium</dt><dd><i aria-hidden="true" style="--w:64%"></i>32%</dd></div><div class="vs-ai"><dt>Large</dt><dd><i aria-hidden="true" style="--w:100%"></i>50%</dd></div></dl><p><b>Keep in mind:</b> We found no Brazilian study comparing the productivity of companies with AI and without it.</p><p>Source: <a href="https://cetic.br/pt/publicacao/pesquisa-sobre-o-uso-das-tecnologias-de-informacao-e-comunicacao-nas-empresas-brasileiras-tic-empresas-2025/" target="_blank" rel="noopener">Cetic.br, ICT Enterprises 2025</a></p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band band--gray faq">
+    <div class="wrap" data-rise=".h2, .faq-list details">
+      <h2 class="h2">What this means for you.</h2>
+      <div class="faq-list">
+        <details name="faq" open><summary><h3>How much would my company gain?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No study can tell you that. It depends on the process, on how many times it repeats and on how it is done today. We look at that before any proposal.</p></details>
+        <details name="faq"><summary><h3>Does AI replace employees?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>In these studies, the most common result was the same team producing more, or the company hiring less. What happens in yours is your decision.</p></details>
+        <details name="faq"><summary><h3>Why show studies where AI didn't help?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Because they show what to avoid: buying the tool and leaving the work as it was. That is why we start with the process.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--black">
+    <div class="wrap cta-strip" data-rise>
+      <div><h2 class="h2">Where would it help you?</h2><p class="lede">Show us how your team works today. The first meeting is free.</p></div>
+      <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a></div>
+    </div>
+  </section>
+</main>
+<a class="btn float-cta" href="/#contact" hidden>Schedule a meeting</a>
+<footer class="outro">
+  <div class="outro-pin">
+    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></p>
+    <div class="outro-meta wrap">
+      <div class="outro-top">
+      <div class="outro-main">
+      <p class="outro-line">An AI implementation agency.</p>
+      <nav class="outro-links">
+        <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
+        <a class="btn btn--sm btn--ghost" href="mailto:jean@adscendo.pro">Email</a>
+        <a class="btn btn--sm btn--ghost" data-wa href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+        <a class="btn btn--sm btn--ghost" href="https://www.instagram.com/adscendo.pro/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--sm btn--ghost" href="https://www.linkedin.com/in/jean-magalhaes/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--sm btn--ghost" href="https://maps.google.com/?cid=2100136628409895635" target="_blank" rel="noopener">Google</a>
+      </nav>
+      </div>
+      <a class="outro-partner" href="/partners"><span>Partner program</span><b>Refer clients, earn 15%<svg aria-hidden="true"><use href="#arrow"/></svg></b></a>
+      </div>
+      <div class="outro-row">
+        <span>&copy; 2026 Adscendo</span>
+        <a href="/websites">Websites and apps</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/pt/estudos-de-ia" hreflang="pt" lang="pt">Português</a>
+        <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+<script src="/assets/cursor.js" defer></script>
+</body>
+</html>

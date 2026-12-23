@@ -50,7 +50,7 @@
 .city-hero .wrap { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.4vh, 40px) clamp(28px, 4vw, 56px); align-items: start; padding-top: clamp(84px, 11vh, 140px); padding-bottom: clamp(32px, 5vh, 64px); }
 .city-hero h1 { grid-column: 1 / -1; }
 .city-hero h1 { font-size: clamp(42px, min(6.8vw, 10.6vh), 104px); line-height: .98; letter-spacing: -0.05em; }
-.city-sub { max-width: 24ch; text-wrap: balance; font-weight: 500; font-size: clamp(20px, 2vw, 28px); line-height: 1.28; letter-spacing: -0.025em; }
+.city-sub { max-width: 29ch; text-wrap: pretty; font-weight: 500; font-size: clamp(19px, 1.75vw, 25px); line-height: 1.32; letter-spacing: -0.025em; }
 .city-hero .actions-row { margin-top: 26px; align-items: center; }
 .city-hero .wrap > * { animation: rise 1s var(--ease) both; }
 .city-hero .city-act { animation-delay: .08s; }
@@ -59,10 +59,21 @@
   .city::after { background: linear-gradient(180deg, rgba(240,246,252,.72), rgba(240,246,252,.6) 38%, rgba(240,246,252,0) 62%); }
   .city-hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 84px; padding-bottom: 28px; text-align: center; }
   .city-hero h1 { font-size: clamp(27px, 8.3vw, 80px); }
-  .city-sub { margin: 0 auto; max-width: 30ch; font-size: clamp(18px, 2.6vw, 26px); }
+  .city-sub { margin: 0 auto; max-width: 38ch; text-wrap: balance; font-size: clamp(17px, 2.6vw, 26px); }
   .city-hero .actions-row { justify-content: center; margin-top: 16px; }
   .city-hero .twice { margin-top: 6px; }
 }
+
+/* ---------- the numbers: with AI and without it (bars in site.css) ---------- */
+.proof { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(32px, 5vw, 72px); }
+.proof li { display: grid; grid-template-rows: auto 1fr auto auto; }
+.proof h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.1; letter-spacing: -0.04em; }
+.proof li > p { margin: 8px 0 24px; max-width: 28ch; font-size: 18px; line-height: 1.4; }
+.proof-by { justify-self: start; margin-top: 18px; padding: 6px 0; font-size: 15px; color: var(--graphite); text-underline-offset: 3px; }
+.proof-sum { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px clamp(32px, 5vw, 72px); align-items: end; margin-top: clamp(48px, 5vw, 72px); }
+.proof-sum > p { font-size: clamp(20px, 1.9vw, 26px); font-weight: 500; line-height: 1.34; letter-spacing: -0.025em; max-width: 44ch; }
+.proof-sum > div { display: grid; gap: 10px; justify-items: start; } .proof-sum small { font-size: 15px; color: var(--graphite); }
+@media (max-width: 860px) { .proof, .proof-sum { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- where AI helps: tabs in a row, the effect beside a working screen ---------- */
 .area-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(24px, 3vw, 44px); margin-top: clamp(28px, 3vw, 40px); }
@@ -215,6 +226,7 @@
 /* The chat starts short and grows with the conversation. */
 @media (min-width: 861px) { .home .talk { align-items: start; } .home .chat:not(.is-full) { height: auto; min-height: 460px; max-height: clamp(500px, 64vh, 620px); } }
 @media (max-width: 860px) { .home .chat:not(.is-full) { height: 440px; } }
+.contact-light .who-faq { margin-top: clamp(88px, 11vw, 144px); scroll-margin-top: 100px; }
 .contact-light .channels a { background: var(--band); }
 .contact-light .channels a:hover { background: var(--pressed); }
 

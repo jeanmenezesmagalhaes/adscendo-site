@@ -16,11 +16,13 @@ Owners and managers of small and mid-size businesses who suspect AI could save t
 
 ## Product Purpose
 
-Adscendo sells custom AI agents and implements them, led by Jean Menezes (positioning decided 2026-12-22; before that the site sold websites and apps first). The site shows which roles an agent can take over, how Adscendo implements it, and AI products it has already built. Success = a conversation about a first agent.
+Adscendo is an AI implementation agency, led by Jean Menezes (user decision, 2026-12-23): it learns how a company works and builds the AI that raises its productivity. The site shows which roles an agent can take over, how Adscendo implements it, and AI products it has already built. Success = a conversation about a first agent.
 
 ## Positioning
 
-Custom AI agents ("agentes personalizados", user decision, 2026-12-22), each built for one company with its rules, systems and data. The home opens with "Your customer typed it. Why type it again?" / "O cliente já digitou. Por que digitar de novo?" Adscendo builds, implements and follows the agents up.
+AI implementation agency for business owners who want more productivity (user decision, 2026-12-23). The home opens with "Get more done with the same team." / "Faça mais com a mesma equipe.", says what Adscendo is in the next line, then compares companies with AI and without it using published studies. What we build are custom AI agents, each for one company with its rules, systems and data.
+
+**Study numbers.** All in `src/studies.mjs`, read at the source, with the limit and the link beside each one, including the studies where AI did not help. They are third-party findings: never present them as Adscendo results or as a promise, and never drop the limit when quoting one.
 
 **The offer.** Agents for repetitive work. The home shows four: orders (hero), payments, purchasing, scheduling. Every project is put together and priced for the client (user decision, 2026-12-23): never write "fixed price", "package" or "price list". The site shows starting prices only (`agentPrices` in `src/content.mjs`), at the level competitors publish. Other terms on the site: a goal in the proposal, a start with the team approving everything, running costs apart, and code, accounts and phone number in the client's name.
 
@@ -28,7 +30,7 @@ Custom AI agents ("agentes personalizados", user decision, 2026-12-22), each bui
 
 **Simplicity test (user decision, 2026-12-23).** Anyone must understand in seconds what the product is and how it helps. Show it before writing it: the animated demo explains, the text only names. The whole home stays near 220 visible words (demo aside), no paragraph over two short sentences, no word a shop owner wouldn't use.
 
-**Example test (user decision, 2026-12-23).** Show an everyday task that starts with something arriving (an order, a payment, low stock, a cancellation) and that someone then repeats across several screens. The agent must finish it, not just write a text a chat assistant could write. No invented gains or figures about results. Scenes use made-up data and are labelled as an example. Tom is a Sidemed product, and the site says so wherever it appears.
+**Example test (user decision, 2026-12-23).** Show an everyday task that starts with something arriving (an order, a payment, low stock, a cancellation) and that someone then repeats across several screens. The agent must finish it, not just write a text a chat assistant could write. No invented gains: figures about results come only from the studies. Scenes use made-up data and are labelled as an example. Tom is a Sidemed product, and the site says so wherever it appears.
 
 Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 
@@ -39,7 +41,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 ## Capabilities and Constraints
 
 - Services: AI consulting, AI automation, AI agents. Websites and apps are still offered: their pages stay online, linked quietly from the footer, and keep the website quote and the launch discount.
-- The home has at most six sections (user constraint): city hero with the animated demo, three more examples of it, how we work, our own AI products + the founder's record, questions, contact.
+- The home has at most six sections (user constraint): city hero with the animated demo, with AI and without it (three studies), where AI goes in (three demos), how we work, our own AI products + the founder's record, contact + questions.
 - Process shown on the home page: assessment, priorities, implementation, follow-up. AI services show starting prices; a proposal for the case follows a free first meeting.
 - Contact is a short scripted chat (no AI). By default it asks about the business (name, field, team size, where work gets stuck, email, WhatsApp) and offers a call. Opened with `?site=1` (from the website and app pages) it is the website quote: name, website yes/no (+ link and integrations), a first estimate, email, optional WhatsApp and notes, then one "Send" that emails the summary through FormSubmit, with a promise of a reply within 6 hours then one "Message us on WhatsApp" button for whoever wants a faster reply (the same single button, with the summary, is the fallback if sending fails). Estimate tiers (USD, regular price → launch discount): from scratch $800 → 50% off ($400); new version of an existing site $1,200 → 30% off ($840); site with integrations $2,000 → 5% off ($1,900). "Estimate only. Final price after a closer look at your project." The email step offers common provider shortcuts (EN: gmail, icloud, outlook; PT: gmail, hotmail, outlook).
 - Contact channels: form (service endpoint pending, e.g. Formspree), email jean@adscendo.pro, WhatsApp +55 51 99327-1160, LinkedIn https://www.linkedin.com/in/jean-magalhaes/, Instagram https://www.instagram.com/adscendo.pro/.
@@ -49,7 +51,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 
 - Name: Adscendo (written "Adscendo." with a period in the logotype).
 - Mark: line-drawn cloud logo; must remain the main mark.
-- Taglines in use: "AI agents, made for one company at a time." / "Agentes de IA, feitos para uma empresa por vez." / "Born in Brazil. Built to operate globally." / "To rise. To move upward. To climb."
+- Taglines in use: "An AI implementation agency." / "Agência de implementação de IA." / "Born in Brazil. Built to operate globally." / "To rise. To move upward. To climb."
 - User-pinned visual constraint: white and black, simple, reminiscent of Apple. No accent color on the home: color comes only from the city film and the product screens.
 - Voice: direct, professional, honest about being a new studio.
 

@@ -4,6 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { studies } from "./studies.mjs";
 import { contact, ui, home, webPages, projects, founderPhoto, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides, agentPrices } from "./content.mjs";
 // Public origin, e.g. "https://adscendo.pro". When set, pages get canonical, hreflang, og:url and
 // og:image, and the build also writes sitemap.xml (robots.txt and llms.txt are written either way).
@@ -40,6 +41,7 @@ const servicePath = (lang, key) => `${base(lang)}/${servicePages[key][lang].slug
 const consultoriaPath = lang => `${base(lang)}/${consultoriaPage[lang].slug}`;
 const guidePath = (lang, key) => `${base(lang)}/${aiGuides[key][lang].slug}`;
 // The cost guide's dates in its structured data: change COST_MODIFIED only when the guide's content changes.
+const studiesPath = lang => `${base(lang)}/${studies[lang].slug}`;
 const COST_PUBLISHED = "2026-11-10", COST_MODIFIED = "2026-11-10";
 const costPath = lang => `${base(lang)}/${costPage[lang].slug}`;
 const partnerPath = lang => `${base(lang)}/${partnerPage[lang].slug}`;
@@ -148,7 +150,7 @@ const sheet = (lang, altPath, cta) => {
     <nav class="sheet-body wrap" aria-label="Menu">
       ${group(t.nav.services, t.menu.services.map(x => [toPath(lang, x.to), x.h]))}
       ${group(t.nav.work, [...projects.filter(p => p.inWork !== false).map(p => [casePath(lang, p.slug), p[lang].name]), [workPath(lang), t.menu.allWork]])}
-      <ul class="sheet-more"><li><a href="${sectionHref(lang, "process")}">${t.nav.process}</a></li><li><a href="${sectionHref(lang, "about")}">${t.nav.about}</a></li></ul>
+      <ul class="sheet-more"><li><a href="${sectionHref(lang, "process")}">${t.nav.process}</a></li><li><a href="${studiesPath(lang)}">${t.nav.studies}</a></li><li><a href="${sectionHref(lang, "about")}">${t.nav.about}</a></li></ul>
       <a class="btn sheet-cta" href="${c.href}"${c.attrs}>${c.label}</a>
       <div class="sheet-prefs">
         <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}"><svg aria-hidden="true"><use href="#flag-${other(lang)}"/></svg>${t.other}</a>
@@ -177,6 +179,7 @@ ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
         [workPath(lang), t.menu.allWork],
       ])}
       <li><a href="${sectionHref(lang, "process")}">${t.nav.process}</a></li>
+      <li><a href="${studiesPath(lang)}">${t.nav.studies}</a></li>
       <li><a href="${sectionHref(lang, "about")}">${t.nav.about}</a></li>
     </ul>
     <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}" aria-label="${t.switchTo}" title="${t.switchTo}"><svg aria-hidden="true"><use href="#flag-${lang}"/></svg>${lang.toUpperCase()}</a>
@@ -288,6 +291,10 @@ const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=docu
 const cookieBanner = k => META_PIXEL ? `<div class="cc" role="region" aria-label="${k.label}"><p>${k.text} <a href="${k.href}">${k.more}</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">${k.deny}</button><button type="button" class="btn btn--sm" data-consent="granted">${k.accept}</button></div></div>
 ` : "";
 
+// Two or three bars on one scale: a study's comparison (home and studies page). The value is written beside each bar,
+// so the bar itself is hidden from screen readers.
+const bars = rows => { const max = Math.max(...rows.map(r => r[1])); return `<dl class="vs">${rows.map(([h, n, text, ai]) => `<div${ai ? ` class="vs-ai"` : ""}><dt>${h}</dt><dd><i aria-hidden="true" style="--w:${+(n / max * 100).toFixed(1)}%"></i>${text}</dd></div>`).join("")}</dl>`; };
+
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
 const homePage = lang => {
@@ -369,6 +376,7 @@ const homePage = lang => {
   const questions = c.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n          ");
   // Only the Portuguese home carries the pixel: /pt/contato (the contact chat) is the form our Meta ads send to.
   const ads = lang === "pt";
+  const st = studies[lang], sh = st.home, found = id => st.groups.flatMap(g => g.items).find(x => x.id === id);
   return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
     .replace("<body>", `<body class="home">`)
     + nav(lang, altPath, { clear: true, cta: meet }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
@@ -382,6 +390,16 @@ const homePage = lang => {
         <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
       </div>
       ${demo(c.order)}
+    </div>
+  </section>
+
+  <section class="band band--gray" id="${lang === "pt" ? "numeros" : "numbers"}">
+    <div class="wrap" data-rise=".h2, .proof li, .proof-sum">
+      <h2 class="h2">${sh.title}</h2>
+      <ul class="proof">
+        ${sh.items.map(x => `<li><h3>${x.h}</h3><p>${x.p}</p>${bars(found(x.id).bars)}<a class="proof-by" href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
+      </ul>
+      <div class="proof-sum"><p>${sh.text}</p><div><a class="link" href="${studiesPath(lang)}">${sh.more}${icon("arrow")}</a><small>${sh.note}</small></div></div>
     </div>
   </section>
 
@@ -422,15 +440,6 @@ const homePage = lang => {
     </div>
   </section>
 
-  <section class="band band--gray" ${sectionAttrs(lang, "faq")}>
-    <div class="wrap who-faq" data-rise=".h2, .faq-list details">
-      <h2 class="h2">${c.faqTitle}</h2>
-      <div class="faq-list">
-          ${questions}
-      </div>
-    </div>
-  </section>
-
   <section class="band contact-light" ${sectionAttrs(lang, "contact")}>
     <div class="wrap talk" data-rise=".h2, .lede, .channels, .chat">
       <div class="talk-text">
@@ -443,6 +452,12 @@ const homePage = lang => {
       </div>
       <div class="chat" data-chat data-ui><noscript><p class="chat-noscript">${contact.email}</p></noscript></div>
       <script type="application/json" id="chat-data">${JSON.stringify({ copy: chat[lang], quote, locale: lang === "en" ? "en-US" : "pt-BR" }).replace(/</g, "\\u003c")}</script>
+    </div>
+    <div class="wrap who-faq" ${sectionAttrs(lang, "faq")} data-rise=".h2, .faq-list details">
+      <h2 class="h2">${c.faqTitle}</h2>
+      <div class="faq-list">
+          ${questions}
+      </div>
     </div>
   </section>
 </main>
@@ -887,6 +902,60 @@ const guidePageHtml = (lang, key) => {
 ` + footer(lang, altPath);
 };
 
+// The studies page (studies.mjs): companies with AI and without it, one finding per study, with its limit and its source.
+const studiesPageHtml = lang => {
+  const d = studies[lang], path = studiesPath(lang), altPath = studiesPath(other(lang)), h1 = d.h1.join(" ");
+  const image = { src: `/assets/og/studies${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
+  const org = { "@id": abs("/#org") }, items = d.groups.flatMap(g => g.items), contactHref = sectionHref(lang, "contact");
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      orgStub(), siteStub(), founderStub(),
+      { "@type": "Article", "@id": abs(`${path}#article`), headline: h1, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: { "@type": "ImageObject", url: abs(image.src), width: image.w, height: image.h }, datePublished: studies.published, dateModified: studies.modified, author: { "@id": abs("/#jean") }, publisher: org, isPartOf: { "@id": abs("/#website") }, citation: items.map(x => ({ "@type": "CreativeWork", name: x.by, url: x.url })) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Adscendo", item: abs(homePath(lang)) },
+        { "@type": "ListItem", position: 2, name: d.name, item: abs(path) },
+      ] },
+    ],
+  };
+  const study = x => `<article class="study" id="${x.id}">
+        <div class="study-text"><h3>${x.h}</h3><p>${x.p}</p></div>
+        <div class="study-data">${x.bars ? bars(x.bars) : ""}<p><b>${d.limit}:</b> ${x.limit}</p><p>${d.source}: <a href="${x.url}" target="_blank" rel="noopener">${x.by}</a></p></div>
+      </article>`;
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath) + `
+<main id="main">
+  <section class="case-head wrap studies-head">
+    <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
+    <p class="lede">${d.lede}</p>
+    <p class="legal-date">${d.note}</p>
+  </section>
+
+  ${d.groups.map((g, n) => `<section class="band${n % 2 ? "" : " band--gray"} studies">
+    <div class="wrap" data-rise=".h2, .study">
+      <h2 class="h2">${g.h}</h2>
+      ${g.items.map(study).join("\n      ")}
+    </div>
+  </section>`).join("\n\n  ")}
+
+  <section class="band band--gray faq">
+    <div class="wrap" data-rise=".h2, .faq-list details">
+      <h2 class="h2">${d.faqTitle}</h2>
+      <div class="faq-list">
+        ${d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ")}
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--black">
+    <div class="wrap cta-strip" data-rise>
+      <div><h2 class="h2">${d.ctaTitle}</h2><p class="lede">${d.ctaText}</p></div>
+      <div class="actions-row"><a class="btn" href="${contactHref}">${d.ctaMain}</a></div>
+    </div>
+  </section>
+</main>
+` + footer(lang, altPath);
+};
+
 // The AI consulting landing page: problem, what the consulting does, how it works, real projects, who runs
 // it, questions and a closing call to action. With `waText` (Portuguese, for Meta ads) every main button
 // opens WhatsApp; without it (English) they go to the contact chat, plus email. Only `pixel: true` loads
@@ -1216,6 +1285,7 @@ for (const lang of LANGS) {
   for (const key in servicePages) write(`${prefix}${servicePages[key][lang].slug}/index.html`, servicePageHtml(lang, key));
   write(`${prefix}${costPage[lang].slug}/index.html`, costPageHtml(lang));
   for (const key of Object.keys(aiGuides)) write(`${prefix}${aiGuides[key][lang].slug}/index.html`, guidePageHtml(lang, key));
+  write(`${prefix}${studies[lang].slug}/index.html`, studiesPageHtml(lang));
   write(`${prefix}${partnerPage[lang].slug}/index.html`, partnerPageHtml(lang));
   write(`${prefix}${privacy[lang].slug}/index.html`, privacyPage(lang));
 }
@@ -1236,6 +1306,7 @@ const pages = [
   { paths: [costPath("en"), costPath("pt")], name: costPage.en.name, desc: fill("en", costPage.en.description) },
   { paths: [consultoriaPath("en"), consultoriaPath("pt")], name: consultoriaPage.en.name, desc: consultoriaPage.en.description },
   ...Object.keys(aiGuides).map(key => ({ paths: [guidePath("en", key), guidePath("pt", key)], name: aiGuides[key].en.name, desc: aiGuides[key].en.description })),
+  { paths: [studiesPath("en"), studiesPath("pt")], name: studies.en.name, desc: studies.en.description },
   { paths: [aiPath("en"), aiPath("pt")], name: aiPage.en.name, desc: fill("en", aiPage.en.description) },
   { paths: [workPath("en"), workPath("pt")], name: workPage.en.h1.replace(/\.$/, ""), desc: workPage.en.description },
   { paths: [partnerPath("en"), partnerPath("pt")], name: partnerPage.en.name, desc: partnerPage.en.description },
@@ -1270,7 +1341,7 @@ write("llms.txt", `# Adscendo
 
 > ${en.description}
 
-Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps on request. English site at ${SITE}/, Portuguese at ${SITE}/pt.
+Adscendo is an AI implementation agency for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps on request. English site at ${SITE}/, Portuguese at ${SITE}/pt.
 
 ## Services
 

@@ -48,7 +48,7 @@
     const out = [], d = new Date(Date.now() - 3 * 36e5);
     for (let days = 0; days < 7;) {
       d.setUTCDate(d.getUTCDate() + 1);
-      if (d.getUTCDay() % 6 === 0) continue;
+      if (d.getUTCDay() % 6 === 0 || " 1/1 4/21 5/1 9/7 10/12 11/2 11/15 11/20 12/25 ".includes(` ${d.getUTCMonth() + 1}/${d.getUTCDate()} `)) continue; // national holidays, as in api/meeting.mjs
       days++;
       for (let m = 9 * 60; m <= 17 * 60; m += 30) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 3, m)).toISOString());
     }

@@ -13,6 +13,8 @@ const TZ = "America/Sao_Paulo";
 const DAYS = [1, 2, 3, 4, 5];           // Monday to Friday
 const OPEN = 8 * 60, CLOSE = 18 * 60;   // minutes after midnight, in TZ
 const LENGTH = 15, STEP = 30;           // a 15-minute call, offered every half hour
+// Brazil's national holidays, month/day. Good Friday moves with Easter (see goodFriday). Other days off: block them on the calendar.
+const HOLIDAYS = ["1/1", "4/21", "5/1", "9/7", "10/12", "11/2", "11/15", "11/20", "12/25"];
 const NOTICE = 3 * 60;                  // nothing sooner than 3 hours from now
 const AHEAD = 7;                        // working days on offer, counting only days with a free time
 const CAP = 10;                         // upcoming meetings booked from the site, at most
@@ -35,6 +37,14 @@ function at(y, m, d, minutes) {
   return new Date(guess - offset);
 }
 
+// Good Friday of a year, as month/day: two days before Easter (anonymous Gregorian algorithm).
+function goodFriday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7, f = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114;
+  const t = new Date(Date.UTC(y, Math.floor(f / 31) - 1, (f % 31) + 1 - 2));
+  return `${t.getUTCMonth() + 1}/${t.getUTCDate()}`;
+}
+
 // Every start time the rules allow in the next four weeks, before looking at the calendar.
 function candidates(now = new Date()) {
   const out = [], earliest = now.getTime() + NOTICE * 60e3;
@@ -42,6 +52,7 @@ function candidates(now = new Date()) {
   for (let i = 0; i < 28; i++) {
     const p = parts(new Date(now.getTime() + i * 864e5));
     if (!DAYS.includes(week.indexOf(p.weekday))) continue;
+    if ([...HOLIDAYS, goodFriday(+p.year)].includes(`${p.month}/${p.day}`)) continue;
     for (let m = OPEN; m + LENGTH <= CLOSE; m += STEP) {
       const start = at(+p.year, +p.month, +p.day, m);
       if (start.getTime() >= earliest) out.push(start);

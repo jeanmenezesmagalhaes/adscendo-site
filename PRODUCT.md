@@ -20,7 +20,9 @@ Adscendo sells custom AI agents and implements them, led by Jean Menezes (positi
 
 ## Positioning
 
-"Custom AI agents for your business" / "Agentes de IA sob medida": one agent for each role, built with the company's rules, systems and data (user decision, 2026-12-22: "a ideia é vender agentes", "agentes personalizados"). Adscendo builds, implements and follows them up.
+"Custom AI agents for your business" / "Agentes de IA sob medida": one agent for each process, built with the company's rules, systems and data (user decision, 2026-12-22: "a ideia é vender agentes", "agentes personalizados"). Adscendo builds, implements and follows them up.
+
+**The offer (from the market research of 2026-12-22, US and Brazil, focus on SP and SC).** Agents that run a whole process inside the systems a company already uses, in this order: (1) orders and quotes from WhatsApp or email into the ERP, (2) purchasing and supplier quotes, (3) presales, (4) customer service, as a module of the others. Best fit: companies with 20 to 250 people that already have an ERP, starting with distributors in SP and industry and distributors in SC. Not sold: a standalone WhatsApp chatbot (ready-made from R$ 147 a month, and Meta has a free one) and finance tasks the ERP already does. Terms on the site: fixed scope, price and deadline, the goal in writing, a start with the team approving each step, running costs listed apart, and code, accounts and phone number in the client's name. The lead with orders is a positioning bet, not proven demand: validate it in about 15 interviews.
 
 Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 

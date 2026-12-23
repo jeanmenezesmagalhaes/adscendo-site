@@ -69,17 +69,13 @@
 .gain li { display: grid; grid-template-rows: auto auto 1fr auto auto; }
 .gain .times-x { font-size: clamp(76px, 8.2vw, 116px); }
 .gain h3 { margin-top: 22px; font-size: clamp(23px, 2vw, 27px); line-height: 1.1; letter-spacing: -0.035em; }
-.gain h3 + p { margin: 10px 0 24px; font-size: 18px; line-height: 1.42; letter-spacing: -0.015em; }
+.gain h3 + p { text-wrap: balance; margin: 10px 0 24px; font-size: 18px; line-height: 1.42; letter-spacing: -0.015em; }
 .gain .vs dd { font-size: 20px; } .gain .vs i { height: 26px; }
 .gain li > a { justify-self: start; margin-top: 10px; padding: 4px 0; font-size: 15px; color: var(--graphite); text-underline-offset: 3px; }
-.job { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(64px, 6vw, 88px); padding: clamp(28px, 4.6vw, 64px); border-radius: 28px; background: light-dark(#12173a, #1c2350); color: #f5f5f7; scroll-margin-top: 100px; }
+.job { display: flex; flex-wrap: wrap; gap: 28px clamp(32px, 5vw, 72px); align-items: center; justify-content: space-between; margin-top: clamp(64px, 6vw, 88px); padding: clamp(28px, 4.6vw, 64px); border-radius: 28px; background: light-dark(#12173a, #1c2350); color: #f5f5f7; scroll-margin-top: 100px; }
 .job h2 { font-size: clamp(30px, 3.9vw, 54px); line-height: 1.05; letter-spacing: -0.045em; text-wrap: balance; }
-.job > div { display: grid; gap: 24px; justify-items: start; }
-.job p { font-size: clamp(19px, 1.6vw, 22px); line-height: 1.42; letter-spacing: -0.018em; }
 .job .btn { background: #fff; color: #12173a; }
-.gain-note { margin-top: 24px; font-size: 15px; line-height: 1.5; color: var(--graphite); } .gain-note a { color: var(--ink); text-underline-offset: 3px; }
 @media (max-width: 1020px) { .gain { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 860px) { .job { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .gain { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- the demo: one message, lived twice ---------- */

@@ -370,14 +370,12 @@ const homePage = lang => {
   </section>
 
   <section class="band band--gray" id="${lang === "pt" ? "numeros" : "numbers"}">
-    <div class="wrap" data-rise=".h2, .lede, .gain li, .job">
+    <div class="wrap" data-rise=".h2, .gain li, .job">
       <h2 class="h2">${st.groups[0].h}</h2>
-      <p class="lede">${sh.lede}</p>
       <ul class="gain">
-        ${st.groups[0].items.map(x => `<li><p class="times-x">${x.x}</p><h3>${x.h}</h3><p>${x.p}</p>${bars(x.bars)}<a href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
+        ${st.groups[0].items.map(x => `<li><p class="times-x">${x.x}</p><h3>${x.h}</h3><p>${x.short}</p>${bars(x.bars)}<a href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
       </ul>
-      <div class="job" ${sectionAttrs(lang, "build")}><h2>${sh.text}</h2><div><p>${sh.we}</p><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div></div>
-      <p class="gain-note">${sh.note} <a href="${studiesPath(lang)}">${sh.more}</a></p>
+      <div class="job" ${sectionAttrs(lang, "build")}><h2>${sh.text}</h2><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
     </div>
   </section>
 

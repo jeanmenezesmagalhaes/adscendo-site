@@ -252,7 +252,7 @@ if (outro) {
   }
 }
 
-// The floating "Get in touch" shows once the hero is behind, and steps aside near the contact form and footer.
+// The floating "Get in touch" shows once the hero is behind, and steps aside near the contact form, the footer and the blue field with its own button.
 const floatCta = document.querySelector(".float-cta");
 if (floatCta) {
   floatCta.hidden = false;
@@ -274,7 +274,7 @@ if (floatCta) {
     idle = setTimeout(() => { away = false; travel = 0; floatCta.classList.remove("away"); }, 1200);
   };
   const watch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); show(); });
-  document.querySelectorAll("#contact, .outro").forEach(el => watch.observe(el));
+  document.querySelectorAll("#contact, .job, .outro").forEach(el => watch.observe(el));
   addEventListener("scroll", show, { passive: true });
   show();
 }

@@ -59,7 +59,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 
 - Founder experience with McDonald's, AT&T, Petronas, PagBank, Multilaser (claim stated by the founder; no logos or case material on hand, do not imply partnership or endorsement).
 - Three case studies, in this order (user decision, 2026-12-23: only these three): Tom, Prospector, Sidemed. Each tells which manual steps became software. The other projects left the site and their addresses redirect to `/work`.
-  - Tom is the main one: travel insurance made fully digital (quote, payment, policy, support, agency sales) to spend less on each sale and sell in volume. That is a goal, never a result. It is a Sidemed product, in early access on iPhone. Never call Tom an insurer ("seguradora"): its own terms say a partner insurer guarantees the policy, and insurer is a regulated term.
+  - Tom is the main one: travel insurance made fully digital (quote, payment, policy, support) to spend less on each sale and sell in volume. That is a goal, never a result. Support answers within 10 seconds, 24 hours a day, in 3 languages (stated by the founder, 2026-12-23). Agency sales stay out of the case (user decision). It is a Sidemed product, in early access on iPhone. Never call Tom an insurer ("seguradora"): its own terms say a partner insurer guarantees the policy, and insurer is a regulated term.
   - Prospector is Adscendo's own product, live with a 7-day free trial. Sidemed is the founder's company, a free app used in 17 countries.
 - No client testimonials, reviews, or US case studies yet. Do not fabricate any.
 

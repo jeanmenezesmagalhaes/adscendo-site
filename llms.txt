@@ -58,7 +58,7 @@ Your company does. The code, the accounts and the phone number stay in your name
 - [AI optimization](https://adscendo.pro/ai): A new website built so ChatGPT, Gemini and Perplexity can read, trust and recommend your business. AI optimization included, from $400 at launch. Portuguese: https://adscendo.pro/pt/ia
 - [Case studies](https://adscendo.pro/work): Three operations built by Adscendo and its founder: travel insurance sold in a conversation, customers found by AI and a digital health passport. Portuguese: https://adscendo.pro/pt/work
 - [Partner program](https://adscendo.pro/partners): Join the Adscendo AI referral partner program: introduce small businesses that need AI and earn 15% of every contract that closes. Free to join. Portuguese: https://adscendo.pro/pt/parceiros
-- [Tom](https://adscendo.pro/work/tom): How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume. Portuguese: https://adscendo.pro/pt/work/tom
+- [Tom](https://adscendo.pro/work/tom): How Tom, a Sidemed product, turned the quote, payment and support of travel insurance into software, to spend less per sale and sell in volume. Portuguese: https://adscendo.pro/pt/work/tom
 - [Prospector](https://adscendo.pro/work/prospector): How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up. Portuguese: https://adscendo.pro/pt/work/prospector
 - [Sidemed](https://adscendo.pro/work/sidemed): How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read. Portuguese: https://adscendo.pro/pt/work/sidemed
 

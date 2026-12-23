@@ -1578,7 +1578,7 @@ export const projects = [
       lede: "Tom quotes, takes the payment and looks after the customer. No paper and no forms.",
       summary: "Travel insurance from quote to support, with no paper and no forms. A Sidemed product.",
       seoTitle: "Tom case study: travel insurance, fully digital | Adscendo",
-      description: "How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume.",
+      description: "How Tom, a Sidemed product, turned the quote, payment and support of travel insurance into software, to spend less per sale and sell in volume.",
       intro: [
         "Buying travel insurance usually takes many hands. Someone prepares the quote, sends the proposal, checks the payment, emails the policy and helps the customer when something goes wrong. Every step takes time, and that cost ends up in the price.",
         "Tom was born to take that weight away. It is a product of Sidemed, the company of Adscendo's founder, and we built the whole operation.",
@@ -1587,11 +1587,10 @@ export const projects = [
         { h: "Every step became software", p: [
           { steps: ["Step", "The usual way", "With Tom"], rows: [
             ["Quote", "A form, then waiting for a proposal", "A conversation with the AI agent"],
-            ["Payment", "Someone sends the bill and checks it", "Pix, card or NuPay, inside the app"],
+            ["Payment", "Someone sends the bill and checks it", "All paid inside the app"],
             ["Policy", "A file lost in the inbox", "Kept in the app"],
-            ["Support", "Office hours and a phone queue", "The agent answers 24 hours a day, in 3 languages"],
+            ["Support", "In office hours, you talk to the broker, who calls the insurer", "A chat, 24 hours a day. The agent answers within 10 seconds, in 3 languages"],
             ["Cancellation", "Calls and emails", "Requested in the app, with a reference number"],
-            ["Agency sales", "Portal, spreadsheet and collecting payment", "The agency asks for the quote, the customer pays in the app"],
           ] },
           "Coverage and claims stay with the partner insurer. And when a customer wants to talk to a person, Tom calls someone from the team.",
         ] },
@@ -1599,16 +1598,12 @@ export const projects = [
           "Tom asks where you're going and when. Then it shows the plans with prices, and you pay in a few taps.",
           { fig: { kind: "phones", imgs: [img("tom/ask-m.webp", 780, 1595), img("tom/plan-m.webp", 780, 1595), img("tom/pay-m.webp", 780, 1595)], cap: "Where to, which plan and the payment, in the same app." } },
         ] },
-        { h: "The agency just asks for a quote", p: [
-          "A travel agency asks the AI agent it already uses for a quote. The insurance shows up in the customer's app, the customer pays, and the agency follows its commission in the portal.",
-          { fig: { kind: "browser", img: img("tom/agencies.webp", 1600, 1000), cap: "The page where agencies connect Tom to their own AI agent." } },
-        ] },
         { h: "Lower cost, higher volume", p: [
           "When software quotes, charges and answers, selling one more policy adds almost no work for the team. That is Tom's bet: spend less on each sale and sell travel insurance in volume.",
           "Today Tom is in early access on iPhone. Android comes next.",
         ] },
         { h: "What we built", p: [
-          ["<b>The app</b>, with the conversation, the payment and the policy.", "<b>The AI agent</b>, which quotes and answers customers.", "<b>The systems behind it</b>, for quotes, payments and the support team.", "<b>The agency portal</b>, with sales and commissions.", "<b>The brand and the site</b>."],
+          ["<b>The app</b>, with the conversation, the payment and the policy.", "<b>The AI agent</b>, which quotes and answers customers.", "<b>The systems behind it</b>, for quotes, payments and the support team.", "<b>The brand and the site</b>."],
         ] },
       ],
       closing: { h: "And in your company?", p: "Almost every business has a quote, a payment and a support request that pass through many hands. We learn that path and build the AI that takes it over." },
@@ -1619,7 +1614,7 @@ export const projects = [
       lede: "O Tom faz a cotação, recebe o pagamento e atende o cliente. Sem papel e sem formulário.",
       summary: "Seguro viagem da cotação ao atendimento, sem papel e sem formulário. Um produto da Sidemed.",
       seoTitle: "Case Tom: seguro viagem 100% digital | Adscendo",
-      description: "Como o Tom, um produto da Sidemed, transformou cotação, pagamento, atendimento e venda por agências em sistema, para gastar menos por venda e vender em volume.",
+      description: "Como o Tom, um produto da Sidemed, transformou cotação, pagamento e atendimento em sistema, para gastar menos por venda e vender em volume.",
       intro: [
         "Contratar um seguro viagem costuma passar por muitas mãos. Alguém faz a cotação, manda a proposta, confere o pagamento, envia a apólice e atende o cliente quando algo dá errado. Cada etapa toma tempo, e esse custo entra no preço.",
         "O Tom nasceu para tirar esse peso. É um produto da Sidemed, empresa do fundador da Adscendo, e nós construímos a operação inteira.",
@@ -1628,11 +1623,10 @@ export const projects = [
         { h: "Cada etapa virou sistema", p: [
           { steps: ["Etapa", "O jeito comum", "Com o Tom"], rows: [
             ["Cotação", "Formulário e espera pela proposta", "Uma conversa com o agente de IA"],
-            ["Pagamento", "Alguém manda a cobrança e confere", "Pix, cartão ou NuPay, dentro do app"],
+            ["Pagamento", "Alguém manda a cobrança e confere", "Tudo pago dentro do app"],
             ["Apólice", "Um arquivo perdido no email", "Guardada no app"],
-            ["Atendimento", "Horário comercial e fila no telefone", "O agente responde 24 horas, em 3 idiomas"],
+            ["Atendimento", "Em horário comercial, você fala com o corretor e ele liga para a seguradora", "Uma conversa no chat, 24 horas por dia. O agente responde em até 10 segundos, em 3 idiomas"],
             ["Cancelamento", "Ligações e emails", "Pedido no app, com protocolo"],
-            ["Venda por agências", "Portal, planilha e cobrança", "A agência pede a cotação e o cliente paga no app"],
           ] },
           "A cobertura e a análise de sinistro continuam com a seguradora parceira. E, quando o cliente quer falar com uma pessoa, o Tom chama alguém do time.",
         ] },
@@ -1640,16 +1634,12 @@ export const projects = [
           "O Tom pergunta para onde você vai e quando. Depois mostra os planos com o preço, e você paga em poucos toques.",
           { fig: { kind: "phones", imgs: [img("tom/ask-m.pt.webp", 780, 1595), img("tom/plan-m.pt.webp", 780, 1595), img("tom/pay-m.pt.webp", 780, 1595)], cap: "O destino, o plano e o pagamento, no mesmo app." } },
         ] },
-        { h: "A agência só pede a cotação", p: [
-          "A agência de viagens pede a cotação ao agente de IA que ela já usa. O seguro aparece no app do cliente, ele paga, e a agência acompanha a comissão no portal.",
-          { fig: { kind: "browser", img: img("tom/agencies.pt.webp", 1600, 1000), cap: "A página em que a agência conecta o Tom ao próprio agente de IA." } },
-        ] },
         { h: "Menos custo, mais volume", p: [
           "Quando o sistema cota, cobra e atende, vender mais um seguro quase não dá mais trabalho à equipe. Essa é a aposta do Tom: gastar menos em cada venda e vender seguro viagem em volume.",
           "Hoje o Tom está em versão antecipada para iPhone. O próximo passo é o Android.",
         ] },
         { h: "O que construímos", p: [
-          ["<b>O app</b>, com a conversa, o pagamento e o seguro.", "<b>O agente de IA</b>, que faz a cotação e atende o cliente.", "<b>Os sistemas por trás</b>, para cotações, pagamentos e a equipe de atendimento.", "<b>O portal das agências</b>, com vendas e comissões.", "<b>A marca e o site</b>."],
+          ["<b>O app</b>, com a conversa, o pagamento e o seguro.", "<b>O agente de IA</b>, que faz a cotação e atende o cliente.", "<b>Os sistemas por trás</b>, para cotações, pagamentos e a equipe de atendimento.", "<b>A marca e o site</b>."],
         ] },
       ],
       closing: { h: "E na sua empresa?", p: "Quase toda empresa tem uma cotação, uma cobrança e um atendimento que passam por muitas mãos. Nós entendemos esse caminho e desenvolvemos a IA que assume ele." },

@@ -1,4 +1,4 @@
-// POST /api/lead: the contact chat's "Send". Emails the summary to Jean through Resend (https://resend.com).
+// POST /api/lead: the booking form. Emails the summary to Jean through Resend (https://resend.com).
 // No dependencies. Environment (Vercel project settings, or .env.local for src/serve.mjs):
 //   RESEND_API_KEY  required; without it the lead is only logged and the chat falls back to WhatsApp
 //   LEAD_TO         inbox that receives the leads (default below)

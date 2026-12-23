@@ -21,7 +21,7 @@
       ]
     },
     {
-      "source": "/assets/(demo|og)/(.*)",
+      "source": "/assets/(demo|og|city)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -54,12 +54,94 @@
   ],
   "rewrites": [
     {
-      "source": "/(services|portfolio|seo|how-we-work|about|faq|contact)",
+      "source": "/(services|about|contact)",
       "destination": "/"
     },
     {
-      "source": "/pt/(servicos|portfolio|seo|como-trabalhamos|sobre|perguntas|contato)",
+      "source": "/pt/(servicos|sobre|contato)",
       "destination": "/pt"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/seo",
+      "destination": "/ai",
+      "permanent": true
+    },
+    {
+      "source": "/pt/seo",
+      "destination": "/pt/ia",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work",
+      "destination": "/ai-consulting",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/ai-agents",
+      "permanent": false
+    },
+    {
+      "source": "/work/minha-companhia",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/adscendo",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/blip",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/orbit",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/portfolio",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/como-trabalhamos",
+      "destination": "/pt/consultoria-ia",
+      "permanent": false
+    },
+    {
+      "source": "/pt/perguntas",
+      "destination": "/pt/agentes-de-ia",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/minha-companhia",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/adscendo",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/blip",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/orbit",
+      "destination": "/pt/work",
+      "permanent": false
     }
   ]
 }

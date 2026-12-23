@@ -229,20 +229,31 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 - **Error Red** (error-red): Functional only. Invalid field border and error status text. It is never decorative.
 
 ### Named Rules
+**The Neutral Home Rule (2026-12-22).** The home has no accent color. Color comes only from the city film and from the products' own screens. Yellow windows, drawn buildings and any flat illustration of the city were tried and rejected by the user as childish for a serious B2B company: don't bring them back.
+
+**Black, gray and white (user decision, 2026-12-23).** The identity has no other color: no navy, no yellow period in the wordmark, no bluish grays. The icon is the white cloud on black (`favicon.svg`, `apple-touch-icon.png`); do not redraw it. `brand/guia-da-marca.html` and `brand/kit` still show the rejected navy and yellow version.
+
 **The No-Accent Rule.** Adscendo's own chrome has no brand hue. Saturated color (pine green #1f4d3f, terracotta #b5401f, plum #6b3a4e, star gold #e3a008) is allowed only inside illustrated client work, in device frames or mini screens, and each illustrated client brings its own palette. One exception: on hover, each project card on the home page takes a very light tint drawn from that project's own palette (cool slate for Prospector, rosé for Tom, sage for Minha companhia, light blue for Sidemed), all at the same lightness as mist.
 
-**The One Black Band Rule.** A page carries at most one full-bleed #000 band, and it holds the page's key moment: the 2026 timeline on the home page, the next-project link on a story page. Gray bands alternate with white around it.
+**The One Black Band Rule.** A page carries at most one full-bleed #000 band, and it holds the page's key moment: the next-project link on a story page. Gray bands alternate with white around it.
 
 **The Tone-Step Rule.** Separate regions by stepping tone (canvas to mist, black to ink, ink to dark-raised) or by space. Never draw a hairline between sections, list rows, or cards in page chrome. Row rules may appear inside illustrated UIs, where they belong to the depicted product.
 
 ### Dark Mode
-The page follows the system's light or dark setting until the visitor picks one with the round toggle in the nav (saved in `localStorage`; picking the system's own scheme forgets the choice). Every token in `assets/site.css` is a `light-dark()` pair, and an element's `color-scheme` decides which side it gets. In dark: canvas #000, mist band #141416, cards on a band #1f1f21, chips #2c2c2e, ink #f5f5f7, graphite #a1a1a6, muted #86868b.
+The page follows the system's light or dark setting until the visitor picks one with the toggle in the footer (saved in `localStorage`; picking the system's own scheme forgets the choice). Every token in `assets/site.css` is a `light-dark()` pair, and an element's `color-scheme` decides which side it gets. In dark: canvas #000, mist band #141416, cards on a band #1f1f21, chips #2c2c2e, ink #f5f5f7, graphite #a1a1a6, muted #86868b.
 
 **The Inverse Rule.** Accent surfaces take the scheme opposite to the page: the one black band, the dark tile, the CTA strip, and the nav while it sits over the band. In dark mode the black band becomes a light #f5f5f7 band, so it stays the page's key moment. Its "now" row flips back.
 
 **Devices stay true.** Screens inside device frames (screenshots, the Prospector demo, the phone) keep their light look; only the browser frame's toolbar turns dark. Project cards' hover tints become a dark tone of the same hue.
 
 ## Typography
+
+**One size per role (user decision, 2026-12-23).** Titles, subtitles and text were all large and about 25 sizes were in use. The scale now lives in `assets/site.css` as tokens and this list wins over any size named elsewhere in this file: title 32-64px (`--t-title`), section 26-40px (`--t-section`), block 20-24px (`--t-block`), lede 18-20px (`--t-lede`), text 17px (`--t-body`), menu, captions and labels 14px (`--t-small`), the one big number 44-88px (`--t-figure`). Buttons and form fields are 16px. Never set a new size; pick a role.
+
+**Phone rhythm (user decision, 2026-12-23).** One side margin, 20px, on every page and in the menu. 56px above and below a section, 24-28px from its title to its content, 6-8px between buttons of the same group. The booking form is four fields and one button: day and time are native selects that come filled in, never a wall of time buttons (user decision, 2026-12-23). The footer is as tall as its content. The booking form, title to button, fits one iPhone screen above Safari's bar. The page never scrolls by itself, and nothing floats over the form (the cookie notice waits).
+
+**One page width.** 1080px on every page, home included, and the menu keeps the same place, links and button on all of them. Article and case study: 840px for title, picture and text together, so text is as wide as the picture.
+
 
 **Display Font:** Geist (with -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial)
 **Body Font:** Geist (same stack)
@@ -275,7 +286,7 @@ Grids are asymmetric two-column layouts (1.15fr / .85fr tiles, .9fr / 1.1fr cont
 
 The hero is centered, and so is the compare stage. Everything after them is left-aligned.
 
-The nav is sticky at 52px and translucent. Its links hide below 720px, leaving the brand and a small pill button.
+The nav is sticky at 52px and translucent. Three plain links and one button, no drop-downs (user decision, 2026-12-23): AI consulting, Our work, AI studies. Language and dark mode are in the footer. Up to 940px the links move into a full-screen sheet.
 
 Observed breakpoints are 560, 640, 720, 760, 820 and 860px. They are recorded as built, not yet consolidated.
 
@@ -359,9 +370,36 @@ The house ease is `cubic-bezier(.16, 1, .3, 1)`. When section parts (headline, l
 - **Do** keep content visible without script and give every scroll-driven effect a reduced-motion fallback.
 
 ### Don't:
-- **Don't** introduce a brand accent color in page chrome, links, buttons or focus states.
+- **Don't** introduce a brand accent color in page chrome, links, buttons or focus states (the lit period of the wordmark is the only exception).
 - **Don't** draw hairline dividers between sections, list rows or cards. The #d2d2d7 line is for form fields and the browser frame only.
 - **Don't** put eyebrows or kickers above headings. The headline opens the section.
 - **Don't** add shadows at rest to anything that is not a device frame or mini screen.
 - **Don't** let a headline run past two lines.
 - **Don't** reuse the "before" illustration's fonts, gradients or text-shadow outside that illustration.
+
+## Home page: the city
+
+The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the older home described above (centered two-tone hero, Prospector demo, quick form, compare stage, timeline). Those notes still hold for the inner pages where the parts exist.
+
+- **City hero.** A full-screen film of São Paulo, photorealistic (user decision: no modeled or boxy city). It follows the page's theme: dark is night, light is day, and switching plays the real dusk or dawn while the page's colors turn (`.theme-turn`). At night a canvas over the film turns windows off and on. A soft veil of daylight behind the headline keeps it readable. No day/night button: only the theme button in the bar. Reduced motion and data saving get the still pictures.
+- **Headline over the whole width, then two columns:** one sentence and the action on the left, the demo on the right. One column, centered, on phones. Headline, sentence, button and demo all fit the first screen from 360x740 up; check 1280x720 too.
+- **The race (`.race`, the home's signature).** The same team, the same day, the same 10 proposals, without AI and with AI, side by side (user decision, 2026-12-23: the earlier scene, one message turning into an order, a label and a reply, did not show that AI makes a company more productive). A clock runs from 8:00 to 18:00 while each page is written and turns solid: gray without AI, ink with AI, the same code as the chart below. It ends at 6 against 10, the MIT result behind the 1.7x, so the two numbers change only with that study. Caption of one line that never changes the card's height. No robot, no avatar, no check marks, no "Example" label. It plays while on screen and has a pause button. Reduced motion and no JavaScript show the end of the day. Data in `src/content.mjs` (`race`).
+- **Numbers (`.gain`).** One study on screen at a time (user decision, 2026-12-23: four numbers together were too many). Four topic names as plain text, the chosen one in ink; two thick bars on a fixed scale, gray without AI and always the same length, ink with AI, growing to its multiple; one very large number, one sentence, the source. It moves on every 5 seconds while on screen, waits under the pointer, stops when a topic is picked, and does not move by itself with reduced motion. Below it one black field (`.job`, light in the dark theme) says what Adscendo does and carries the action.
+- **Three sections, one language each.** Hero is cinema, numbers are type, contact is the conversation. Do not add sections.
+- **One action, one name.** "Agendar uma reunião" / "Schedule a meeting" everywhere on the home.
+
+## Study comparisons
+
+`.gain-panel` in `assets/home.css`: two bars on one scale (`--n` is the multiple). Gray is without AI, full ink is with AI, and only the value with AI is written. No other color, no axis, no icon.
+
+## The article
+
+`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. Title, text and picture share one width, 1080px (user decision, 2026-12-23: a narrow column makes the text look longer), with text at 18 to 24px, short paragraphs, headings of up to two lines, sources linked inside the sentences. The header has only the title, one sentence and the date; author and full source list close the page (user decision, 2026-12-23).
+
+**Case studies.** Same column as the article (`.post`): the outcome as title, one sentence, the site and the app together, the problem, then a table (`.versus`) with each step, the usual way and the way with the product. The table becomes one card per step on phones. `/work` shows the three as wide cards, Tom first and larger.
+
+**Charts (`.chart`).** After the paragraph with a study, a chart repeats it, newspaper style: the finding as title, what is counted, the drawing, the source with its year. One form per kind of data: units for work done, bars for a multiple, lines for a team over time, dots for "out of every 100", columns for company sizes. Gray is without AI, ink is with AI. Only numbers from the study; anything worked out says so beside the source.
+
+## Pointer
+
+The system cursor everywhere (user decision, 2026-12-23). No custom cursor.

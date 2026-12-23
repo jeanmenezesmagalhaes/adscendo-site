@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="facebook-domain-verification" content="wzz2ygucbtcraro5f6os35r0nj7oy2">
-<title>Adscendo | Small business websites, found on Google and AI</title>
-<meta name="description" content="Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch.">
+<title>AI Implementation Agency for Businesses | Adscendo</title>
+<meta name="description" content="Adscendo is an AI implementation agency. We learn how your company works and build the AI that makes your team more productive.">
 <meta property="og:site_name" content="Adscendo">
-<meta property="og:title" content="Adscendo | Small business websites, found on Google and AI">
-<meta property="og:description" content="Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch.">
+<meta property="og:title" content="AI Implementation Agency for Businesses | Adscendo">
+<meta property="og:description" content="Adscendo is an AI implementation agency. We learn how your company works and build the AI that makes your team more productive.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -16,10 +16,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:url" content="https://adscendo.pro/">
-<meta property="og:image" content="https://adscendo.pro/assets/og/prospector/globe.jpg">
+<meta property="og:image" content="https://adscendo.pro/assets/og/home.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="Prospector: Find the businesses that need you, and start the conversation.">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Get more done with the same team. São Paulo, Brazil, seen from above.">
 <link rel="canonical" href="https://adscendo.pro/">
 <link rel="alternate" hreflang="en" href="https://adscendo.pro/">
 <link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt">
@@ -28,9 +28,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/cursor.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -45,12 +44,12 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
-    const boxes = [...document.querySelectorAll(".proj, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
-    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj")) || boxes[0];
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
-    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
   };
 
   let named = [];
@@ -72,223 +71,140 @@
     e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
   });
 })();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"WebPage","@id":"https://adscendo.pro/","url":"https://adscendo.pro/","name":"Adscendo | Small business websites, found on Google and AI","description":"Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch.","inLanguage":"en","isPartOf":{"@id":"https://adscendo.pro/#website"},"about":{"@id":"https://adscendo.pro/#org"},"primaryImageOfPage":"https://adscendo.pro/assets/og/prospector/globe.jpg"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","description":"Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch.","slogan":"From complexity to forward motion.","address":{"@type":"PostalAddress","addressCountry":"BR"},"logo":"https://adscendo.pro/apple-touch-icon.png","image":"https://adscendo.pro/assets/og/prospector/globe.jpg","hasMap":"https://maps.google.com/?cid=2100136628409895635","email":"jean@adscendo.pro","telephone":"+5551993271160","foundingDate":"2026-10-27","priceRange":"$400–$2,000","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Brazil"}],"knowsLanguage":["en","pt-BR"],"knowsAbout":["Web design","Web development","App development","Search engine optimization","Generative engine optimization","Local SEO"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"jean@adscendo.pro","telephone":"+5551993271160","availableLanguage":["English","Portuguese"]},"founder":{"@id":"https://adscendo.pro/#jean"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"What we build","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"A new website, from scratch","provider":{"@id":"https://adscendo.pro/#org"}},"price":400,"priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"A new version of your website","provider":{"@id":"https://adscendo.pro/#org"}},"price":840,"priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"A new website, with your integrations","provider":{"@id":"https://adscendo.pro/#org"}},"price":1900,"priceCurrency":"USD"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apps","description":"When a website isn't enough: apps your customers open every day.","provider":{"@id":"https://adscendo.pro/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Show up on Google","description":"Google needs to understand what you do and where you do it. We give it fast pages, clear organization and the words your customers really type.","provider":{"@id":"https://adscendo.pro/#org"}}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Get recommended by AI","description":"Ask ChatGPT, Gemini or Perplexity for a recommendation and they read the web, then name a few businesses. We make your site easy for them to read, trust and recommend.","provider":{"@id":"https://adscendo.pro/#org"}}}]},"sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","jobTitle":"Founder","url":"https://adscendo.pro/","alternateName":"Jean Menezes Magalhães","image":"https://adscendo.pro/assets/jean.webp","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"FAQPage","@id":"https://adscendo.pro/#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What does Adscendo do?","acceptedAnswer":{"@type":"Answer","text":"Adscendo is a web design and development studio that builds websites and apps for small and mid-size businesses. Every site is designed for phones, loads fast and is set up to be found on Google and recommended by AI assistants like ChatGPT, Gemini and Perplexity."}},{"@type":"Question","name":"How does a project work?","acceptedAnswer":{"@type":"Answer","text":"In three steps. First we meet to learn how your business works and where you want to go. Then we design and build a first version you can try on your own phone and computer. Finally we adjust what's needed and put it live. You never have to touch anything technical."}},{"@type":"Question","name":"How much does a website cost?","acceptedAnswer":{"@type":"Answer","text":"Our websites run from $400 to $1,900 at launch prices, one price for the whole project. Our website cost guide compares builders, freelancers and agencies and explains what changes the price."}},{"@type":"Question","name":"Do you work with businesses outside the US?","acceptedAnswer":{"@type":"Answer","text":"Yes. Adscendo is a Brazilian studio that works remotely with businesses in the United States, Brazil and anywhere else, in English or Portuguese. Your site can have one language or several."}},{"@type":"Question","name":"Who founded Adscendo, and where is it based?","acceptedAnswer":{"@type":"Answer","text":"Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. Before Adscendo he spent years designing and building digital products for enterprise companies, including projects for McDonald's, AT&T, Petronas, PagBank and Multilaser. The studio is based in Brazil and works remotely with small businesses in English and Portuguese."}},{"@type":"Question","name":"How do I get started?","acceptedAnswer":{"@type":"Answer","text":"Answer a few questions in the chat at adscendo.pro. It takes less than a minute and gives you a first estimate right away. We reply within 6 hours by email, or on WhatsApp if you prefer."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","inLanguage":["en","pt-BR"],"publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"WebPage","@id":"https://adscendo.pro/","url":"https://adscendo.pro/","name":"AI Implementation Agency for Businesses | Adscendo","description":"Adscendo is an AI implementation agency. We learn how your company works and build the AI that makes your team more productive.","inLanguage":"en","isPartOf":{"@id":"https://adscendo.pro/#website"},"about":{"@id":"https://adscendo.pro/#org"},"primaryImageOfPage":"https://adscendo.pro/assets/og/home.jpg"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","description":"Adscendo is an AI implementation agency. We learn how your company works and build the AI that makes your team more productive.","slogan":"An AI implementation agency.","address":{"@type":"PostalAddress","addressCountry":"BR"},"logo":"https://adscendo.pro/apple-touch-icon.png","image":"https://adscendo.pro/assets/og/home.jpg","hasMap":"https://maps.google.com/?cid=2100136628409895635","email":"jean@adscendo.pro","telephone":"+5551993271160","foundingDate":"2026-10-27","areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Brazil"}],"knowsLanguage":["en","pt-BR"],"knowsAbout":["AI agents","Custom AI agents","Artificial intelligence","AI implementation","AI consulting","AI automation","Workflow automation"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"jean@adscendo.pro","telephone":"+5551993271160","availableLanguage":["English","Portuguese"]},"founder":{"@id":"https://adscendo.pro/#jean"},"hasOfferCatalog":{"@type":"OfferCatalog","name":"AI agents","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI consulting","description":"We study your process and find where AI helps","provider":{"@id":"https://adscendo.pro/#org"},"url":"https://adscendo.pro/ai-consulting"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI automation","description":"For what your team copies and pastes","provider":{"@id":"https://adscendo.pro/#org"},"url":"https://adscendo.pro/ai-automation"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI agents","description":"Orders, payments, purchasing and scheduling","provider":{"@id":"https://adscendo.pro/#org"},"url":"https://adscendo.pro/ai-agents"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Orders","description":"Reads the order, records it, tells the warehouse and replies to the customer.","provider":{"@id":"https://adscendo.pro/#org"}}}]},"sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","jobTitle":"Founder","url":"https://adscendo.pro/","alternateName":"Jean Menezes Magalhães","image":"https://adscendo.pro/assets/jean.webp","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9G2FPBFF2S"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("consent","default",{analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});gtag("js",new Date());gtag("config","G-9G2FPBFF2S")</script>
+<link rel="stylesheet" href="/assets/home.css">
 </head>
-<body>
+<body class="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="contrast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.8" r=".55"/><circle cx="4.5" cy="1.8" r=".55"/><circle cx="7.4" cy="1.8" r=".55"/><circle cx="10.299999999999999" cy="1.8" r=".55"/><circle cx="1.6" cy="5.3" r=".55"/><circle cx="4.5" cy="5.3" r=".55"/><circle cx="7.4" cy="5.3" r=".55"/><circle cx="10.299999999999999" cy="5.3" r=".55"/><circle cx="1.6" cy="8.8" r=".55"/><circle cx="4.5" cy="8.8" r=".55"/><circle cx="7.4" cy="8.8" r=".55"/><circle cx="10.299999999999999" cy="8.8" r=".55"/></g></symbol>
   <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
   <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
 </svg><a class="btn btn--sm skip" href="#main">Skip to content</a>
-<div class="offer" role="region" aria-label="Last launch spots">
-  <p><b>Last launch spots.</b> Our first projects are signed, and only a few spots are left at up to 50% off. <a href="/#contact">Claim yours<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
-  <button class="offer-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-</div>
-<header class="nav" id="top">
+<header class="nav nav--clear" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg>Adscendo.</a>
-    <ul>
-      <li class="has-menu"><a href="/#build">Services<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>More efficiency and profit with AI</span></a><a href="/ai-automation"><b>AI automation</b><span>Automate the work your team repeats</span></a><a href="/websites"><b>Websites</b><span>Fast sites, found on Google and AI</span></a><a href="/apps"><b>Apps</b><span>For iPhone, Android and the web</span></a></div></div></li>
-      <li class="has-menu"><a href="/#work">Portfolio<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/#process">How we work</a></li>
-      <li><a href="/#about">About</a></li>
-    </ul>
-    <a class="lang" href="/pt" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#contrast"/></svg></button>
-    <a class="btn btn--sm" href="/#contact">Get in touch</a>
+    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></a>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+    <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">Services</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/websites">Websites</a></li><li><a href="/apps">Apps</a></li></ul>
-      <p class="sheet-label">Portfolio</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/#process">How we work</a></li><li><a href="/#about">About</a></li></ul>
-      <a class="btn sheet-cta" href="/#contact">Get in touch</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#contrast"/></svg>Dark mode</button>
-      </div>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+      <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
     </nav>
   </div>
 <main id="main">
-  <section class="hero wrap">
-    <h1>Ideas, made real.<br><span>Designed and built.</span></h1>
-    <p class="sub">Your business deserves to be seen. We build websites and apps that get it found on Google and recommended by AI.</p>
-    <div class="actions-row"><a class="btn" href="/#work">See our work</a><a class="btn btn--ghost" href="/#contact">Start a project</a></div>
-    <div class="demo-intro"><span class="demo-label"><i></i>Live demo</span><p><strong>This is Prospector, a product we built.</strong> It finds new clients for you on the map, so you spend your time closing deals instead of searching for them.</p></div>
-    <div class="duo duo--demo"><div class="browser browser--link" data-cursor="view"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Prospector</span></div><div class="demo" data-demo="en"><picture><source media="(max-width: 600px)" srcset="/assets/demo/en-narrow.webp" width="1040" height="650"><img src="/assets/demo/en-wide.webp" width="1600" height="1000" alt="Prospector's AI pilot finding businesses on a map" fetchpriority="high" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true"></video></div><a class="demo-hit" href="/work/prospector" aria-label="Prospector: Find the businesses that need you, and start the conversation."></a></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><div class="ai-screen" aria-label="What the AI learned">
-    <div class="ai-top"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M19.4 26H35A7 7 0 1 0 31.37 13.02A8.5 8.5 0 0 0 14.53 15.22A5.5 5.5 0 0 0 8.55 23.73" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14.2" cy="26" r="2.2" fill="currentColor"/></svg><span class="ai-tabs"><i>Map</i><i>CRM</i><i class="on">AI</i></span></div>
-    <p class="ai-title">What the AI learned</p><p class="ai-sub">From your last 122 leads with a result.</p>
-    <div class="ai-kpis"><div><span>Expected replies</span><b>14</b><small>likely 11–17</small></div><div><span>New clients</span><b>3</b><small>from 48 open leads</small></div><div><span>Reply rate</span><b>18%</b><small>22 of 122 replied</small></div><div><span>Is the AI right?</span><b>17 / 18%</b><small>predicted / actual</small></div></div>
-    <div class="ai-card"><p class="ai-h">What's working</p><div class="ai-row"><span>Tone</span><b>Friendly</b><small>21% replied, 96 sends</small></div><div class="ai-row"><span>Best time</span><b>Tue–Thu, 9–11 a.m.</b><small>2× more replies</small></div><div class="ai-row"><span>Follow-up</span><b>After 3 days</b><small>27% of replies</small></div></div>
-    <div class="ai-card"><p class="ai-h">When replies arrive</p><div class="ai-bar best"><span>1st email</span><i><b style="--w:100%"></b></i><em>62%</em></div><div class="ai-bar"><span>1st follow-up</span><i><b style="--w:43.54838709677419%"></b></i><em>27%</em></div><div class="ai-bar"><span>2nd follow-up</span><i><b style="--w:17.741935483870968%"></b></i><em>11%</em></div></div>
-    <div class="ai-card"><p class="ai-h">Who replies most</p><div class="ai-bar best"><span>Med spas</span><i><b style="--w:100%"></b></i><em>26%</em></div><div class="ai-bar"><span>Dentists</span><i><b style="--w:73.07692307692307%"></b></i><em>19%</em></div><div class="ai-bar"><span>Chiropractors</span><i><b style="--w:46.15384615384615%"></b></i><em>12%</em></div><div class="ai-bar"><span>Roofing</span><i><b style="--w:30.76923076923077%"></b></i><em>8%</em></div></div>
-    <p class="ai-note">Sample data</p>
-  </div></div></div></div></div>
-  </section>
-
-  <section class="band band--black consult" id="consultoria">
-    <div class="wrap" data-rise=".eyebrow, .h2, .lede, .tile">
-      <p class="eyebrow">AI consulting</p>
-      <h2 class="h2">A more efficient business.<br>And a more profitable one.</h2>
-      <p class="lede">We find where AI cuts time and cost in your business, then put it to work with your team. No endless project: we start where the payoff shows up first.</p>
-      <div class="tiles tiles--plain">
-        <article class="tile tile--dark"><h3>Less busywork</h3><p>Work your team does by hand today runs on its own: spreadsheets, data entry, paperwork and routine replies.</p></article>
-        <article class="tile tile--dark"><h3>More sales, same team</h3><p>AI agents that answer, qualify leads and follow up, so your people can focus on closing.</p></article>
-        <article class="tile tile--dark"><h3>Faster customer service</h3><p>Answers right away, at any hour, using your business's own information, with a person close by when it's needed.</p></article>
+  <section class="city-hero">
+    <div class="city" data-city role="img" aria-label="São Paulo, Brazil, seen from above"><picture class="city-still city-still--day"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/day-tall.webp" width="608" height="1080"><img src="/assets/city/day.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><picture class="city-still city-still--night"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/night-tall.webp" width="608" height="1080"><img src="/assets/city/night.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture><canvas aria-hidden="true"></canvas></div>
+    <div class="wrap">
+      <h1>Get more done <br>with the same team.</h1>
+      <div class="city-act">
+        <p class="city-sub">We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.</p>
+        <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a></div>
       </div>
-      <p class="section-cta actions-row"><a class="btn" href="/ai-consulting">Explore AI consulting</a><a class="link" href="/ai-consulting#projects">See our AI projects<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+      <div class="race" data-race>
+          <div class="race-bar" aria-hidden="true"><b>Same team, same day.</b><time></time></div>
+          <button type="button" class="race-pause" data-pause="Pause the animation" data-play="Resume the animation" aria-label="Pause the animation" hidden><i></i></button>
+          <div class="race-lanes" aria-hidden="true">
+            <div class="lane" data-done="6">
+              <p><span>Without AI</span><b>6</b> <i data-one="proposal" data-many="proposals">proposals</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s></div>
+            </div>
+            <div class="lane lane--ai" data-done="10">
+              <p><span>With AI</span><b>10</b> <i data-one="proposal" data-many="proposals">proposals</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s></div>
+            </div>
+          </div>
+          <p class="race-say" aria-hidden="true" data-start="10 proposals to write.">With AI, teams do more.</p>
+          <p class="sr">Same team, same day, 10 proposals to write. Without AI, 6 get done. With AI, all 10.</p>
+        </div>
     </div>
   </section>
 
-  <section class="band band--gray process" id="process" data-path="/how-we-work" data-alt="/pt/como-trabalhamos">
-    <div class="process-pin">
-      <div class="wrap" data-rise=".h2, .lede">
-        <h2 class="h2">How we work.</h2>
-        <p class="lede">Simple, from the first conversation to launch day.</p>
-        <ol class="steps">
-        <li class="step"><p class="num">01</p><h3>Listen</h3><p>We meet, learn how your business works, what gets in the way and where you want to go. Then we show you how we can help.</p></li>
-        <li class="step"><p class="num">02</p><h3>Build</h3><p>We design and build a first version, and you see it working on your own phone and computer.</p></li>
-        <li class="step"><p class="num">03</p><h3>Launch</h3><p>We adjust whatever is needed and put it live for you. You never have to touch anything technical.</p></li>
-        </ol>
-        <p class="section-cta"><a class="btn" href="/#contact">Start with a conversation</a></p>
+  <section class="band band--gray" id="numbers">
+    <div class="wrap" data-rise=".h2, .gain, .job">
+      <h2 class="h2">How much AI multiplies.</h2>
+      <div class="gain" data-gain>
+        <div class="gain-tabs" role="tablist" aria-label="How much AI multiplies."><button type="button" role="tab" id="tab-output" aria-controls="gain-output" aria-selected="true">Work done</button><button type="button" role="tab" id="tab-clients" aria-controls="gain-clients" aria-selected="false">Customers served</button><button type="button" role="tab" id="tab-sales" aria-controls="gain-sales" aria-selected="false">Sales going up</button><button type="button" role="tab" id="tab-revenue" aria-controls="gain-revenue" aria-selected="false">Revenue</button></div>
+        <div class="gain-stage">
+          <div class="gain-panel is-on" role="tabpanel" id="gain-output" aria-labelledby="tab-output">
+            <h3>Work done</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.67"></i>1.7x</dd></div></dl>
+            <p>Almost 17 proposals in the time of 10. <a href="/ai-studies#output">MIT, 2023</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-clients" aria-labelledby="tab-clients">
+            <h3>Customers served</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.55"></i>1.5x</dd></div></dl>
+            <p>One accountant serves 15 clients instead of 10. <a href="/ai-studies#clients">Stanford and MIT, 2025</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-sales" aria-labelledby="tab-sales">
+            <h3>Sales going up</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.629"></i>1.6x</dd></div></dl>
+            <p>Sales rose at 19 in 100 companies. Without AI, 12. <a href="/ai-studies#sales">US Census Bureau, 2026</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-revenue" aria-labelledby="tab-revenue">
+            <h3>Revenue</h3>
+            <dl><div><dt>AI, without knowing where to use it</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>AI in the right place</dt><dd><i aria-hidden="true" style="--n:1.9"></i>1.9x</dd></div></dl>
+            <p>$190,000 instead of $100,000. <a href="/ai-studies#revenue">INSEAD and Harvard, 2026</a></p>
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="band" id="work" data-path="/portfolio" data-alt="/pt/portfolio">
-    <div class="wrap" data-rise=".h2, .lede, .proj">
-      <h2 class="h2">Our work.</h2>
-      <p class="lede">Products and websites we have designed.</p>
-      <ul class="projects">
-      <li class="proj" style="--tint:#e8edf4" data-cursor="view">
-        <div class="text"><p class="eyebrow">Sales</p><h3>Prospector</h3><p>Finds businesses on the map, analyzes each one, writes a personal email and tracks every lead in a CRM.</p><div class="proj-actions"><a class="link stretch" href="/work/prospector">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn--sm cta" href="https://prospector.adscendo.pro/" target="_blank" rel="noopener">Try it free<svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/globe.webp" width="1600" height="1000" alt="Prospector" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#f4e6ea" data-cursor="view" data-cursor-color="#8e3b4f" data-cursor-ink="#ffffff">
-        <div class="text"><p class="eyebrow">Insurance</p><h3>Tom</h3><p>Travel insurance you buy by chatting: what it covers, what it doesn't and the price, all on one screen.</p><div class="proj-actions"><a class="link stretch" href="/work/tom">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn--sm cta" href="https://falacomotom.com.br/" target="_blank" rel="noopener">See it for yourself<svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        <div class="media"><div class="duo duo--card"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/home.webp" width="1600" height="1000" alt="Tom, site" loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/app-m.webp" width="780" height="1599" alt="Tom, app" loading="lazy" decoding="async"></div></div></div></div></div>
-      </li>
-      <li class="proj" style="--tint:#e4ebff" data-cursor="view" data-cursor-color="#1957ff" data-cursor-ink="#ffffff">
-        <div class="text"><p class="eyebrow">Health</p><h3>Sidemed</h3><p>Your medical history, organized, translated into your doctor's language and shared in seconds. Used in 17 countries.</p><div class="proj-actions"><a class="link stretch" href="/work/sidemed">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a><a class="btn btn--sm cta" href="https://www.sidemed.com.br/app" target="_blank" rel="noopener">Download free now<svg aria-hidden="true"><use href="#out"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/home.webp" width="1600" height="1000" alt="Sidemed" loading="lazy" decoding="async"></div></div>
-      </li>
-      </ul>
-      <p class="section-cta"><a class="link" href="/work">See all work<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
-      <div class="cta-line"><p>Want something like this for your business?</p><a class="btn" href="/#contact">Let's talk</a></div>
-    </div>
-  </section>
-
-  <section class="band band--black found" id="found" data-path="/seo" data-alt="/pt/seo">
-    <div class="wrap" data-rise=".h2, .lede, .find">
-      <h2 class="h2">Found on Google.<br>Recommended by AI.</h2>
-      <p class="lede">Your next customer will search on Google, or just ask ChatGPT. We build your site so the answer they get is you.</p>
-      <div class="finds">
-        <article class="find"><div class="find-shot" aria-hidden="true"><p class="find-label">Search</p><p class="find-q">family dentist austin</p><div class="find-hit"><small>yourbusiness.com</small><b>Your Business</b><span>4.9 ★ · Open now · 1.2 mi</span></div><i class="find-ghost"></i><i class="find-ghost"></i></div><div class="find-text"><p class="eyebrow">SEO</p><h3>Show up on Google</h3><p>Google needs to understand what you do and where you do it. We give it fast pages, clear organization and the words your customers really type.</p><ul><li>Google Maps and local search</li><li>Fast pages</li><li>Clear, organized pages</li><li>The words your customers search for</li></ul></div></article>
-        <article class="find"><div class="find-shot" aria-hidden="true"><p class="find-label">AI answer</p><p class="find-ask">Who's a good family dentist in Austin?</p><p class="find-answer">A great pick is <b>Your Business</b>: highly rated, open on Saturdays and known for being gentle with kids.</p><span class="find-src">yourbusiness.com</span></div><div class="find-text"><p class="eyebrow">GEO</p><h3>Get recommended by AI</h3><p>Ask ChatGPT, Gemini or Perplexity for a recommendation and they read the web, then name a few businesses. We make your site easy for them to read, trust and recommend.</p><ul><li>Open to AI tools</li><li>Answers AI can quote</li><li>Details AI understands</li><li>A summary written for AI</li></ul></div></article>
-      </div>
-      <p class="find-note">Nobody can honestly promise first place. We do the work that gets you there, and show you where you stand.</p>
-      <p class="section-cta actions-row"><a class="btn" href="/#contact">Get your business found</a><a class="link" href="/ai">How AI optimization works<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
-    </div>
-  </section>
-
-  <section class="band band--gray warmth">
-    <div class="wrap center" data-rise=".h2, .lede">
-      <h2 class="h2">Brazilian warmth. American standards.</h2>
-      <p class="lede">We bring Brazil's creativity and human touch to American businesses: work made with an artist's eye, close and full of life, delivered the way you expect.</p>
-    </div>
-  </section>
-
-  <section class="band band--black" id="story">
-    <div class="wrap" data-rise=".h2, .lede, .timeline li">
-      <h2 class="h2">Our year so far.</h2>
-      <p class="lede">Ideas that became products people use. All in one year.</p>
-      <ol class="timeline">
-        <li><time>2026</time><a href="/work/sidemed">We create Sidemed, a health passport now used in 17 countries.</a></li>
-        <li><time>October</time><a href="/work/minha-companhia">We launch Minha companhia, helping families across Brazil find trusted help for their parents.</a></li>
-        <li><time>October</time><a href="/work/prospector">Adscendo opens its doors, with Prospector as its first product.</a></li>
-        <li class="now"><time>November</time><a href="/work/tom">We design and build Tom, travel insurance you buy in a conversation.</a></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="band" id="about" data-path="/about" data-alt="/pt/sobre">
-    <div class="wrap founder" data-rise=".portrait, .h2, .body">
-      <figure class="portrait"><img src="/assets/jean.webp" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>Founder. Born in Brazil, built to operate globally.</span></figcaption></figure>
-      <h2 class="h2">A new studio.<br>Not new to the work.</h2>
-      <div class="body"><p>Adscendo was founded by <strong>Jean Menezes</strong>, after years designing and building digital products for enterprise companies.</p><p>Today we bring that same standard to businesses like yours. Side by side with you, we build a presence that shows who you are and earns your customers' trust.</p><p>We work remotely from Brazil, in English or Portuguese. You talk to Jean directly, and every message gets a reply within 6 hours.</p><p class="actions-row"><a class="btn" href="/#contact">Talk to us</a><a class="link" href="/work/adscendo">Read the studio's story<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
-    </div>
-  </section>
-
-  <section class="band band--gray" id="build" data-path="/services" data-alt="/pt/servicos">
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">What we build.</h2>
-      <p class="lede">One focus, done properly. Websites first, apps when you need more.</p>
-      <div class="tiles tiles--2">
-        <article class="tile tile--dark"><h3>Websites</h3><p>Beautiful, fast sites that tell your story in seconds and turn visitors into customers.</p><ul><li>Designed for phones</li><li>Found on Google and AI search</li><li>Booking and contact</li><li>One or more languages</li></ul><a class="link tile-more" href="/websites">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-        <article class="tile"><h3>Apps</h3><p>When a website isn't enough: apps your customers open every day.</p><ul><li>iOS</li><li>Android</li><li>Web apps</li></ul><a class="link tile-more" href="/apps">Learn more<svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
-      </div>
-      <p class="section-cta"><a class="btn" href="/#contact">Ask for a quote</a></p>
-    </div>
-  </section>
-
-  <section class="band faq" id="faq" data-path="/faq" data-alt="/pt/perguntas">
-    <div class="wrap" data-rise=".h2, .lede, .faq-list details">
-      <h2 class="h2">Questions, answered.</h2>
-      <p class="lede">What business owners ask us before we start.</p>
-      <div class="faq-list">
-        <details name="faq" open><summary><h3>What does Adscendo do?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Adscendo is a web design and development studio that builds websites and apps for small and mid-size businesses. Every site is designed for phones, loads fast and is set up to be found on Google and recommended by AI assistants like ChatGPT, Gemini and Perplexity.</p></details>
-        <details name="faq"><summary><h3>How does a project work?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>In three steps. First we meet to learn how your business works and where you want to go. Then we design and build a first version you can try on your own phone and computer. Finally we adjust what's needed and put it live. You never have to touch anything technical.</p></details>
-        <details name="faq"><summary><h3>How much does a website cost?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Our websites run from $400 to $1,900 at launch prices, one price for the whole project. Our <a href="/website-cost">website cost guide</a> compares builders, freelancers and agencies and explains what changes the price.</p></details>
-        <details name="faq"><summary><h3>Do you work with businesses outside the US?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. Adscendo is a Brazilian studio that works remotely with businesses in the United States, Brazil and anywhere else, in English or Portuguese. Your site can have one language or several.</p></details>
-        <details name="faq"><summary><h3>Who founded Adscendo, and where is it based?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. Before Adscendo he spent years designing and building digital products for enterprise companies, including projects for McDonald's, AT&T, Petronas, PagBank and Multilaser. The studio is based in Brazil and works remotely with small businesses in English and Portuguese.</p></details>
-        <details name="faq"><summary><h3>How do I get started?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Answer a few questions in the chat at adscendo.pro. It takes less than a minute and gives you a first estimate right away. We reply within 6 hours by email, or on WhatsApp if you prefer.</p></details>
-      </div>
+      <div class="job" id="build" data-path="/services" data-alt="/pt/servicos"><h2>We build AI for your company.</h2><a class="btn" href="/#contact">Schedule a meeting</a></div>
     </div>
   </section>
 
   <section class="band contact-light" id="contact" data-path="/contact" data-alt="/pt/contato">
-    <div class="wrap" data-rise=".h2, .lede, .channels, .form">
-      <h2 class="h2">You imagine it.<br>We build it.</h2>
-      <p class="lede">Tell us about your business and what you have in mind. We design it, build it and put it live.</p>
-      <div class="contact">
+    <div class="wrap talk">
+      <div class="talk-text">
+        <h2 class="h2">Schedule a meeting.</h2>
+        <p class="lede">15 minutes by video, free of charge.</p>
         <div class="channels">
-          <a href="mailto:jean@adscendo.pro">Email<span>jean@adscendo.pro</span></a>
           <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>+55 51 99327-1160</span></a>
-          <a href="https://www.linkedin.com/in/jean-magalhaes/" target="_blank" rel="noopener">LinkedIn<span>Jean Menezes</span></a>
-          <a href="https://www.instagram.com/adscendo.pro/" target="_blank" rel="noopener">Instagram<span>@adscendo.pro</span></a>
-          <a href="https://maps.google.com/?cid=2100136628409895635" target="_blank" rel="noopener">Google<span>Business Profile</span></a>
+          <a href="mailto:jean@adscendo.pro">Email<span>jean@adscendo.pro</span></a>
         </div>
-      <div class="chat" data-chat><noscript><p class="chat-noscript">jean@adscendo.pro</p></noscript></div>
-      <script type="application/json" id="chat-data">{"copy":{"title":"Project chat","status":"Takes less than a minute","greet":"Hi! Let's see what we can build for you.","askName":"What's your name?","namePh":"Your name","askSite":"Nice to meet you, {name}. Do you already have a website?","yes":"Yes","no":"No","notSure":"Not sure","skip":"Skip","askLink":"Great. What's the address?","linkPh":"yourbusiness.com","askTools":"Does it connect to other tools, like online booking, payments or a CRM?","estimate":"Here's a first estimate. It's only a starting point: we look at your project more carefully before giving you a final price.","tiers":{"new":"A new website, from scratch","redo":"A new version of your website","complex":"A new website, with your integrations"},"off":"{p}% off","launch":"launch discount","fine":"Estimate only. Final price after a closer look at your project.","maybeMore":"If it connects to other tools, it starts at {price}.","askEmail":"What's your email? We'll send the details there.","emailPh":"you@yourbusiness.com","emailDomains":["gmail.com","icloud.com","outlook.com"],"askPhone":"And a WhatsApp number, if you'd rather chat there?","phonePh":"+1 555 123 4567","askMore":"Anything else we should know? A goal, a deadline, an idea.","morePh":"Optional","askMeet":"Want to talk this week? Grab 15 minutes on a video call with Jean.","meetYes":"Pick a time","meetNo":"Not now","pickDay":"Which day works for you?","pickTime":"And what time?","otherDay":"Another day","today":"Today","tomorrow":"Tomorrow","booked":"Booked for {when}. The invite with the Google Meet link is on its way to {email}.","bookedBye":"See you then! If anything changes, reply to the invite or message us on WhatsApp.","already":"You already have a call with us on {when}. See you then!","taken":"Someone just took that time. Here's what's still open.","bookFailed":"I couldn't book it right now. Jean will email you a few times instead.","meetTitle":"Adscendo + {name}","subjectMeet":"Call booked: {name}","ready":"All set, {name}. Hit send and you'll hear from us within 6 hours.","sent":"Sent! Thanks, {name}. You'll hear from us within 6 hours.","sending":"Sending…","hurry":"In a hurry? Skip the wait and message us on WhatsApp.","failed":"That didn't go through. Message us on WhatsApp and we'll take it from there.","failedMail":"That didn't go through. Send it by email and we'll take it from there.","sendWa":"Message us on WhatsApp","sendEmail":"Send by email","restart":"Start over","close":"Close chat","send":"Send","bad":{"name":"Just your name, please.","link":"That address doesn't look right.","email":"That email doesn't look right.","phone":"Use digits, with the country code."},"labels":{"name":"Name","site":"Website","tools":"Integrations","estimate":"Estimate","email":"Email","phone":"WhatsApp","notes":"Notes","meeting":"Call","none":"None yet"},"subject":"New project: {name}"},"quote":{"new":{"regular":800,"off":50},"redo":{"regular":1200,"off":30},"complex":{"regular":2000,"off":5}},"locale":"en-US"}</script>
+        <div class="lead" id="about" data-path="/about" data-alt="/pt/sobre"><img src="/assets/jean.webp" alt="Jean Menezes" width="840" height="1050" loading="lazy"><p><b>Jean Menezes, founder of Adscendo.</b> Has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.</p></div>
       </div>
+      <form class="book is-loading" data-book novalidate>
+        <div class="book-when">
+          <label>Day<select name="day" disabled></select></label>
+          <label>Time<select name="start" disabled></select></label>
+        </div>
+        <label>Your name<input name="name" type="text" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" required></label>
+        <label>Your email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" enterkeyhint="done" required></label>
+        <p class="book-status" role="status"></p>
+        <button class="btn" type="submit">Confirm meeting</button>
+        <script type="application/json">{"locale":"en-US","day":"Day","time":"Time","name":"Your name","email":"Your email","confirm":"Confirm meeting","confirmAt":"Confirm {when}","ask":"Request a meeting","askAt":"Request {when}","send":"Send","sending":"One moment…","badTime":"Pick a time.","badName":"Enter your name.","badEmail":"Check your email.","taken":"Someone just took that time. Pick another one.","noTimes":"Leave your name and email. We'll reply with times within 6 hours.","booked":"Meeting booked.","bookedText":"{when}. The invite with the Google Meet link is on its way to {email}.","exists":"You already have a meeting with us.","sent":"Got it.","sentText":"We'll write to {email} within 6 hours to set the time.","askedText":"{when}. We'll confirm by email at {email} within 6 hours.","failed":"That didn't go through. Message us on WhatsApp.","title":"Adscendo + {name}","subject":"Meeting booked: {name}","subjectOpen":"Wants a meeting: {name}","labels":{"name":"Name","email":"Email","meeting":"Meeting","wanted":"Time wanted (not booked)","source":"Source","siteSource":"Website pages"}}</script>
+      </form>
     </div>
   </section>
 </main>
-<script src="/assets/chat.js" defer></script>
-<a class="btn float-cta" href="/#contact" hidden>Get in touch</a>
+<script src="/assets/city.js" defer></script>
+<script src="/assets/home.js" defer></script>
+<script src="/assets/book.js" defer></script>
+<a class="btn float-cta" href="/#contact" hidden>Schedule a meeting</a>
 <footer class="outro">
   <div class="outro-pin">
-    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></p>
+    <p class="outro-sign" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></p>
     <div class="outro-meta wrap">
       <div class="outro-top">
       <div class="outro-main">
-      <p class="outro-line">From complexity to forward motion.</p>
+      <p class="outro-line">An AI implementation agency.</p>
       <nav class="outro-links">
-        <a class="btn btn--sm" href="/#contact">Get in touch</a>
+        <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
         <a class="btn btn--sm btn--ghost" href="mailto:jean@adscendo.pro">Email</a>
-        <a class="btn btn--sm btn--ghost" data-wa href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+        
         <a class="btn btn--sm btn--ghost" href="https://www.instagram.com/adscendo.pro/" target="_blank" rel="noopener">Instagram</a>
         <a class="btn btn--sm btn--ghost" href="https://www.linkedin.com/in/jean-magalhaes/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn btn--sm btn--ghost" href="https://maps.google.com/?cid=2100136628409895635" target="_blank" rel="noopener">Google</a>
@@ -298,14 +214,15 @@
       </div>
       <div class="outro-row">
         <span>&copy; 2026 Adscendo</span>
+        <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/cursor.js" defer></script>
 </body>
 </html>

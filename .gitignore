@@ -4,3 +4,4 @@
 .impeccable/hook.cache.json
 .env*
 node_modules
+.taste-skill/

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Agents for Business: Uses and How to Start | Adscendo</title>
-<meta name="description" content="What AI agents for business are, what they do in customer service, sales and operations, how they differ from chatbots and how to start safely.">
+<meta name="description" content="What AI agents for business are, how they handle orders, quotes, purchasing, sales and service, how they differ from chatbots and how to start.">
 <meta property="og:site_name" content="Adscendo">
 <meta property="og:title" content="AI Agents for Business: Uses and How to Start | Adscendo">
-<meta property="og:description" content="What AI agents for business are, what they do in customer service, sales and operations, how they differ from chatbots and how to start safely.">
+<meta property="og:description" content="What AI agents for business are, how they handle orders, quotes, purchasing, sales and service, how they differ from chatbots and how to start.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://adscendo.pro/assets/og/prospector/globe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="AI agents for business: what they do and how to start.">
+<meta property="og:image:alt" content="AI agents for business.">
 <link rel="canonical" href="https://adscendo.pro/ai-agents">
 <link rel="alternate" hreflang="en" href="https://adscendo.pro/ai-agents">
 <link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/agentes-de-ia">
@@ -27,9 +27,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/cursor.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -44,12 +43,12 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
-    const boxes = [...document.querySelectorAll(".proj, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
-    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj")) || boxes[0];
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
-    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
   };
 
   let named = [];
@@ -71,7 +70,7 @@
     e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
   });
 })();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"Article","@id":"https://adscendo.pro/ai-agents#article","headline":"AI agents for business: what they do and how to start.","description":"What AI agents for business are, what they do in customer service, sales and operations, how they differ from chatbots and how to start safely.","inLanguage":"en","url":"https://adscendo.pro/ai-agents","mainEntityOfPage":"https://adscendo.pro/ai-agents","image":{"@type":"ImageObject","url":"https://adscendo.pro/assets/og/prospector/globe.jpg","width":1200,"height":750},"datePublished":"2026-11-11","dateModified":"2026-11-11","author":{"@id":"https://adscendo.pro/#jean"},"publisher":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/#website"}},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","alternateName":"Jean Menezes Magalhães","jobTitle":"Founder","url":"https://adscendo.pro/","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"FAQPage","@id":"https://adscendo.pro/ai-agents#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much does an AI agent for business cost?","acceptedAnswer":{"@type":"Answer","text":"Platforms charge a monthly fee, often by usage. A custom agent is a project plus the running cost of the AI tools it uses. We send a proposal with both after a free first conversation."}},{"@type":"Question","name":"Can an AI agent work on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes, through the official WhatsApp Business Platform from Meta. Tools that imitate a regular phone number risk getting it banned."}},{"@type":"Question","name":"Will my customers know they're talking to AI?","acceptedAnswer":{"@type":"Answer","text":"They should. Telling them builds trust, and a good agent hands off to a person quickly when it's needed."}},{"@type":"Question","name":"Do I need technical staff to run an agent?","acceptedAnswer":{"@type":"Answer","text":"No. Once it's live, your team reviews conversations and adjusts answers in plain language. We handle the technical side."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"AI consulting","item":"https://adscendo.pro/ai-consulting"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://adscendo.pro/ai-agents"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"Article","@id":"https://adscendo.pro/ai-agents#article","headline":"AI agents for business.","description":"What AI agents for business are, how they handle orders, quotes, purchasing, sales and service, how they differ from chatbots and how to start.","inLanguage":"en","url":"https://adscendo.pro/ai-agents","mainEntityOfPage":"https://adscendo.pro/ai-agents","image":{"@type":"ImageObject","url":"https://adscendo.pro/assets/og/prospector/globe.jpg","width":1200,"height":750},"datePublished":"2026-11-11","dateModified":"2026-12-23","author":{"@id":"https://adscendo.pro/#jean"},"publisher":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/#website"}},{"@type":"Service","@id":"https://adscendo.pro/ai-agents#service","name":"AI agents for business","serviceType":"AI agent development","url":"https://adscendo.pro/ai-agents","description":"What AI agents for business are, how they handle orders, quotes, purchasing, sales and service, how they differ from chatbots and how to start.","provider":{"@id":"https://adscendo.pro/#org"},"audience":{"@type":"BusinessAudience","name":"Small and mid-size businesses"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Brazil"}]},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","alternateName":"Jean Menezes Magalhães","jobTitle":"Founder","url":"https://adscendo.pro/","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"FAQPage","@id":"https://adscendo.pro/ai-agents#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"How much does an AI agent for business cost?","acceptedAnswer":{"@type":"Answer","text":"Ready-made platforms charge a monthly fee. A custom agent from us starts at $3,000 for one task, or $5,000 when it connects to your ERP or CRM. A whole job, across several systems, is priced in the proposal. The final price depends on your process, and WhatsApp and AI usage are listed separately."}},{"@type":"Question","name":"Can an AI agent work on WhatsApp?","acceptedAnswer":{"@type":"Answer","text":"Yes, through the official WhatsApp Business Platform from Meta. Tools that imitate a regular phone number risk getting it banned."}},{"@type":"Question","name":"Will my customers know they're talking to AI?","acceptedAnswer":{"@type":"Answer","text":"They should. Telling them builds trust, and a good agent hands off to a person quickly when it's needed."}},{"@type":"Question","name":"Do I need technical staff to run an agent?","acceptedAnswer":{"@type":"Answer","text":"No. Once it's live, your team reviews conversations and adjusts answers in plain language. We handle the technical side."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"AI consulting","item":"https://adscendo.pro/ai-consulting"},{"@type":"ListItem","position":3,"name":"AI agents for business","item":"https://adscendo.pro/ai-agents"}]}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -82,62 +81,47 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="contrast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.8" r=".55"/><circle cx="4.5" cy="1.8" r=".55"/><circle cx="7.4" cy="1.8" r=".55"/><circle cx="10.299999999999999" cy="1.8" r=".55"/><circle cx="1.6" cy="5.3" r=".55"/><circle cx="4.5" cy="5.3" r=".55"/><circle cx="7.4" cy="5.3" r=".55"/><circle cx="10.299999999999999" cy="5.3" r=".55"/><circle cx="1.6" cy="8.8" r=".55"/><circle cx="4.5" cy="8.8" r=".55"/><circle cx="7.4" cy="8.8" r=".55"/><circle cx="10.299999999999999" cy="8.8" r=".55"/></g></symbol>
   <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
   <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
 </svg><a class="btn btn--sm skip" href="#main">Skip to content</a>
-<div class="offer" role="region" aria-label="Last launch spots">
-  <p><b>Last launch spots.</b> Our first projects are signed, and only a few spots are left at up to 50% off. <a href="/#contact">Claim yours<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
-  <button class="offer-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-</div>
 <header class="nav" id="top">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg>Adscendo.</a>
-    <ul>
-      <li class="has-menu"><a href="/#build">Services<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>More efficiency and profit with AI</span></a><a href="/ai-automation"><b>AI automation</b><span>Automate the work your team repeats</span></a><a href="/websites"><b>Websites</b><span>Fast sites, found on Google and AI</span></a><a href="/apps"><b>Apps</b><span>For iPhone, Android and the web</span></a></div></div></li>
-      <li class="has-menu"><a href="/#work">Portfolio<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/#process">How we work</a></li>
-      <li><a href="/#about">About</a></li>
-    </ul>
-    <a class="lang" href="/pt/agentes-de-ia" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#contrast"/></svg></button>
-    <a class="btn btn--sm" href="/#contact">Get in touch</a>
+    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></a>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+    <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">Services</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/websites">Websites</a></li><li><a href="/apps">Apps</a></li></ul>
-      <p class="sheet-label">Portfolio</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/#process">How we work</a></li><li><a href="/#about">About</a></li></ul>
-      <a class="btn sheet-cta" href="/#contact">Get in touch</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt/agentes-de-ia" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#contrast"/></svg>Dark mode</button>
-      </div>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+      <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
     </nav>
   </div>
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow"><a href="/ai-consulting">AI consulting</a> / Guide</p>
-    <h1>AI agents for business: what they do and how to start.</h1>
-    <p class="lede">An AI agent doesn't just answer questions. It takes steps: books the appointment, updates the record, sends the quote. Here is what agents can do in a small business, where they fall short and how to start without wasting money.</p>
-    <p class="legal-date">Updated November 11, 2026 · By Jean Menezes, founder of Adscendo</p>
-    <div class="actions-row"><a class="btn" href="/#contact">Talk to us</a><a class="btn btn--ghost" href="#uses">What they can do</a></div>
+    <h1>AI agents for business.</h1>
+    <p class="lede">An AI agent doesn't just answer questions. It takes steps: checks the stock, prepares the quote, enters the order in your system. Here is what agents can do in a small business, where they fall short and how to start without wasting money.</p>
+    <p class="legal-date">Updated December 23, 2026 · By Jean Menezes, founder of Adscendo</p>
+    <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a><a class="btn btn--ghost" href="#uses">What they can do</a></div>
   </section>
 
   <section class="band" id="uses">
     <div class="wrap legal guide">
       <article><h2>What is an AI agent?</h2><div><p>An AI agent is software that uses a language model, like the ones behind ChatGPT, to work toward a goal. It reads a request, decides the next step, uses the tools you allow (a calendar, your CRM, a database, email) and acts, then reports back or hands off to a person.</p><p>A chatbot answers. An agent answers and does something about it.</p></div></article>
-      <article><h2>What AI agents can do in a small business</h2><div><ul><li><b>Customer service.</b> Answer common questions on your website, by email or on WhatsApp, at any hour, and hand off to your team when a person is needed.</li><li><b>Scheduling.</b> Find a free slot, book it and send the confirmation and reminders.</li><li><b>Sales.</b> Qualify new leads, write the first message and follow up at the right time.</li><li><b>Back office.</b> Read invoices, orders and forms and enter the data into your system.</li><li><b>Internal help.</b> Answer your team's questions using your own documents and procedures.</li></ul></div></article>
+      <article><h2>What AI agents can do in a small business</h2><div><ul><li><b>Orders and quotes.</b> Take the order by WhatsApp or email, check products, prices and stock, prepare the quote and enter it in your ERP. See the <a href="/ai-agent-for-orders">AI agent for orders</a>.</li><li><b>Purchasing.</b> Request quotes from suppliers, follow up on the answers and put prices and dates side by side.</li><li><b>Sales.</b> Answer new leads right away, find out what they need, book the meeting and follow up.</li><li><b>Customer service.</b> Check your systems to answer about orders, dates and products at any hour, and hand off to your team when a person is needed.</li></ul></div></article>
       <article><h2>AI agent, chatbot or automation?</h2><div><ul><li><b>Chatbot:</b> answers questions, usually from a script or a knowledge base. It doesn't act in your systems.</li><li><b>Automation:</b> runs fixed steps when something happens. Reliable, but it doesn't understand messy requests. See <a href="/ai-automation">AI automation</a>.</li><li><b>AI agent:</b> understands the request, chooses among the actions you allowed and carries them out. Most useful when requests vary but the possible actions are clear.</li></ul></div></article>
       <article><h2>Off-the-shelf platform or custom AI agent?</h2><div><p>Ready-made platforms work well for simple cases, like answering questions from a help page. A custom agent makes sense when it has to connect to your own systems, follow your business rules or handle a process that's specific to you.</p><p>Either way, the hard part isn't the AI model. It's deciding what the agent may do, giving it the right information and testing it on real cases.</p></div></article>
-      <article><h2>How to start without wasting money</h2><div><ul><li>Pick one task with real volume, like the questions your team answers every day.</li><li>Write down what the agent can and can't do, and when it must call a person.</li><li>Give it access only to the data that task needs.</li><li>Test it on real past cases before customers see it.</li><li>Launch with a person reviewing, then measure: time saved, questions solved, handoffs.</li></ul></div></article>
+      <article><h2>What an AI agent costs</h2><div><table><tr><th scope="row">One task</th><td>From $3,000. For example, answering new leads and booking the call.</td></tr><tr><th scope="row">Connected to your system</th><td>From $5,000. For example, taking an order and entering it in the ERP.</td></tr><tr><th scope="row">A whole job, across several systems</th><td>Priced in the proposal. For example, looking after an order from message to delivery.</td></tr><tr><th scope="row">Monthly follow-up</th><td>From $500 a month, if you want us to keep looking after the agent.</td></tr></table><p>These are starting prices. Each agent is made for one company, so the final price depends on your process, your systems and the volume. WhatsApp and AI usage are listed separately. The first meeting is free.</p></div></article>
+      <article><h2>How to start without wasting money</h2><div><ul><li>Pick one process with real volume, like the orders your team types in every day.</li><li>Write down what the agent can and can't do, and when it must call a person.</li><li>Give it access only to the data that task needs.</li><li>Test it on real past cases before customers see it.</li><li>Launch with a person approving, then measure against how it was before: time, errors and sales.</li></ul></div></article>
       <article><h2>Risks to plan for</h2><div><p>Language models can give confident wrong answers. Good agents limit what they talk about, cite your own information, and pass anything uncertain to a person. Tell customers they're talking to an assistant, and keep sensitive data out of tools that don't need it.</p></div></article>
-      <article><h2>How we build AI agents</h2><div><p>We start with an assessment of where an agent saves the most time, then build it, connect it to your systems and test it on real cases before it goes live. It's part of our <a href="/ai-consulting">AI consulting</a>, led by Jean Menezes, who also built <a href="/work/prospector">Prospector</a>, an AI tool that finds businesses and writes the first email.</p></div></article>
+      <article><h2>How we build AI agents</h2><div><p>We count how many hours one job takes today and put together a proposal for your case, with the goal the agent has to meet. Then we build the agent, connect it to your systems and start with your team approving each step. The code, the accounts and the phone number stay in your company's name. It's part of our <a href="/ai-consulting">AI consulting</a>, led by Jean Menezes, who also built <a href="/work/prospector">Prospector</a>, an AI tool that finds businesses and writes the first email.</p></div></article>
     </div>
   </section>
 
@@ -145,7 +129,7 @@
     <div class="wrap" data-rise=".h2, .faq-list details">
       <h2 class="h2">Questions about AI agents.</h2>
       <div class="faq-list">
-        <details name="faq" open><summary><h3>How much does an AI agent for business cost?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Platforms charge a monthly fee, often by usage. A custom agent is a project plus the running cost of the AI tools it uses. We send a proposal with both after a free first conversation.</p></details>
+        <details name="faq" open><summary><h3>How much does an AI agent for business cost?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Ready-made platforms charge a monthly fee. A custom agent from us starts at $3,000 for one task, or $5,000 when it connects to your ERP or CRM. A whole job, across several systems, is priced in the proposal. The final price depends on your process, and WhatsApp and AI usage are listed separately.</p></details>
         <details name="faq"><summary><h3>Can an AI agent work on WhatsApp?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes, through the official WhatsApp Business Platform from Meta. Tools that imitate a regular phone number risk getting it banned.</p></details>
         <details name="faq"><summary><h3>Will my customers know they're talking to AI?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>They should. Telling them builds trust, and a good agent hands off to a person quickly when it's needed.</p></details>
         <details name="faq"><summary><h3>Do I need technical staff to run an agent?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No. Once it's live, your team reviews conversations and adjusts answers in plain language. We handle the technical side.</p></details>
@@ -155,21 +139,21 @@
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
-      <div><h2 class="h2">Where would an AI agent help you most?</h2><p class="lede">Tell us which questions or tasks take most of your team's day. Jean replies personally.</p></div>
-      <div class="actions-row"><a class="btn" href="/#contact">Talk to us</a></div>
+      <div><h2 class="h2">Which job would you hand over?</h2><p class="lede">Tell us which process takes up most of your team's time. We reply within 6 hours.</p></div>
+      <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a></div>
     </div>
   </section>
 </main>
-<a class="btn float-cta" href="/#contact" hidden>Get in touch</a>
+<a class="btn float-cta" href="/#contact" hidden>Schedule a meeting</a>
 <footer class="outro">
   <div class="outro-pin">
-    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></p>
+    <p class="outro-sign" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></p>
     <div class="outro-meta wrap">
       <div class="outro-top">
       <div class="outro-main">
-      <p class="outro-line">From complexity to forward motion.</p>
+      <p class="outro-line">An AI implementation agency.</p>
       <nav class="outro-links">
-        <a class="btn btn--sm" href="/#contact">Get in touch</a>
+        <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
         <a class="btn btn--sm btn--ghost" href="mailto:jean@adscendo.pro">Email</a>
         <a class="btn btn--sm btn--ghost" data-wa href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
         <a class="btn btn--sm btn--ghost" href="https://www.instagram.com/adscendo.pro/" target="_blank" rel="noopener">Instagram</a>
@@ -181,14 +165,15 @@
       </div>
       <div class="outro-row">
         <span>&copy; 2026 Adscendo</span>
+        <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt/agentes-de-ia" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt/agentes-de-ia" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/cursor.js" defer></script>
 </body>
 </html>

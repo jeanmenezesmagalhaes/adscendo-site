@@ -1,9 +1,9 @@
 const CONFIG = {
-  // Where the contact chat sends its summary: api/lead.mjs, which emails it through Resend (needs
-  // RESEND_API_KEY on Vercel). Empty = WhatsApp/email buttons.
+  // Where the booking form (book.js) sends its summary: api/lead.mjs, which emails it through Resend (needs
+  // RESEND_API_KEY on Vercel).
   formEndpoint: "/api/lead",
-  // Free times on Jean's Google Calendar, and where the chat books a call: api/meeting.mjs (needs the
-  // GOOGLE_* variables on Vercel). Empty, or no free times, = the chat doesn't offer a call.
+  // Free times on Jean's Google Calendar, and where the form books a meeting: api/meeting.mjs (needs the
+  // GOOGLE_* variables on Vercel). No free times = the form asks only for a name and an email.
   meetingEndpoint: "/api/meeting",
   // WhatsApp number in international format, digits only, e.g. "5511999999999". Empty = hidden.
   whatsapp: "5551993271160",
@@ -12,8 +12,8 @@ const CONFIG = {
 
 const PT = document.documentElement.lang.startsWith("pt");
 const T = PT
-  ? { wa: "Oi Jean, vi o portfólio da Adscendo e queria conversar sobre um projeto." }
-  : { wa: "Hi Jean, I saw the Adscendo portfolio and I'd like to talk about a project." };
+  ? { wa: "Oi Jean, vi o site da Adscendo e quero entender como implantar IA na minha empresa." }
+  : { wa: "Hi Jean, I saw the Adscendo site and I'd like to talk about implementing AI in my business." };
 
 // Analytics: every way of reaching Jean (WhatsApp, email, LinkedIn, Instagram) counts as a "contact" event
 // (window.track is in <head>: Google Analytics and Vercel Web Analytics).
@@ -40,25 +40,15 @@ document.querySelector(".offer-close")?.addEventListener("click", () => {
   try { localStorage.setItem("offer-spots", "closed"); } catch {}
 });
 
-// Home hero: the Prospector demo is a video (src/record-demo.mjs) over its first frame. It loads only as
-// the frame comes near the screen, in the cut the image picked (wide, or narrow on phones), AV1 where the
-// browser plays it and H.264 elsewhere. It waits for the page to finish loading, so it never competes
-// with it; with reduced motion, Save-Data or a 2G or 3G connection it stays a still.
-const demo = document.querySelector("[data-demo]");
-const conn = navigator.connection;
-if (demo && !matchMedia("(prefers-reduced-motion: reduce)").matches && !conn?.saveData && !/2g|3g/.test(conn?.effectiveType || "")) {
-  const watch = () => new IntersectionObserver(([e], io) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    const video = demo.querySelector("video"), still = demo.querySelector("img");
-    if (!video) return;
-    const base = `/assets/demo/${demo.dataset.demo}-${(still.currentSrc || still.src).includes("narrow") ? "narrow" : "wide"}`;
-    video.innerHTML = `<source src="${base}.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="${base}.mp4" type="video/mp4">`;
-    video.addEventListener("playing", () => demo.classList.add("playing"), { once: true });
-    video.load();
-    video.play().catch(() => {});
-  }, { rootMargin: "200px" }).observe(demo);
-  if (document.readyState === "complete") watch(); else addEventListener("load", watch, { once: true });
+// The home's nav is clear over the city's sky while the page is at the very top.
+const clearNav = document.querySelector(".nav--clear");
+if (clearNav) {
+  const top = () => {
+    clearNav.classList.toggle("nav--clear", scrollY < 8);
+    if (scrollY >= 8) document.body.classList.add("moved"); // the cookie notice waits for this (home.css)
+  };
+  addEventListener("scroll", top, { passive: true });
+  top();
 }
 
 // The nav turns dark over a black band. The switch is instant: with the usual transitions the nav and
@@ -79,11 +69,12 @@ if (nav && darks.length) {
 
 // Light or dark: follows the system until the visitor picks one. Picking the system's own scheme forgets
 // the choice, so the page goes back to following the system.
-// Two switches, same job: the round one in the nav and the labelled one in the phone menu.
+// The switch is in the footer. On the home the page changes color slowly (.theme-turn), in step with the city's sky.
 const themeBtns = [...document.querySelectorAll(".theme")];
 if (themeBtns.length) {
   const root = document.documentElement;
   const sys = matchMedia("(prefers-color-scheme: dark)");
+  let turning = 0;
   const isDark = () => (root.dataset.theme || (sys.matches ? "dark" : "light")) === "dark";
   const sync = () => {
     themeBtns.forEach(b => b.setAttribute("aria-pressed", isDark()));
@@ -94,6 +85,10 @@ if (themeBtns.length) {
   themeBtns.forEach(b => { b.hidden = false; b.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
     const follow = next === (sys.matches ? "dark" : "light");
+    root.dataset.turn = next === "dark" ? "night" : "day";
+    root.classList.add("theme-turn");
+    clearTimeout(turning);
+    turning = setTimeout(() => root.classList.remove("theme-turn"), 1900);
     if (follow) delete root.dataset.theme; else root.dataset.theme = next;
     try { follow ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
     sync();
@@ -219,9 +214,13 @@ document.querySelectorAll("[data-wa]").forEach(a => {
   a.hidden = false;
 });
 
+// A visit from an ad (its address carries fbclid or utm_) says so in the WhatsApp message.
+if (/[?&](fbclid|utm_\w+)=/.test(location.search)) document.querySelectorAll("[data-wa-ad]").forEach(a => {
+  a.href = a.href.replace(/text=.*/, "text=" + encodeURIComponent(a.dataset.waAd));
+});
+
 // Footer: once it comes into view the wordmark grows on its own to span the screen and the rest fades
-// in (CSS transitions on .in). A little scroll into it is enough: when scrolling down stops with the
-// footer partly on screen, the page glides the rest of the way so the whole footer shows.
+// in (CSS transitions on .in). The page never scrolls by itself: it did, and on phones that fought the keyboard.
 const outro = document.querySelector(".outro");
 if (outro) {
   const sign = outro.querySelector(".outro-sign");
@@ -235,24 +234,10 @@ if (outro) {
     new IntersectionObserver(([e], io) => {
       if (e.isIntersecting) { outro.classList.add("in"); io.disconnect(); }
     }, { threshold: .2 }).observe(outro);
-    let lastY = scrollY, down = false, rest = 0, glided = false;
-    addEventListener("scroll", () => {
-      down = scrollY > lastY;
-      lastY = scrollY;
-      const top = outro.getBoundingClientRect().top;
-      if (top > innerHeight) glided = false;
-      clearTimeout(rest);
-      rest = setTimeout(() => {
-        const t = outro.getBoundingClientRect().top;
-        if (!down || glided || t <= 1 || t > innerHeight * .8) return;
-        glided = true;
-        scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
-      }, 140);
-    }, { passive: true });
   }
 }
 
-// The floating "Get in touch" shows once the hero is behind, and steps aside near the contact form and footer.
+// The floating "Get in touch" shows once the hero is behind, and steps aside near the contact form, the footer and the blue field with its own button.
 const floatCta = document.querySelector(".float-cta");
 if (floatCta) {
   floatCta.hidden = false;
@@ -274,7 +259,7 @@ if (floatCta) {
     idle = setTimeout(() => { away = false; travel = 0; floatCta.classList.remove("away"); }, 1200);
   };
   const watch = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); show(); });
-  document.querySelectorAll("#contact, .outro").forEach(el => watch.observe(el));
+  document.querySelectorAll("#contact, .job, .outro").forEach(el => watch.observe(el));
   addEventListener("scroll", show, { passive: true });
   show();
 }
@@ -282,30 +267,34 @@ if (floatCta) {
 // Home sections have clean addresses (/how-we-work, /pt/como-trabalhamos…) that serve the home page.
 // On the home page, links to them scroll there without a reload and the address follows; arriving at
 // one scrolls to its section, and the language switch points at the same section in the other language.
-const sections = new Map([...document.querySelectorAll("section[data-path]")].map(s => [s.dataset.path, s]));
-const langLink = document.querySelector(".nav .lang"), altHome = langLink?.getAttribute("href");
+const sections = new Map([...document.querySelectorAll("main [data-path]")].map(s => [s.dataset.path, s]));
+const langLink = document.querySelector(".outro .lang"), altHome = langLink?.getAttribute("href");
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-// "Get in touch" lands on the project chat itself, centered on screen, not on the contact heading.
+// "Schedule a meeting" lands on the section's own title, with the form right under it.
 const goTo = (path, behavior) => {
-  const s = sections.get(path), chatBox = s?.querySelector("[data-chat]");
+  const s = sections.get(path);
   if (langLink) langLink.href = s ? s.dataset.alt : altHome;
-  if (chatBox) chatBox.scrollIntoView({ behavior, block: "center" });
-  else if (s) s.scrollIntoView({ behavior });
+  if (s) (s.querySelector(".talk") || s).scrollIntoView({ behavior, block: "start" });
   else scrollTo({ top: 0, behavior });
+};
+// Arriving at a section: straight there, and once more when everything has loaded, unless the visitor already moved.
+const arrive = path => {
+  let moved = false;
+  goTo(path, "instant");
+  for (const ev of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  addEventListener("load", () => setTimeout(() => moved || goTo(path, "instant"), 50), { once: true });
 };
 const here = path => path.replace(/\/$/, "") || "/";
 // This page's own path, also when the home page is showing at a section's address.
 const page = () => sections.has(location.pathname) ? here(new URL(document.querySelector(".brand").href).pathname) : here(location.pathname);
 if (sections.has(location.pathname)) {
-  goTo(location.pathname, "instant");
-  addEventListener("load", () => setTimeout(() => goTo(location.pathname, "instant"), 50), { once: true });
+  arrive(location.pathname);
 } else if (location.hash) {
   // Links such as /#contact (every link to a section is written this way): same section, clean address.
   const s = document.getElementById(location.hash.slice(1));
   if (s?.dataset.path) {
     history.replaceState(null, "", s.dataset.path);
-    goTo(s.dataset.path, "instant");
-    addEventListener("load", () => setTimeout(() => goTo(s.dataset.path, "instant"), 50), { once: true });
+    arrive(s.dataset.path);
   }
 }
 // Back and Forward between sections scroll to the section of the address shown.

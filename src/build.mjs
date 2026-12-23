@@ -334,24 +334,19 @@ const homePage = lang => {
   // One name for the one action, in the bar, the hero, the method, the floating button and the footer.
   const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
-  // The demo: one message lived twice, today and with the agent (home.js plays it; the data is explained in content.mjs).
-  // Everything drawn is hidden from screen readers, which get the one-line version. Without JavaScript the last state shows.
-  const k = c.demo;
-  const line = ([a, b, on]) => `<span class="ln${on ? " ln--on" : ""}"><i>${a}</i><b>${b}</b></span>`;
-  const face = (x, f) =>
-    x.doc ? `<div class="face face--doc"><strong>${x.doc}</strong>${x.rows.map(line).join("")}</div>`
-    : x.label ? `<div class="face face--label"><strong>${x.label}</strong>${x.rows.map(line).join("")}<span class="bars"></span></div>`
-    : x.out ? `<div class="face face--out"><p>${x.out}</p><small>${x.at}</small></div>`
-    : x.ask ? `<div class="face face--ask"><p>${x.ask}</p><span class="yes">${x.yes}</span></div>`
-    : `<div class="face face--in"><small>${f.in.from}</small><p>${f.in.text}</p><small>${f.in.at}</small></div>`;
-  const demo = f => `<div class="twice" data-demo="${f.id}" data-ui>
-          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="${f.name}"><button type="button" data-half="today" aria-pressed="false">${k.today}</button><button type="button" data-half="agent" aria-pressed="true">${k.agent}</button></div><button type="button" class="twice-pause" data-pause="${k.pause}" data-play="${k.play}" aria-label="${k.pause}" hidden><i></i></button></div>
-          <div class="twice-stage" aria-hidden="true">
-            <div class="it">${f.states.map(x => face(x, f)).join("")}</div>
-            ${f.screens.map((w, n) => `<div class="win${w.form ? " win--form" : ""}" style="--n:${n}"><b>${w.t}</b>${w.rows.map(line).join("")}</div>`).join("\n            ")}
+  // The race: one day of work, without AI and with AI (home.js plays it; the numbers are explained in content.mjs).
+  // Everything drawn is hidden from screen readers, which get the one-line version. Without JavaScript the end of the day shows.
+  const race = r => `<div class="race" data-race>
+          <div class="race-bar" aria-hidden="true"><b>${r.title}</b><time></time></div>
+          <button type="button" class="race-pause" data-pause="${r.pause}" data-play="${r.play}" aria-label="${r.pause}" hidden><i></i></button>
+          <div class="race-lanes" aria-hidden="true">
+            ${r.lanes.map(l => `<div class="lane${l.ai ? " lane--ai" : ""}" data-done="${l.done}">
+              <p><span>${l.name}</span><b>${l.done}</b> <i data-one="${r.one}" data-many="${r.many}">${r.many}</i></p>
+              <div class="jobs">${Array.from({ length: r.jobs }, (_, n) => `<s style="--f:${n < l.done ? 1 : 0}"${n < l.done ? ` class="done"` : ""}><u></u><u></u><u></u></s>`).join("")}</div>
+            </div>`).join("\n            ")}
           </div>
-          <p class="twice-say" aria-hidden="true" data-start="${f.start}" data-one="${k.screen} ${k.per} ${f.unit}" data-many="${k.screens} ${k.per} ${f.unit}" data-steps="${esc(JSON.stringify(f.states.map(x => x.say)))}" data-end="${f.end}">${f.end}</p>
-          <p class="sr">${k.today}: ${f.screens.length} ${k.screens} ${k.per} ${f.unit}. ${k.agent}: ${f.p}</p>
+          <p class="race-say" aria-hidden="true" data-start="${r.start}">${r.end}</p>
+          <p class="sr">${r.p}</p>
         </div>`;
   // Only the Portuguese home carries the pixel: /pt/contato (the booking form) is where our Meta ads land.
   const ads = lang === "pt";
@@ -368,7 +363,7 @@ const homePage = lang => {
         <p class="city-sub">${c.sub}</p>
         <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
       </div>
-      ${demo(c.order)}
+      ${race(c.race)}
     </div>
   </section>
 

@@ -129,27 +129,14 @@ export const home = {
     sub: "We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.",
     ctaMain: "Schedule a meeting", ctaNote: "The first meeting is free.",
     cityAlt: "São Paulo, Brazil, seen from above",
-    demo: { today: "Today", agent: "With the agent", screen: "screen", screens: "screens", per: "for", pause: "Pause the animation", play: "Resume the animation" },
-    // One animation explains the product, so the page needs almost no text (home.js, .twice). The same message is lived twice.
-    // "Today": `screens` pile up over it and the caption counts them. "With the agent": they leave, and the message itself
-    // turns into each of the `states`, one shape that is never cut: `doc` a record, `label` a box label, `out` a reply,
-    // `ask` a question for the owner. The first state is always the message (`in`). A third item in a row marks it.
-    // `order` plays in the hero, `areas` in the section below. `p` says the same in one line, for screen readers and search.
-    order: { id: "orders", name: "Orders", unit: "1 order", p: "Reads the order, records it, tells the warehouse and replies to the customer.",
-      in: { from: "Corner Market", at: "6:42 pm", text: "40 cases of coffee by Friday?" }, start: "An order comes in.",
-      screens: [
-        { t: "Stock", rows: [["Sugar, 2 lb", "112"], ["Coffee, 1 lb", "64", 1], ["Filters", "38"]] },
-        { t: "Price list", rows: [["Retail", "$54"], ["Markets", "$48", 1], ["Wholesale", "$45"]] },
-        { t: "System: new order", form: 1, rows: [["Customer", "Corner Market"], ["Product", "Coffee, 1 lb"], ["Quantity", "40"]] },
-        { t: "Email to the warehouse", form: 1, rows: [["To", "warehouse@"], ["Subject", "Pack 40 cases"], ["Delivery", "Friday"]] },
-        { t: "Reply to the customer", form: 1, rows: [["To", "Corner Market"], ["Text", "Hi! About your order…"]] },
-      ],
-      states: [
-        { say: "The agent reads it." },
-        { say: "Records the order.", doc: "Order 4821", rows: [["Coffee, 1 lb", "40 cases"], ["Corner Market", "$1,920"]] },
-        { say: "Tells the warehouse.", label: "40 cases", rows: [["Coffee, 1 lb", "Friday"], ["Corner Market", "4821"]] },
-        { say: "Replies to the customer.", out: "All set! Your order arrives on Friday.", at: "6:43 pm" },
-      ], end: "Done. Nobody typed it again." },
+    // One animation explains the gain, so the page needs almost no text (home.js, .race): the same team, the same day and the same
+    // `jobs`, without AI and with AI. 6 against 10 is the MIT result the first chart below shows (40% less time is 1.67 times the
+    // work), so change `done` only together with that study. `p` says it in one line, for screen readers.
+    race: { jobs: 10, title: "Same team, same day.", start: "10 proposals to write.", end: "With AI, teams do more.",
+      lanes: [{ name: "Without AI", done: 6 }, { name: "With AI", done: 10, ai: 1 }], one: "proposal", many: "proposals",
+      p: "Same team, same day, 10 proposals to write. Without AI, 6 get done. With AI, all 10.", pause: "Pause the animation", play: "Resume the animation" },
+    // The service named in the structured data.
+    order: { name: "Orders", p: "Reads the order, records it, tells the warehouse and replies to the customer." },
     founderRole: "Founder of Adscendo",
     founder: "Has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.",
     // For llms.txt only: the home has no questions section.
@@ -172,22 +159,10 @@ export const home = {
     sub: "Somos uma agência de implementação de&nbsp;IA. Entendemos seus processos e desenvolvemos a IA que aumenta a produtividade da sua empresa.",
     ctaMain: "Agendar uma reunião", ctaNote: "A primeira reunião é gratuita.",
     cityAlt: "São Paulo vista do alto",
-    demo: { today: "Hoje", agent: "Com o agente", screen: "tela", screens: "telas", per: "para", pause: "Pausar a animação", play: "Continuar a animação" },
-    order: { id: "pedidos", name: "Pedidos", unit: "1 pedido", p: "Lê o pedido, registra, avisa o depósito e responde o cliente.",
-      in: { from: "Mercado Ponto Bom", at: "18:42", text: "40 caixas de café até sexta?" }, start: "Chega um pedido.",
-      screens: [
-        { t: "Estoque", rows: [["Açúcar 1 kg", "112"], ["Café 500 g", "64", 1], ["Filtro nº 103", "38"]] },
-        { t: "Tabela de preços", rows: [["Varejo", "R$ 135"], ["Mercados", "R$ 120", 1], ["Atacado", "R$ 112"]] },
-        { t: "Sistema: novo pedido", form: 1, rows: [["Cliente", "Mercado Ponto Bom"], ["Produto", "Café 500 g"], ["Quantidade", "40"]] },
-        { t: "Email para o depósito", form: 1, rows: [["Para", "deposito@"], ["Assunto", "Separar 40 caixas"], ["Entrega", "Sexta"]] },
-        { t: "Resposta ao cliente", form: 1, rows: [["Para", "Mercado Ponto Bom"], ["Texto", "Oi! Sobre o seu pedido…"]] },
-      ],
-      states: [
-        { say: "O agente lê." },
-        { say: "Registra o pedido.", doc: "Pedido 4821", rows: [["Café 500 g", "40 caixas"], ["Mercado Ponto Bom", "R$ 4.800"]] },
-        { say: "Avisa o depósito.", label: "40 caixas", rows: [["Café 500 g", "Sexta"], ["Mercado Ponto Bom", "4821"]] },
-        { say: "Responde o cliente.", out: "Combinado! Seu pedido chega na sexta.", at: "18:43" },
-      ], end: "Pronto. Ninguém digitou de novo." },
+    race: { jobs: 10, title: "Mesma equipe, mesmo dia.", start: "10 propostas para fazer.", end: "Com IA, a equipe faz mais.",
+      lanes: [{ name: "Sem IA", done: 6 }, { name: "Com IA", done: 10, ai: 1 }], one: "proposta", many: "propostas",
+      p: "Mesma equipe, mesmo dia, 10 propostas para fazer. Sem IA, 6 ficam prontas. Com IA, as 10.", pause: "Pausar a animação", play: "Continuar a animação" },
+    order: { name: "Pedidos", p: "Lê o pedido, registra, avisa o depósito e responde o cliente." },
     founderRole: "Fundador da Adscendo",
     founder: "Já desenvolveu projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, app de saúde usado em 17 países.",
     faq: [

@@ -115,18 +115,21 @@
         <p class="city-sub">Somos uma agência de implementação de&nbsp;IA. Entendemos seus processos e desenvolvemos a IA que aumenta a produtividade da sua empresa.</p>
         <div class="actions-row"><a class="btn" href="/pt#contact">Agendar uma reunião</a></div>
       </div>
-      <div class="twice" data-demo="pedidos" data-ui>
-          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="Pedidos"><button type="button" data-half="today" aria-pressed="false">Hoje</button><button type="button" data-half="agent" aria-pressed="true">Com o agente</button></div><button type="button" class="twice-pause" data-pause="Pausar a animação" data-play="Continuar a animação" aria-label="Pausar a animação" hidden><i></i></button></div>
-          <div class="twice-stage" aria-hidden="true">
-            <div class="it"><div class="face face--in"><small>Mercado Ponto Bom</small><p>40 caixas de café até sexta?</p><small>18:42</small></div><div class="face face--doc"><strong>Pedido 4821</strong><span class="ln"><i>Café 500 g</i><b>40 caixas</b></span><span class="ln"><i>Mercado Ponto Bom</i><b>R$ 4.800</b></span></div><div class="face face--label"><strong>40 caixas</strong><span class="ln"><i>Café 500 g</i><b>Sexta</b></span><span class="ln"><i>Mercado Ponto Bom</i><b>4821</b></span><span class="bars"></span></div><div class="face face--out"><p>Combinado! Seu pedido chega na sexta.</p><small>18:43</small></div></div>
-            <div class="win" style="--n:0"><b>Estoque</b><span class="ln"><i>Açúcar 1 kg</i><b>112</b></span><span class="ln ln--on"><i>Café 500 g</i><b>64</b></span><span class="ln"><i>Filtro nº 103</i><b>38</b></span></div>
-            <div class="win" style="--n:1"><b>Tabela de preços</b><span class="ln"><i>Varejo</i><b>R$ 135</b></span><span class="ln ln--on"><i>Mercados</i><b>R$ 120</b></span><span class="ln"><i>Atacado</i><b>R$ 112</b></span></div>
-            <div class="win win--form" style="--n:2"><b>Sistema: novo pedido</b><span class="ln"><i>Cliente</i><b>Mercado Ponto Bom</b></span><span class="ln"><i>Produto</i><b>Café 500 g</b></span><span class="ln"><i>Quantidade</i><b>40</b></span></div>
-            <div class="win win--form" style="--n:3"><b>Email para o depósito</b><span class="ln"><i>Para</i><b>deposito@</b></span><span class="ln"><i>Assunto</i><b>Separar 40 caixas</b></span><span class="ln"><i>Entrega</i><b>Sexta</b></span></div>
-            <div class="win win--form" style="--n:4"><b>Resposta ao cliente</b><span class="ln"><i>Para</i><b>Mercado Ponto Bom</b></span><span class="ln"><i>Texto</i><b>Oi! Sobre o seu pedido…</b></span></div>
+      <div class="race" data-race>
+          <div class="race-bar" aria-hidden="true"><b>Mesma equipe, mesmo dia.</b><time></time></div>
+          <button type="button" class="race-pause" data-pause="Pausar a animação" data-play="Continuar a animação" aria-label="Pausar a animação" hidden><i></i></button>
+          <div class="race-lanes" aria-hidden="true">
+            <div class="lane" data-done="6">
+              <p><span>Sem IA</span><b>6</b> <i data-one="proposta" data-many="propostas">propostas</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s></div>
+            </div>
+            <div class="lane lane--ai" data-done="10">
+              <p><span>Com IA</span><b>10</b> <i data-one="proposta" data-many="propostas">propostas</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s></div>
+            </div>
           </div>
-          <p class="twice-say" aria-hidden="true" data-start="Chega um pedido." data-one="tela para 1 pedido" data-many="telas para 1 pedido" data-steps="[&quot;O agente lê.&quot;,&quot;Registra o pedido.&quot;,&quot;Avisa o depósito.&quot;,&quot;Responde o cliente.&quot;]" data-end="Pronto. Ninguém digitou de novo.">Pronto. Ninguém digitou de novo.</p>
-          <p class="sr">Hoje: 5 telas para 1 pedido. Com o agente: Lê o pedido, registra, avisa o depósito e responde o cliente.</p>
+          <p class="race-say" aria-hidden="true" data-start="10 propostas para fazer.">Com IA, a equipe faz mais.</p>
+          <p class="sr">Mesma equipe, mesmo dia, 10 propostas para fazer. Sem IA, 6 ficam prontas. Com IA, as 10.</p>
         </div>
     </div>
   </section>

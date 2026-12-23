@@ -114,18 +114,21 @@
         <p class="city-sub">We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.</p>
         <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a></div>
       </div>
-      <div class="twice" data-demo="orders" data-ui>
-          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="Orders"><button type="button" data-half="today" aria-pressed="false">Today</button><button type="button" data-half="agent" aria-pressed="true">With the agent</button></div><button type="button" class="twice-pause" data-pause="Pause the animation" data-play="Resume the animation" aria-label="Pause the animation" hidden><i></i></button></div>
-          <div class="twice-stage" aria-hidden="true">
-            <div class="it"><div class="face face--in"><small>Corner Market</small><p>40 cases of coffee by Friday?</p><small>6:42 pm</small></div><div class="face face--doc"><strong>Order 4821</strong><span class="ln"><i>Coffee, 1 lb</i><b>40 cases</b></span><span class="ln"><i>Corner Market</i><b>$1,920</b></span></div><div class="face face--label"><strong>40 cases</strong><span class="ln"><i>Coffee, 1 lb</i><b>Friday</b></span><span class="ln"><i>Corner Market</i><b>4821</b></span><span class="bars"></span></div><div class="face face--out"><p>All set! Your order arrives on Friday.</p><small>6:43 pm</small></div></div>
-            <div class="win" style="--n:0"><b>Stock</b><span class="ln"><i>Sugar, 2 lb</i><b>112</b></span><span class="ln ln--on"><i>Coffee, 1 lb</i><b>64</b></span><span class="ln"><i>Filters</i><b>38</b></span></div>
-            <div class="win" style="--n:1"><b>Price list</b><span class="ln"><i>Retail</i><b>$54</b></span><span class="ln ln--on"><i>Markets</i><b>$48</b></span><span class="ln"><i>Wholesale</i><b>$45</b></span></div>
-            <div class="win win--form" style="--n:2"><b>System: new order</b><span class="ln"><i>Customer</i><b>Corner Market</b></span><span class="ln"><i>Product</i><b>Coffee, 1 lb</b></span><span class="ln"><i>Quantity</i><b>40</b></span></div>
-            <div class="win win--form" style="--n:3"><b>Email to the warehouse</b><span class="ln"><i>To</i><b>warehouse@</b></span><span class="ln"><i>Subject</i><b>Pack 40 cases</b></span><span class="ln"><i>Delivery</i><b>Friday</b></span></div>
-            <div class="win win--form" style="--n:4"><b>Reply to the customer</b><span class="ln"><i>To</i><b>Corner Market</b></span><span class="ln"><i>Text</i><b>Hi! About your order…</b></span></div>
+      <div class="race" data-race>
+          <div class="race-bar" aria-hidden="true"><b>Same team, same day.</b><time></time></div>
+          <button type="button" class="race-pause" data-pause="Pause the animation" data-play="Resume the animation" aria-label="Pause the animation" hidden><i></i></button>
+          <div class="race-lanes" aria-hidden="true">
+            <div class="lane" data-done="6">
+              <p><span>Without AI</span><b>6</b> <i data-one="proposal" data-many="proposals">proposals</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s><s style="--f:0"><u></u><u></u><u></u></s></div>
+            </div>
+            <div class="lane lane--ai" data-done="10">
+              <p><span>With AI</span><b>10</b> <i data-one="proposal" data-many="proposals">proposals</i></p>
+              <div class="jobs"><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s><s style="--f:1" class="done"><u></u><u></u><u></u></s></div>
+            </div>
           </div>
-          <p class="twice-say" aria-hidden="true" data-start="An order comes in." data-one="screen for 1 order" data-many="screens for 1 order" data-steps="[&quot;The agent reads it.&quot;,&quot;Records the order.&quot;,&quot;Tells the warehouse.&quot;,&quot;Replies to the customer.&quot;]" data-end="Done. Nobody typed it again.">Done. Nobody typed it again.</p>
-          <p class="sr">Today: 5 screens for 1 order. With the agent: Reads the order, records it, tells the warehouse and replies to the customer.</p>
+          <p class="race-say" aria-hidden="true" data-start="10 proposals to write.">With AI, teams do more.</p>
+          <p class="sr">Same team, same day, 10 proposals to write. Without AI, 6 get done. With AI, all 10.</p>
         </div>
     </div>
   </section>

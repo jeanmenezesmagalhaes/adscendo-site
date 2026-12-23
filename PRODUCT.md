@@ -16,11 +16,11 @@ Owners and managers of small and mid-size businesses who suspect AI could save t
 
 ## Product Purpose
 
-Adscendo is an AI implementation company, led by Jean Menezes (positioning decided 2026-12-22; before that the site sold websites and apps first). The site shows where AI fits in a business, how Adscendo puts it in place, and AI products it has already built. Success = a conversation about implementing AI.
+Adscendo sells custom AI agents and implements them, led by Jean Menezes (positioning decided 2026-12-22; before that the site sold websites and apps first). The site shows which roles an agent can take over, how Adscendo implements it, and AI products it has already built. Success = a conversation about a first agent.
 
 ## Positioning
 
-"We implement AI for your business" / "Implantamos IA na sua empresa": find where AI can cut costs and speed up processes, run the implementation, train the team.
+"Custom AI agents for your business" / "Agentes de IA sob medida": one agent for each role, built with the company's rules, systems and data (user decision, 2026-12-22: "a ideia é vender agentes", "agentes personalizados"). Adscendo builds, implements and follows them up.
 
 Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 

@@ -87,7 +87,7 @@
 .area-text p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
 
 /* The function AI takes over: the gain first, before and after, who does what, and the math behind it. */
-.areas-lede { margin-top: 18px; max-width: 46ch; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.38; letter-spacing: -0.02em; }
+.areas-lede { margin-top: 18px; max-width: 64ch; text-wrap: balance; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.38; letter-spacing: -0.02em; }
 .areas-after { margin-top: 20px; font-size: 15px; color: var(--graphite); }
 .sample { display: grid; gap: 22px; margin: 0; padding: clamp(20px, 2.2vw, 32px); border-radius: 20px; background: var(--band); font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
 .sample figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: none; margin: 0; padding: 0; color: var(--ink); }
@@ -97,7 +97,7 @@
 .sample-gain { padding: clamp(18px, 1.9vw, 26px); border-radius: 14px; background: var(--surface); }
 .sample-gain p { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
 .sample-gain dl { display: grid; gap: 8px; margin: 10px 0 0; }
-.sample-gain dl div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
+.sample-gain dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; }
 .sample-gain dd { display: flex; align-items: center; gap: 10px; margin: 0; padding-right: 64px; font-variant-numeric: tabular-nums; }
 .sample-gain dd b { margin-right: -64px; font-weight: 500; white-space: nowrap; }
 .sample-gain i { flex: none; display: block; height: 22px; border-radius: 4px; background: light-dark(#d2d2d8, #515157); }

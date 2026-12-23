@@ -1,6 +1,6 @@
 # Adscendo site
 
-Site of Adscendo, the AI implementation company of Jean Menezes: the home page plus one story page per project (Prospector, Tom, Minha companhia, Sidemed, plus the studio's own story, Adscendo, linked from About). English at `/`, Portuguese at `/pt`. Static HTML, no framework.
+Site of Adscendo, the custom AI agents company of Jean Menezes: the home page plus one story page per project (Prospector, Tom, Minha companhia, Sidemed, plus the studio's own story, Adscendo, linked from About). English at `/`, Portuguese at `/pt`. Static HTML, no framework.
 
 Split from `adscendo-prospector` on 2026-10-29.
 

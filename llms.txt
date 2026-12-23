@@ -1,8 +1,8 @@
 # Adscendo
 
-> Adscendo implements AI in small and mid-size businesses: we automate repetitive roles and processes to gain speed, revenue and margin.
+> Adscendo builds custom AI agents for small and mid-size businesses. They take over repetitive roles and processes, so the company gains speed, revenue and margin.
 
-Adscendo is an AI implementation company founded by Jean Menezes in October 2026. It finds where AI saves time in small and mid-size businesses, builds the automations and AI agents, connects them to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at https://adscendo.pro/, Portuguese at https://adscendo.pro/pt.
+Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at https://adscendo.pro/, Portuguese at https://adscendo.pro/pt.
 
 ## Services
 
@@ -29,9 +29,13 @@ From our guide at https://adscendo.pro/website-cost:
 
 ## Questions
 
-### How much does an implementation cost?
+### What is an AI agent?
 
-It depends on the processes involved and the systems that need to be connected. You receive a proposal before making any commitment.
+It is software that carries out a role from start to finish: it receives the request, checks your systems, does the work and calls a person when it needs to.
+
+### How much does a custom agent cost?
+
+It depends on the role it takes over and the systems that need to be connected. You receive a proposal before making any commitment.
 
 ### Do we need to replace our systems?
 
@@ -41,13 +45,13 @@ We give priority to the tools your business already uses. Whether they can be co
 
 Important steps can keep human approval, such as sending quotes and authorizing payments.
 
-### Does AI need access to all our data?
+### Does the agent need access to all our data?
 
-No. Access can be limited to what each process needs. A sales application, for example, can check prices without seeing payroll.
+No. Access can be limited to what each role needs. A sales agent, for example, can check prices without seeing payroll.
 
 ## Pages
 
-- [Home](https://adscendo.pro/): Adscendo implements AI in small and mid-size businesses: we automate repetitive roles and processes to gain speed, revenue and margin. Portuguese: https://adscendo.pro/pt
+- [Home](https://adscendo.pro/): Adscendo builds custom AI agents for small and mid-size businesses. They take over repetitive roles and processes, so the company gains speed, revenue and margin. Portuguese: https://adscendo.pro/pt
 - [Websites](https://adscendo.pro/websites): Website designer for small businesses: custom sites designed for phones, fast, and built to be found on Google and recommended by AI. From $400 at launch. Portuguese: https://adscendo.pro/pt/sites
 - [Apps](https://adscendo.pro/apps): Apps for iPhone, Android and the web, designed and built by Adscendo, from the first idea to the App Store, Google Play and live online. Portuguese: https://adscendo.pro/pt/apps
 - [Website cost guide](https://adscendo.pro/website-cost): Small business website cost in 2026: builders, freelancers, studios and agencies compared, what changes the price and the yearly costs. Ours from $400. Portuguese: https://adscendo.pro/pt/quanto-custa-um-site
@@ -67,11 +71,15 @@ No. Access can be limited to what each process needs. A sales application, for e
 
 ## Em português
 
-A Adscendo implanta IA em pequenas e médias empresas: automatiza funções e processos repetitivos para ganhar velocidade, receita e margem. Site em português: https://adscendo.pro/pt. Nossos preços são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+A Adscendo cria agentes de IA personalizados para pequenas e médias empresas. Eles assumem funções e processos repetitivos, e a empresa ganha velocidade, receita e margem. Site em português: https://adscendo.pro/pt. Nossos preços são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
-### Quanto custa uma implantação?
+### O que é um agente de IA?
 
-O investimento varia conforme os processos envolvidos e os sistemas que precisam ser conectados. Você recebe uma proposta antes de assumir qualquer compromisso.
+É um programa que executa uma função do começo ao fim: recebe a demanda, consulta seus sistemas, faz o trabalho e chama uma pessoa quando precisa.
+
+### Quanto custa um agente personalizado?
+
+O investimento varia conforme a função que ele assume e os sistemas que precisam ser conectados. Você recebe uma proposta antes de assumir qualquer compromisso.
 
 ### Precisamos substituir nossos sistemas?
 
@@ -81,9 +89,9 @@ Priorizamos as ferramentas que sua empresa já utiliza. A viabilidade da conexã
 
 É possível manter a aprovação de uma pessoa nas etapas importantes, como o envio de propostas e a autorização de pagamentos.
 
-### A IA precisa acessar todos os dados da empresa?
+### O agente precisa acessar todos os dados da empresa?
 
-Não. O acesso pode ser limitado ao que cada processo precisa. Uma aplicação de vendas, por exemplo, pode consultar preços sem ver a folha de pagamento.
+Não. O acesso pode ser limitado ao que cada função precisa. Um agente de vendas, por exemplo, pode consultar preços sem ver a folha de pagamento.
 
 ## Contact
 

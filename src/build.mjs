@@ -308,7 +308,7 @@ const homePage = lang => {
         email: contact.email, telephone: phoneNumber, foundingDate: "2026-10-27",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Brazil" }],
         knowsLanguage: ["en", "pt-BR"],
-        knowsAbout: ["Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "AI agents", "Workflow automation"],
+        knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "Workflow automation"],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
         hasOfferCatalog: { "@type": "OfferCatalog", name: c.areasTitle.replace(/\.$/, ""), itemListElement: [
@@ -1258,7 +1258,7 @@ write("llms.txt", `# Adscendo
 
 > ${en.description}
 
-Adscendo is an AI implementation company founded by Jean Menezes in October 2026. It finds where AI saves time in small and mid-size businesses, builds the automations and AI agents, connects them to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at ${SITE}/, Portuguese at ${SITE}/pt.
+Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at ${SITE}/, Portuguese at ${SITE}/pt.
 
 ## Services
 

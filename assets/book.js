@@ -43,10 +43,10 @@
     const pick = list.find(s => hour(s) === before) || list.find(s => new Date(s).getHours() >= 10) || list[0];
     time.replaceChildren(...list.map(s => new Option(hour(s), s, s === pick, s === pick)));
   }
-  // The next five weekdays from tomorrow, 9:00 to 17:00 in São Paulo (UTC-3 all year).
+  // The next seven weekdays from tomorrow, 9:00 to 17:00 in São Paulo (UTC-3 all year).
   function usual() {
     const out = [], d = new Date(Date.now() - 3 * 36e5);
-    for (let days = 0; days < 5;) {
+    for (let days = 0; days < 7;) {
       d.setUTCDate(d.getUTCDate() + 1);
       if (d.getUTCDay() % 6 === 0) continue;
       days++;

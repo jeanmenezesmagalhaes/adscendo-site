@@ -1,4 +1,4 @@
-// /api/meeting: the contact chat books a video call on Jean's Google Calendar, without leaving the page.
+// /api/meeting: the booking form books a video call on Jean's Google Calendar, without leaving the page.
 //   GET   free start times for the next few working days, as UTC ISO strings: { slots: [...] }
 //   POST  { start, name, email, title, fields: [[label, value], ...] } books one of them. The event gets a
 //         Google Meet link and the visitor as a guest, so Google emails them the invite.
@@ -14,7 +14,7 @@ const DAYS = [1, 2, 3, 4, 5];           // Monday to Friday
 const OPEN = 8 * 60, CLOSE = 18 * 60;   // minutes after midnight, in TZ
 const LENGTH = 15, STEP = 30;           // a 15-minute call, offered every half hour
 const NOTICE = 3 * 60;                  // nothing sooner than 3 hours from now
-const AHEAD = 5;                        // working days on offer
+const AHEAD = 7;                        // working days on offer, counting only days with a free time
 const CAP = 10;                         // upcoming meetings booked from the site, at most
 const SOURCE = "adscendo-site";         // tags the events this endpoint creates
 const ALLOWED = /^https:\/\/(adscendo\.pro|www\.adscendo\.pro|adscendo-site(-[\w-]+)?\.vercel\.app)$|^http:\/\/localhost(:\d+)?$/;
@@ -35,14 +35,13 @@ function at(y, m, d, minutes) {
   return new Date(guess - offset);
 }
 
-// Every start time the rules allow, before looking at the calendar.
+// Every start time the rules allow in the next four weeks, before looking at the calendar.
 function candidates(now = new Date()) {
   const out = [], earliest = now.getTime() + NOTICE * 60e3;
   const week = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  for (let i = 0, days = 0; days < AHEAD && i < 21; i++) {
+  for (let i = 0; i < 28; i++) {
     const p = parts(new Date(now.getTime() + i * 864e5));
     if (!DAYS.includes(week.indexOf(p.weekday))) continue;
-    days++;
     for (let m = OPEN; m + LENGTH <= CLOSE; m += STEP) {
       const start = at(+p.year, +p.month, +p.day, m);
       if (start.getTime() >= earliest) out.push(start);
@@ -69,7 +68,7 @@ async function google(access, path, init = {}) {
   return res.json();
 }
 
-// Start times that don't touch anything on the calendars.
+// Start times that don't touch anything on the calendars, on the first AHEAD days that have any.
 async function free(access) {
   const all = candidates();
   if (!all.length) return [];
@@ -79,9 +78,12 @@ async function free(access) {
   });
   const busy = Object.values(fb.calendars || {}).flatMap(c => c.busy || [])
     .map(b => [Date.parse(b.start), Date.parse(b.end)]);
+  const days = new Set(), dayOf = s => { const p = parts(s); return `${p.month}/${p.day}`; };
   return all.filter(s => {
     const a = s.getTime(), b = a + LENGTH * 60e3;
-    return !busy.some(([x, y]) => x < b && a < y);
+    if (busy.some(([x, y]) => x < b && a < y)) return false;
+    if (days.size < AHEAD) days.add(dayOf(s));
+    return days.has(dayOf(s));
   });
 }
 

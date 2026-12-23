@@ -311,9 +311,9 @@ const homePage = lang => {
         knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "Workflow automation"],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
-        hasOfferCatalog: { "@type": "OfferCatalog", name: c.areasTitle.replace(/\.$/, ""), itemListElement: [
+        hasOfferCatalog: { "@type": "OfferCatalog", name: lang === "en" ? "AI agents" : "Agentes de IA", itemListElement: [
           ...t.menu.services.map(x => service(x.h, x.p, toPath(lang, x.to))),
-          ...c.areas.map(f => service(f.name, `${f.h} ${f.p}`)),
+          ...[c.order, ...c.areas].map(f => service(f.name, f.p)),
         ] },
         sameAs: [contact.google, contact.instagram, contact.linkedin],
       },
@@ -326,31 +326,32 @@ const homePage = lang => {
   // One name for the one action, in the bar, the hero, the method, the floating button and the footer.
   const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
-  // The areas: tabs in a row, and for each one the work in plain words beside a scene of it (made-up data, labelled
-  // as an example): the request, the chores it gives the reader, and what comes back when they hand it to the agent
-  // (home.js). Without JavaScript every panel shows, with the job already done.
-  const k = c.sample, q = c.calc;
+  // The demo: one message lived twice, today and with the agent (home.js plays it; the data is explained in content.mjs).
+  // Everything drawn is hidden from screen readers, which get the one-line version. Without JavaScript the last state shows.
+  const k = c.demo;
+  const line = ([a, b, on]) => `<span class="ln${on ? " ln--on" : ""}"><i>${a}</i><b>${b}</b></span>`;
+  const face = (x, f) =>
+    x.doc ? `<div class="face face--doc"><strong>${x.doc}</strong>${x.rows.map(line).join("")}</div>`
+    : x.label ? `<div class="face face--label"><strong>${x.label}</strong>${x.rows.map(line).join("")}<span class="bars"></span></div>`
+    : x.out ? `<div class="face face--out"><p>${x.out}</p><small>${x.at}</small></div>`
+    : x.ask ? `<div class="face face--ask"><p>${x.ask}</p><span class="yes">${x.yes}</span></div>`
+    : `<div class="face face--in"><small>${f.in.from}</small><p>${f.in.text}</p><small>${f.in.at}</small></div>`;
+  const demo = f => `<div class="twice" data-demo="${f.id}" data-ui>
+          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="${f.name}"><button type="button" data-half="today" aria-pressed="false">${k.today}</button><button type="button" data-half="agent" aria-pressed="true">${k.agent}</button></div><span class="twice-note">${k.note}</span><button type="button" class="twice-pause" data-pause="${k.pause}" data-play="${k.play}" aria-label="${k.pause}" hidden><i></i></button></div>
+          <div class="twice-stage" aria-hidden="true">
+            <div class="it">${f.states.map(x => face(x, f)).join("")}</div>
+            ${f.screens.map((w, n) => `<div class="win${w.form ? " win--form" : ""}" style="--n:${n}"><b>${w.t}</b>${w.rows.map(line).join("")}</div>`).join("\n            ")}
+          </div>
+          <p class="twice-say" aria-hidden="true" data-start="${f.start}" data-one="${k.screen} ${k.per} ${f.unit}" data-many="${k.screens} ${k.per} ${f.unit}" data-steps="${esc(JSON.stringify(f.states.map(x => x.say)))}" data-end="${f.end}">${f.end}</p>
+          <p class="sr">${k.today}: ${f.screens.length} ${k.screens} ${k.per} ${f.unit}. ${k.agent}: ${f.p}</p>
+        </div>`;
   const areas = c.areas.map((f, n) => ({
     tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
     panel: `<article class="area${n ? "" : " on"}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
-          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p><p><b>${f.gain[0]}:</b> ${f.gain[1]}</p>${f.more ? `<a class="link" href="${guidePath(lang, f.more[0])}">${f.more[1]}${icon("arrow")}</a>` : ""}</div>
-          <figure class="sample" data-ui>
-            <figcaption><b>${f.role}</b><span>${k.note}</span></figcaption>
-            <div class="sample-in"><small>${f.from}</small><p>${f.says}</p></div>
-            <div class="job" data-job data-hand="${k.hand}" data-again="${k.again}" data-approve="${f.approve || ""}">
-              <p class="job-head"><span class="job-now">${k.today}</span><span class="job-then">${k.done}</span></p>
-              <ol>${f.tasks.map(([a, b]) => `<li><span>${a}</span><span class="job-who"><i>${k.you}</i><b>${b}</b></span></li>`).join("")}</ol>
-              <div class="job-foot" aria-live="polite">${f.yours ? `<p class="job-yours">${f.yours}</p>` : ""}<p class="job-end">${f.end}</p></div>
-              <button type="button" class="btn" hidden>${k.hand}</button>
-            </div>
-          </figure>
+          <h3>${f.h[0]} <br>${f.h[1]}</h3>
+          ${demo(f)}
         </article>`,
   }));
-  const field = (id, value, label) => `<label><input type="number" inputmode="numeric" min="0" max="99999" step="1" value="${value}" data-calc="${id}"><span>${label}</span></label>`;
-  const calc = `<form class="calc" data-calc-form>
-        <p class="calc-line"><span>${q.before}</span> ${field("times", q.times, q.timesLabel)} ${field("minutes", q.minutes, q.minutesLabel)} <output><b data-calc="out">${Math.round(q.times * q.minutes / 60)}</b> ${q.equals}</output></p>
-        <p class="calc-note">${q.after}</p>
-      </form>`;
 
   // The work: Prospector large, as a film of it at work (home.js plays it on screen); Tom and Orbit below.
   const pics = {
@@ -376,22 +377,24 @@ const homePage = lang => {
     <div class="city" data-city role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas aria-hidden="true"></canvas></div>
     <div class="wrap">
       <h1>${c.h1[0]} <br>${c.h1[1]}</h1>
-      <p class="city-sub">${c.sub}</p>
-      <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
+      <div class="city-act">
+        <p class="city-sub">${c.sub}</p>
+        <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
+      </div>
+      ${demo(c.order)}
     </div>
   </section>
 
   <section class="band" ${sectionAttrs(lang, "build")}>
-    <div class="wrap" data-areas data-rise=".h2, .areas-lede, .area-tabs, .area-panels, .calc">
+    <div class="wrap" data-areas data-rise=".h2, .area-tabs, .area-panels, .areas-more">
       <h2 class="h2">${c.areasTitle}</h2>
-      <p class="areas-lede">${c.areasLede}</p>
       <div class="area-tabs" role="tablist" aria-label="${c.areasLabel}">
         ${areas.map(f => f.tab).join("\n        ")}
       </div>
       <div class="area-panels">
         ${areas.map(f => f.panel).join("\n        ")}
       </div>
-      ${calc}
+      <p class="areas-more"><a class="link" href="${guidePath(lang, c.areasMore[0])}">${c.areasMore[1]}${icon("arrow")}</a></p>
     </div>
   </section>
 

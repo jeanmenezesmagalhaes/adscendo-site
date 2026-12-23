@@ -285,8 +285,10 @@ const gain = (st, lang) => `<div class="gain" data-gain>
 const bookForm = lang => {
   const b = booking[lang];
   return `<form class="book is-loading" data-book novalidate>
-        <fieldset class="book-when"><legend>${b.day}</legend><div class="book-days">${"<i></i>".repeat(5)}</div></fieldset>
-        <fieldset class="book-when"><legend>${b.time}</legend><div class="book-times"></div></fieldset>
+        <div class="book-when">
+          <label>${b.day}<select name="day" disabled></select></label>
+          <label>${b.time}<select name="start" disabled></select></label>
+        </div>
         <label>${b.name}<input name="name" type="text" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" required></label>
         <label>${b.email}<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" enterkeyhint="done" required></label>
         <p class="book-status" role="status"></p>

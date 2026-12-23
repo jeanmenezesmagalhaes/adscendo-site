@@ -664,32 +664,20 @@ html.js .rise.in { opacity: 1; transform: none; }
 
 /* ---------- booking a meeting (book.js) ---------- */
 .book { display: grid; gap: 20px; scroll-margin-top: 24px; font-size: var(--t-small); }
-.book fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } .book legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
-.book > label { display: grid; gap: 8px; font-weight: 500; }
-.book :is([type=text], [type=email]) { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--surface); }
-.book :is([type=text], [type=email]):focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--halo); }
-.book-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-.book-days > * { height: 60px; border-radius: 14px; background: var(--pick, var(--band)); }
-.book-times { display: grid; align-items: start; } .is-loading .book-times { min-height: 200px; }
-.book-slots { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--slot, 58px), 1fr)); gap: 8px; visibility: hidden; } .book-slots.on { visibility: visible; }
-:lang(en) .book { --slot: 80px; }
-.book :is(.book-days, .book-slots) label { position: relative; display: grid; place-content: center; justify-items: center; gap: 2px; cursor: pointer; }
-.book-slots label { height: 44px; border-radius: 12px; background: var(--pick, var(--band)); font-variant-numeric: tabular-nums; }
-.book :is(.book-days, .book-slots) input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.book-days small { font-size: var(--t-small); color: var(--muted); } .book-days b { font-size: var(--t-body); font-weight: 600; line-height: 1.1; } .book-slots b { font-size: 15px; font-weight: 500; }
-.book label:has(:checked) { background: var(--ink); color: var(--on-ink); } .book label:has(:checked) small { color: inherit; }
-.book label:has([type=radio]:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-@media (hover: hover) { .book :is(.book-days, .book-slots) label:not(:has(:checked)):hover { background: var(--pressed); } }
+.book label { display: grid; gap: 8px; min-width: 0; font-weight: 500; }
+.book-when { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 12px; }
+.book :is(input, select) { width: 100%; height: 48px; border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--surface); }
+.book select { appearance: none; padding-right: 36px; text-overflow: ellipsis; cursor: pointer; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2386868b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 4.5 4.5 4.5-4.5'/%3E%3C/svg%3E") no-repeat right 14px center; } .book select:disabled { opacity: 1; cursor: progress; }
+.book :is(input, select):focus-visible { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px var(--halo); }
 .book .btn { width: 100%; height: 52px; } .book .btn:disabled { opacity: .6; cursor: progress; }
 .book-status { color: var(--error); } .book-status:empty { display: none; }
 .book.is-open .book-when { display: none; } .book.is-open .book-status { order: -1; font-size: var(--t-body); color: var(--graphite); }
 .book.is-done { align-content: center; justify-items: center; gap: 12px; padding: 48px 24px; border-radius: 24px; background: var(--band); text-align: center; } .book.is-done p { max-width: 34ch; text-wrap: balance; } .book.is-done h3 { font-size: var(--t-block); letter-spacing: -0.035em; outline: none; } .book.is-done p { font-size: var(--t-body); line-height: 1.5; color: var(--graphite); overflow-wrap: anywhere; }
 /* Phones: title, form and button fit on one iPhone screen, above Safari's bar. */
 @media (max-width: 560px) {
-  .book { gap: 14px; } .book legend { margin-bottom: 6px; } .book > label { gap: 6px; } .book :is([type=text], [type=email]) { height: 46px; }
-  .book-days > * { height: 54px; } .book-slots { gap: 6px; } .book-slots label { height: 42px; } .is-loading .book-times { min-height: 186px; } .book .btn { height: 50px; }
+  .book { gap: 16px; } .book .btn { margin-top: 4px; }
 }
-@media (min-width: 861px) { .is-loading .book-times { min-height: 148px; } .book { --pick: var(--surface); padding: 32px; border-radius: 28px; background: var(--band); } }
+@media (min-width: 861px) { .book { padding: 32px; border-radius: 28px; background: var(--band); } }
 
 /* Phones: one side margin (20px), 56px around sections, 28px from a section's title to its content. */
 @media (max-width: 560px) {

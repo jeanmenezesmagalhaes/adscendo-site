@@ -175,8 +175,10 @@
         <div class="lead" id="about" data-path="/pt/sobre" data-alt="/about"><img src="/assets/jean.webp" alt="Jean Menezes" width="840" height="1050" loading="lazy"><p><b>Jean Menezes, fundador da Adscendo.</b> Já desenvolveu projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, app de saúde usado em 17 países.</p></div>
       </div>
       <form class="book is-loading" data-book novalidate>
-        <fieldset class="book-when"><legend>Dia</legend><div class="book-days"><i></i><i></i><i></i><i></i><i></i></div></fieldset>
-        <fieldset class="book-when"><legend>Horário</legend><div class="book-times"></div></fieldset>
+        <div class="book-when">
+          <label>Dia<select name="day" disabled></select></label>
+          <label>Horário<select name="start" disabled></select></label>
+        </div>
         <label>Seu nome<input name="name" type="text" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" required></label>
         <label>Seu email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" enterkeyhint="done" required></label>
         <p class="book-status" role="status"></p>

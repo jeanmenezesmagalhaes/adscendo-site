@@ -1,4 +1,5 @@
-// Booking a meeting, on the home page: a day, a time, a name, an email. One plain form that never moves the page.
+// Booking a meeting, on the home page: a day, a time, a name, an email. Four plain fields that never move the page;
+// the day and the time come filled in with a suggestion, so most people only type a name and an email.
 // Free times come from Jean's Google Calendar (api/meeting.mjs) and show in the visitor's own time zone. Booking
 // also emails the summary (api/lead.mjs). If the calendar can't be reached the form still offers days and times,
 // and sends the one picked as a request by email. With nothing free it asks only for the name and email.
@@ -8,7 +9,7 @@
   if (!form) return;
   const T = JSON.parse(form.querySelector("script").textContent), locale = T.locale;
   const $ = s => form.querySelector(s);
-  const days = $(".book-days"), times = $(".book-times"), button = $("button[type=submit]"), status = $(".book-status");
+  const { day, start: time } = form.elements, button = $("button[type=submit]"), status = $(".book-status");
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
   const query = new URLSearchParams(location.search); // read now: site.js tidies the address later
   let started = false, wish = false; // wish: the calendar is out of reach, so the time picked is a request
@@ -19,36 +20,28 @@
   const hour = (d, zone) => new Date(d).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit", ...zone });
   const when = (d, zone) => `${part(d, { weekday: "long", ...zone })}, ${part(d, { day: "numeric", month: "short", ...zone })}, ${hour(d, zone)}`;
 
-  const radio = (name, value, label, on) => {
-    const el = document.createElement("label"), input = Object.assign(document.createElement("input"), { type: "radio", name, value, checked: !!on });
-    el.append(input, ...label);
-    return el;
-  };
   const text = (tag, s) => Object.assign(document.createElement(tag), { textContent: s });
+  const ready = () => { button.textContent = time.value ? fill(wish ? T.askAt : T.confirmAt, { when: `${part(time.value, { weekday: "long" })}, ${hour(time.value)}` }) : T.send; };
 
+  const byDay = new Map();
   function show(slots) {
-    const byDay = new Map();
+    byDay.clear();
     for (const s of slots) byDay.set(key(s), [...(byDay.get(key(s)) || []), s]);
     form.classList.remove("is-loading");
-    form.classList.toggle("is-open", !byDay.size); // no calendar: only name and email
-    if (!byDay.size) { status.textContent = T.noTimes; button.textContent = T.send; return; }
-    // A day with an hour or two left makes a poor first impression, so the first day with some choice opens.
+    form.classList.toggle("is-open", !byDay.size); // nothing free: only name and email
+    day.disabled = time.disabled = !byDay.size;
+    // A day with an hour or two left makes a poor suggestion, so the first day with some choice comes selected.
     const first = [...byDay].find(([, list]) => list.length > 3)?.[0] || [...byDay.keys()][0];
-    days.replaceChildren(...[...byDay].map(([k, list]) => radio("day", k,
-      [text("small", cap(part(list[0], { weekday: "short" }))), text("b", part(list[0], { day: "numeric" }))], k === first)));
-    // Every day's times share one cell, so the form is as tall as the longest day and never changes height.
-    times.replaceChildren(...[...byDay].map(([k, list]) => {
-      const el = Object.assign(document.createElement("div"), { className: "book-slots" });
-      el.dataset.day = k;
-      el.append(...list.map(s => radio("start", s, [text("b", hour(s))])));
-      return el;
-    }));
-    pickDay(first);
+    day.replaceChildren(...[...byDay].map(([k, list]) => new Option(
+      `${cap(part(list[0], { weekday: "short" }))}, ${part(list[0], { day: "numeric", month: "short" })}`, k, k === first, k === first)));
+    if (byDay.size) pickDay(first); else status.textContent = T.noTimes;
+    ready();
   }
+  // Changing the day keeps the hour when that day has it. Otherwise it suggests the first time from 10:00 on.
   function pickDay(k) {
-    times.querySelectorAll(".book-slots").forEach(el => el.classList.toggle("on", el.dataset.day === k));
-    form.querySelectorAll("[name=start]:checked").forEach(i => { i.checked = false; });
-    button.textContent = wish ? T.ask : T.confirm;
+    const list = byDay.get(k), before = time.value && hour(time.value);
+    const pick = list.find(s => hour(s) === before) || list.find(s => new Date(s).getHours() >= 10) || list[0];
+    time.replaceChildren(...list.map(s => new Option(hour(s), s, s === pick, s === pick)));
   }
   // The next five weekdays from tomorrow, 9:00 to 17:00 in São Paulo (UTC-3 all year).
   function usual() {
@@ -68,8 +61,8 @@
   form.addEventListener("change", e => {
     status.textContent = form.classList.contains("is-open") ? T.noTimes : "";
     if (!started) { started = true; window.track?.("book_start"); }
-    if (e.target.name === "day") pickDay(e.target.value);
-    if (e.target.name === "start") button.textContent = fill(wish ? T.askAt : T.confirmAt, { when: `${part(e.target.value, { weekday: "long" })}, ${hour(e.target.value)}` });
+    if (e.target === day) pickDay(e.target.value);
+    if (e.target === day || e.target === time) ready();
   });
 
   // "Next" on the phone's keyboard goes to the email instead of sending a form that isn't finished.
@@ -77,7 +70,7 @@
     if (e.key === "Enter" && !form.elements.email.value) { e.preventDefault(); form.elements.email.focus(); }
   });
 
-  form.addEventListener("input", e => { if (e.target.type !== "radio" && !form.classList.contains("is-open")) status.textContent = ""; });
+  form.addEventListener("input", e => { if (!form.classList.contains("is-open")) status.textContent = ""; });
 
   const post = (url, body) => fetch(url, {
     method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body),
@@ -87,9 +80,9 @@
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (button.disabled) return;
-    const open = form.classList.contains("is-open"), start = $("[name=start]:checked")?.value;
+    const open = form.classList.contains("is-open"), start = time.value;
     const name = form.elements.name.value.trim(), email = form.elements.email.value.trim();
-    if (!open && !start) return wrong($(".book-slots.on input"), T.badTime);
+    if (!open && !start) return wrong(time, T.badTime);
     if (!name) return wrong(form.elements.name, T.badName);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return wrong(form.elements.email, T.badEmail);
     status.textContent = "";

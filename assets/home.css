@@ -12,7 +12,7 @@
 .theme-turn { --turn: .4s ease .4s; }
 .theme-turn[data-turn="day"] { --turn: .4s ease .3s; }
 .theme-turn .home, .theme-turn .home * { transition: background-color var(--turn) !important; }
-.theme-turn .home, .theme-turn .home :is(.nav, .nav ul, .btn, .lang, .theme, .lede, .say, .link, .area-tabs button, .area-text p, .sample, .sample *, .made-foot span, .channels a span, .outro) { transition: background-color var(--turn), color var(--turn) !important; }
+.theme-turn .home, .theme-turn .home :is(.nav, .nav ul, .btn, .lang, .theme, .lede, .link, .area-tabs button, .area-text p, .sample, .sample *, .made-foot span, .channels a span, .outro) { transition: background-color var(--turn), color var(--turn) !important; }
 
 /* ---------- hero: the city ---------- */
 /* The first screen is the city's: the cookie notice comes in with the first scroll. */
@@ -86,62 +86,37 @@
 .area h3 { font-size: clamp(28px, 2.75vw, 38px); line-height: 1.08; letter-spacing: -0.04em; }
 .area-text p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
 
-/* The example screens: what came in, what AI did with it, where the data is from and who decides next. */
-.sample { display: grid; grid-template-rows: auto 1fr auto; gap: 20px; align-self: stretch; min-height: clamp(400px, 34vw, 460px); margin: 0; padding: clamp(18px, 2vw, 28px); border-radius: 20px; background: var(--band); font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
-.sample figcaption, .sample-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
-.sample figcaption { max-width: none; margin: 0; padding: 0; color: var(--ink); }
+/* The function AI takes over: the gain first, before and after, who does what, and the math behind it. */
+.areas-lede { margin-top: 18px; max-width: 46ch; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.38; letter-spacing: -0.02em; }
+.areas-after { margin-top: 20px; font-size: 15px; color: var(--graphite); }
+.sample { display: grid; gap: 22px; margin: 0; padding: clamp(20px, 2.2vw, 32px); border-radius: 20px; background: var(--band); font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
+.sample figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: none; margin: 0; padding: 0; color: var(--ink); }
 .sample figcaption b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
-.sample figcaption span, .sample-foot span { font-size: 15px; color: var(--graphite); }
-.sample-foot { min-height: 38px; }
-.sample-foot b { padding: 8px 14px; border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 600; }
-.sample-body { display: grid; gap: 16px; align-content: center; }
-.sample-body--chat { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 24px; }
-.sample-body--order { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.talk-log { display: grid; gap: 12px; }
-.sample .say { width: fit-content; max-width: 88%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--surface); }
-.sample .say--ai { justify-self: end; border-radius: 16px 16px 4px 16px; background: var(--ink); color: var(--on-ink); }
-.sample small { display: block; margin-top: 4px; font-size: 13px; color: var(--graphite); }
-.sample .say--ai small { color: inherit; opacity: .72; }
-.sheet-card { padding: 20px 22px; border-radius: 14px; background: var(--surface); }
-.sheet-card > b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
-.sheet-card--mail p { margin-top: 16px; }
-.sheet-card dl { display: grid; gap: 12px; margin: 16px 0 0; }
-.sample-body--order .sheet-card dl { gap: 8px; }
-.sample-body--order .sheet-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--chip); }
-.sheet-card dt { color: var(--graphite); font-size: 15px; }
-.sheet-card dd { margin: 0; font-weight: 500; }
-.sample table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
-.sample th, .sample td { padding: 13px 12px; text-align: right; font-weight: 400; }
-.sample thead th { padding-block: 4px 10px; font-size: 14px; color: var(--graphite); }
-.sample td, .sample dd { white-space: nowrap; }
-.sample tr > :first-child { text-align: left; }
-.sample tbody tr:nth-child(odd) > * { background: var(--chip); }
-.sample tr > :first-child { border-radius: 8px 0 0 8px; } .sample tr > :last-child { border-radius: 0 8px 8px 0; }
-.sample tfoot > tr > * { padding-top: 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
-.sample-body--invoice td { font-weight: 500; }
-.sample-body--invoice tr:last-child > * { font-weight: 600; }
-.sample-body--invoice .off td:last-child, .flag { color: var(--error); font-weight: 600; }
-.flag { margin-top: 14px; padding: 0 12px; }
-.bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; margin-top: 14px; font-size: 14px; text-align: center; color: var(--graphite); }
-.bars span { display: grid; gap: 6px; }
-.bars i { display: block; border-radius: 4px; background: light-dark(#d9d9de, #48484c); }
-.bars .top { color: var(--ink); font-weight: 600; } .bars .top i { background: var(--ink); }
+.sample figcaption span { font-size: 15px; color: var(--graphite); }
+.sample small { display: block; margin-top: 18px; font-size: 15px; color: var(--graphite); }
+.sample-gain { padding: clamp(18px, 1.9vw, 26px); border-radius: 14px; background: var(--surface); }
+.sample-gain p { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
+.sample-gain dl { display: grid; gap: 8px; margin: 10px 0 0; }
+.sample-gain dl div { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; }
+.sample-gain dd { display: flex; align-items: center; gap: 10px; margin: 0; padding-right: 64px; font-variant-numeric: tabular-nums; }
+.sample-gain dd b { margin-right: -64px; font-weight: 500; white-space: nowrap; }
+.sample-gain i { flex: none; display: block; height: 22px; border-radius: 4px; background: light-dark(#d2d2d8, #515157); }
+.sample-gain .ai { font-weight: 600; } .sample-gain .ai b { font-weight: 600; } .sample-gain .ai i { background: var(--ink); }
+.sample-who { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; }
+.sample-who b { font-weight: 600; }
+.sample-who ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; }
+.sample-who p { margin-top: 8px; }
+.sample-foot { font-size: 15px; color: var(--graphite); }
+.sample-foot b { font-weight: 500; }
 @media (max-width: 960px) {
   .area { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
-  /* One under the other, each example is as tall as what it shows. */
+  /* One under the other, each panel is as tall as what it shows. */
   .areas--live .area:not(.on) { display: none; }
-  .sample { min-height: 0; gap: 24px; }
 }
 @media (max-width: 560px) {
   .area-tabs { gap: 0 24px; } .area-tabs button { min-height: 48px; }
-  .sample { padding: 20px 16px 16px; font-size: 15px; }
-  .sample figcaption { padding: 0 4px; } .sample-foot { padding-left: 4px; }
-  .sample-body--chat, .sample-body--order { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .sheet-card { padding: 16px; }
-  .sample-body--chat .sheet-card dl { gap: 6px; } .sample-body--chat .sheet-card dl div { display: flex; justify-content: space-between; gap: 12px; }
-  .sample-body--quote .sheet-card, .sample-body--invoice .sheet-card { padding: 12px 6px; }
-  .sample th, .sample td { padding: 11px 8px; } .flag { padding: 0 8px; }
-  .sample-body--report .sheet-card .bars { gap: 6px; font-size: 12px; }
+  .sample { padding: 20px 16px; }
+  .sample-who { grid-template-columns: minmax(0, 1fr); gap: 18px; } .sample-who ul { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- how we run the implementation: four steps, read in one go ---------- */

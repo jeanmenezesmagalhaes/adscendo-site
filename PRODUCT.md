@@ -22,7 +22,7 @@ Adscendo is an AI implementation company, led by Jean Menezes (positioning decid
 
 "We implement AI for your business" / "Implantamos IA na sua empresa": find where AI can cut costs and speed up processes, run the implementation, train the team.
 
-Audience: small and mid-size B2B companies. The look is sober: no illustration, no toy metaphors.
+Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 
 Voice (user decision, 2026-12-22): a company, never one person doing freelance AI work. "We" / "nós", never "I" or "a gente" on the home. Strategic first: the effect on the business, then how. Short and plain enough for someone who doesn't work with technology. The founder appears once, in the third person, as the company's record. Never invent a team, clients or results, and never promise a return.
 

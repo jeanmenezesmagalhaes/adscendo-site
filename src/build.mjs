@@ -326,27 +326,20 @@ const homePage = lang => {
   // One name for the one action, in the bar, the hero, the method, the floating button and the footer.
   const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
-  // The areas: tabs in a row, and for each one the effect on the business beside an example screen.
-  // Without JavaScript every panel shows, one after the other.
-  const facts = list => `<dl>${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-  const record = d => `<div class="sheet-card"><b>${d.record}</b>${facts(d.rows)}</div>`;
-  const table = (d, foot = "") => `<table><thead><tr>${d.head.map((x, n) => n || x ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr></thead><tbody>${d.rows.map((row, n) => `<tr${d.off?.includes(n) ? ` class="off"` : ""}>${row.map((x, k) => k ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join("")}</tbody>${foot}</table>`;
-  const sales = [2600, 2900, 3100, 2700, 4200, 2900]; // adds up to the 18,400 in the answer
-  const screens = {
-    chat: d => `<div class="talk-log"><p class="say">${d.ask}<small>${d.from}</small></p><p class="say say--ai">${d.answer}<small>${d.by}</small></p></div>${record(d)}`,
-    quote: d => `<div class="sheet-card">${table(d, `<tfoot><tr><th scope="row" colspan="3">${d.total[0]}</th><td>${d.total[1]}</td></tr></tfoot>`)}</div>`,
-    order: d => `<div class="sheet-card sheet-card--mail"><b>${d.subject}</b><small>${d.from}</small><p>${d.mail}</p></div>${record(d)}`,
-    invoice: d => `<div class="sheet-card">${table(d)}<p class="flag">${d.flag}</p></div>`,
-    report: d => `<p class="say">${d.ask}</p><div class="sheet-card"><b>${d.answer}</b><div class="bars">${sales.map((v, n) => `<span${v === Math.max(...sales) ? ` class="top"` : ""}>${d.values[n]}<i style="height:${Math.round(v / 42)}px"></i>${d.days[n]}</span>`).join("")}</div></div>`,
-  };
+  // The areas: tabs in a row, and for each one the gain for the business beside the function AI takes over:
+  // before and after, who does what, and the inputs of the simulation. Without JavaScript every panel shows.
+  const k = c.sample;
+  const bar = (label, [value, text], max, cls = "") => `<div${cls}><dt>${label}</dt><dd><i style="width:${Math.round(value / max * 100)}%"></i><b>${text}</b></dd></div>`;
   const areas = c.areas.map((f, n) => ({
     tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
     panel: `<article class="area${n ? "" : " on"}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
           <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p></div>
           <figure class="sample" data-ui>
-            <figcaption><b>${f.demo.title}</b><span>${c.exampleNote}</span></figcaption>
-            <div class="sample-body sample-body--${f.demo.kind}">${screens[f.demo.kind](f.demo)}</div>
-            <p class="sample-foot"><span>${f.demo.source}</span>${f.demo.next ? `<b>${f.demo.next}</b>` : ""}</p>
+            <figcaption><b>${f.role}</b><span>${k.note}</span></figcaption>
+            <div class="sample-gain"><p>${f.gain}</p><small>${f.metric}</small>
+              <dl>${bar(k.now, f.now, Math.max(f.now[0], f.ai[0]))}${bar(k.ai, f.ai, Math.max(f.now[0], f.ai[0]), ` class="ai"`)}</dl></div>
+            <div class="sample-who"><div><b>${k.does}</b><ul>${f.does.map(x => `<li>${x}</li>`).join("")}</ul></div><div><b>${k.team}</b><p>${f.team}</p></div></div>
+            <p class="sample-foot"><b>${k.basis}:</b> ${f.basis}</p>
           </figure>
         </article>`,
   }));
@@ -381,14 +374,16 @@ const homePage = lang => {
   </section>
 
   <section class="band" ${sectionAttrs(lang, "build")}>
-    <div class="wrap" data-areas data-rise=".h2, .area-tabs, .area-panels">
+    <div class="wrap" data-areas data-rise=".h2, .areas-lede, .area-tabs, .area-panels, .areas-after">
       <h2 class="h2">${c.areasTitle}</h2>
+      <p class="areas-lede">${c.areasLede}</p>
       <div class="area-tabs" role="tablist" aria-label="${c.areasLabel}">
         ${areas.map(f => f.tab).join("\n        ")}
       </div>
       <div class="area-panels">
         ${areas.map(f => f.panel).join("\n        ")}
       </div>
+      <p class="areas-after">${k.after}</p>
     </div>
   </section>
 

@@ -454,8 +454,8 @@ html.js .process.staged .step.on { opacity: 1; transform: none; }
 .case-head .actions-row { margin-top: 28px; }
 @media (max-width: 820px) { .facts { grid-template-columns: 1fr 1fr; } }
 
-.chapters { display: grid; gap: clamp(72px, 10vw, 128px); }
-.chapter { display: grid; gap: 20px; }
+.chapters { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(72px, 10vw, 128px); }
+.chapter { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .chapter-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px clamp(32px, 6vw, 80px); align-items: center; }
 .chapter .num { font-size: 13px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .chapter h2 { margin-top: 10px; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.04em; }
@@ -479,7 +479,7 @@ html.js .process.staged .step.on { opacity: 1; transform: none; }
 /* Title and text sit side by side, centered on each other. The text is padded by the height of the
    number over the title (its line plus the title's margin), so it centers on the title itself. */
 @media (min-width: 821px) { .chapter header { position: sticky; top: 84px; } .chapter .text { padding-top: 29px; } }
-@media (max-width: 820px) { .chapter-row { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .chapter-row { grid-template-columns: minmax(0, 1fr); } }
 
 figure { margin: 0; }
 figcaption { margin-top: 16px; font-size: 14px; color: var(--muted); max-width: 60ch; }

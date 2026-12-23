@@ -20,9 +20,11 @@ Adscendo sells custom AI agents and implements them, led by Jean Menezes (positi
 
 ## Positioning
 
-"Custom AI agents for your business" / "Agentes de IA sob medida": one agent for each process, built with the company's rules, systems and data (user decision, 2026-12-22: "a ideia é vender agentes", "agentes personalizados"). Adscendo builds, implements and follows them up.
+Custom AI agents ("agentes personalizados", user decision, 2026-12-22), each built for one company with its rules, systems and data. The home opens with "Your team sells. AI does the typing." / "Sua equipe vende. A IA digita." Adscendo builds, implements and follows the agents up.
 
-**The offer (from the market research of 2026-12-22, US and Brazil, focus on SP and SC).** Agents that run a whole process inside the systems a company already uses, in this order: (1) orders and quotes from WhatsApp or email into the ERP, (2) purchasing and supplier quotes, (3) presales, (4) customer service, as a module of the others. Best fit: companies with 20 to 250 people that already have an ERP, starting with distributors in SP and industry and distributors in SC. Not sold: a standalone WhatsApp chatbot (ready-made from R$ 147 a month, and Meta has a free one) and finance tasks the ERP already does. Terms on the site: fixed scope, price and deadline, the goal in writing, a start with the team approving each step, running costs listed apart, and code, accounts and phone number in the client's name.
+**The offer.** In this order: (1) orders from WhatsApp or email into the ERP, (2) purchasing and supplier quotes, (3) presales, (4) customer service. Every project is put together and priced for the client (user decision, 2026-12-23): never write "fixed price", "package" or "price list". The site shows starting prices only (`agentPrices` in `src/content.mjs`), at the level competitors publish. Other terms on the site: a goal in the proposal, a start with the team approving everything, running costs apart, and code, accounts and phone number in the client's name.
+
+**Copy test (user feedback, 2026-12-23: "muito genérica").** If a competitor could sign the sentence, rewrite it. Show the message that arrives, the system it goes to and who approves. No invented gains: the only figure about hours is the one the visitor works out with their own numbers. Scenes use made-up data and are labelled as an example. Tom is a Sidemed product, and the site says so wherever it appears.
 
 Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 
@@ -34,7 +36,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 
 - Services: AI consulting, AI automation, AI agents. Websites and apps are still offered: their pages stay online, linked quietly from the footer, and keep the website quote and the launch discount.
 - The home has at most six sections (user constraint): city hero, where AI helps, how we run the implementation, our own AI products + the founder's record, questions, contact.
-- Process shown on the home page: assessment, priorities, implementation, follow-up. No price on the AI services: a proposal follows a free first meeting.
+- Process shown on the home page: assessment, priorities, implementation, follow-up. AI services show starting prices; a proposal for the case follows a free first meeting.
 - Contact is a short scripted chat (no AI). By default it asks about the business (name, field, team size, where work gets stuck, email, WhatsApp) and offers a call. Opened with `?site=1` (from the website and app pages) it is the website quote: name, website yes/no (+ link and integrations), a first estimate, email, optional WhatsApp and notes, then one "Send" that emails the summary through FormSubmit, with a promise of a reply within 6 hours then one "Message us on WhatsApp" button for whoever wants a faster reply (the same single button, with the summary, is the fallback if sending fails). Estimate tiers (USD, regular price → launch discount): from scratch $800 → 50% off ($400); new version of an existing site $1,200 → 30% off ($840); site with integrations $2,000 → 5% off ($1,900). "Estimate only. Final price after a closer look at your project." The email step offers common provider shortcuts (EN: gmail, icloud, outlook; PT: gmail, hotmail, outlook).
 - Contact channels: form (service endpoint pending, e.g. Formspree), email jean@adscendo.pro, WhatsApp +55 51 99327-1160, LinkedIn https://www.linkedin.com/in/jean-magalhaes/, Instagram https://www.instagram.com/adscendo.pro/.
 - Two languages: US English (primary, `/`) and Brazilian Portuguese (`/pt/`), kept in parity.
@@ -43,7 +45,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 
 - Name: Adscendo (written "Adscendo." with a period in the logotype).
 - Mark: line-drawn cloud logo; must remain the main mark.
-- Taglines in use: "From complexity to forward motion." / "Born in Brazil. Built to operate globally." / "To rise. To move upward. To climb."
+- Taglines in use: "AI agents, made for one company at a time." / "Agentes de IA, feitos para uma empresa por vez." / "Born in Brazil. Built to operate globally." / "To rise. To move upward. To climb."
 - User-pinned visual constraint: white and black, simple, reminiscent of Apple. No accent color on the home: color comes only from the city film and the product screens.
 - Voice: direct, professional, honest about being a new studio.
 

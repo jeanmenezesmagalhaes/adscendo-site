@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contact, ui, home, webPages, projects, founderPhoto, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides } from "./content.mjs";
+import { contact, ui, home, webPages, projects, founderPhoto, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides, agentPrices } from "./content.mjs";
 // Public origin, e.g. "https://adscendo.pro". When set, pages get canonical, hreflang, og:url and
 // og:image, and the build also writes sitemap.xml (robots.txt and llms.txt are written either way).
 const SITE = "https://adscendo.pro";
@@ -326,23 +326,26 @@ const homePage = lang => {
   // One name for the one action, in the bar, the hero, the method, the floating button and the footer.
   const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
-  // The areas: tabs in a row, and for each one the gain for the business beside the function AI takes over:
-  // before and after, who does what, and the inputs of the simulation. Without JavaScript every panel shows.
-  const k = c.sample;
-  const bar = (label, [value, text], max, cls = "") => `<div${cls}><dt>${label}</dt><dd><i style="width:${Math.round(value / max * 100)}%"></i><b>${text}</b></dd></div>`;
+  // The areas: tabs in a row, and for each one the work in plain words beside a scene of it (made-up data, labelled
+  // as an example): the request as it arrives, what the agent found, and how it ends. Without JavaScript every panel shows.
+  const k = c.sample, q = c.calc;
   const areas = c.areas.map((f, n) => ({
     tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
     panel: `<article class="area${n ? "" : " on"}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
-          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p>${f.more ? `<a class="link" href="${guidePath(lang, f.more[0])}">${f.more[1]}${icon("arrow")}</a>` : ""}</div>
+          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p><p><b>${f.gain[0]}:</b> ${f.gain[1]}</p>${f.more ? `<a class="link" href="${guidePath(lang, f.more[0])}">${f.more[1]}${icon("arrow")}</a>` : ""}</div>
           <figure class="sample" data-ui>
             <figcaption><b>${f.role}</b><span>${k.note}</span></figcaption>
-            <div class="sample-gain"><p>${f.gain}</p><small>${f.metric}</small>
-              <dl>${bar(k.now, f.now, Math.max(f.now[0], f.ai[0]))}${bar(k.ai, f.ai, Math.max(f.now[0], f.ai[0]), ` class="ai"`)}</dl></div>
-            <div class="sample-who"><div><b>${k.does}</b><ul>${f.does.map(x => `<li>${x}</li>`).join("")}</ul></div><div><b>${k.team}</b><p>${f.team}</p></div></div>
-            <p class="sample-foot"><b>${k.basis}:</b> ${f.basis}</p>
+            <div class="sample-in"><small>${f.from}</small><p>${f.says}</p></div>
+            <dl class="sample-rows">${f.rows.map(([h, v]) => `<div><dt>${h}</dt><dd>${v}</dd></div>`).join("")}</dl>
+            <p class="sample-end"><b>${f.end[0]}</b> ${f.end[1]}</p>
           </figure>
         </article>`,
   }));
+  const field = (id, value, label) => `<label><input type="number" inputmode="numeric" min="0" max="99999" step="1" value="${value}" data-calc="${id}"><span>${label}</span></label>`;
+  const calc = `<form class="calc" data-calc-form>
+        <p class="calc-line"><span>${q.before}</span> ${field("times", q.times, q.timesLabel)} ${field("minutes", q.minutes, q.minutesLabel)} <output><b data-calc="out">${Math.round(q.times * q.minutes / 60)}</b> ${q.equals}</output></p>
+        <p class="calc-note">${q.after}</p>
+      </form>`;
 
   // The work: Prospector large, as a film of it at work (home.js plays it on screen); Tom and Orbit below.
   const pics = {
@@ -374,7 +377,7 @@ const homePage = lang => {
   </section>
 
   <section class="band" ${sectionAttrs(lang, "build")}>
-    <div class="wrap" data-areas data-rise=".h2, .areas-lede, .area-tabs, .area-panels, .areas-after">
+    <div class="wrap" data-areas data-rise=".h2, .areas-lede, .area-tabs, .area-panels, .calc">
       <h2 class="h2">${c.areasTitle}</h2>
       <p class="areas-lede">${c.areasLede}</p>
       <div class="area-tabs" role="tablist" aria-label="${c.areasLabel}">
@@ -383,7 +386,7 @@ const homePage = lang => {
       <div class="area-panels">
         ${areas.map(f => f.panel).join("\n        ")}
       </div>
-      <p class="areas-after">${k.after}</p>
+      ${calc}
     </div>
   </section>
 
@@ -1275,7 +1278,7 @@ ${pages.map(({ paths: [enPath, ptPath], name, desc }) => `- [${name}](${SITE}${e
 
 ## Em português
 
-${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Agentes de IA têm preço fechado por projeto, depois do diagnóstico. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Cada agente de IA é orçado para o cliente: a partir de ${agentPrices.pt.one} com uma função, a partir de ${agentPrices.pt.system} ligado ao ERP ou CRM. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
 ${home.pt.faq.map(([q, a]) => `### ${q}\n\n${strip(fill("pt", a))}`).join("\n\n")}
 

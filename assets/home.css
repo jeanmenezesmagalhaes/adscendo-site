@@ -85,30 +85,31 @@
 .areas--live .area.on { visibility: visible; opacity: 1; transition: opacity .35s ease; }
 .area h3 { font-size: clamp(28px, 2.75vw, 38px); line-height: 1.08; letter-spacing: -0.04em; }
 .area-text .link { margin-top: 20px; }
+.area-text b { font-weight: 600; }
 .area-text p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
 
-/* The function AI takes over: the gain first, before and after, who does what, and the math behind it. */
+/* A scene of the job: the request as it arrives, what the agent found, how it ends. */
 .areas-lede { margin-top: 18px; max-width: 64ch; text-wrap: balance; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.38; letter-spacing: -0.02em; }
-.areas-after { margin-top: 20px; font-size: 15px; color: var(--graphite); }
 .sample { display: grid; gap: 22px; margin: 0; padding: clamp(20px, 2.2vw, 32px); border-radius: 20px; background: var(--band); font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
 .sample figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; max-width: none; margin: 0; padding: 0; color: var(--ink); }
 .sample figcaption b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
 .sample figcaption span { font-size: 15px; color: var(--graphite); }
-.sample small { display: block; margin-top: 18px; font-size: 15px; color: var(--graphite); }
-.sample-gain { padding: clamp(18px, 1.9vw, 26px); border-radius: 14px; background: var(--surface); }
-.sample-gain p { font-size: clamp(26px, 2.6vw, 38px); font-weight: 600; line-height: 1.08; letter-spacing: -0.04em; }
-.sample-gain dl { display: grid; gap: 8px; margin: 10px 0 0; }
-.sample-gain dl div { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; }
-.sample-gain dd { display: flex; align-items: center; gap: 10px; margin: 0; padding-right: 64px; font-variant-numeric: tabular-nums; }
-.sample-gain dd b { margin-right: -64px; font-weight: 500; white-space: nowrap; }
-.sample-gain i { flex: none; display: block; height: 22px; border-radius: 4px; background: light-dark(#d2d2d8, #515157); }
-.sample-gain .ai { font-weight: 600; } .sample-gain .ai b { font-weight: 600; } .sample-gain .ai i { background: var(--ink); }
-.sample-who { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 24px; }
-.sample-who b { font-weight: 600; }
-.sample-who ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 20px; }
-.sample-who p { margin-top: 8px; }
-.sample-foot { font-size: 15px; color: var(--graphite); }
-.sample-foot b { font-weight: 500; }
+.sample-in { padding: clamp(18px, 1.9vw, 26px); border-radius: 14px; background: var(--surface); }
+.sample-in small { font-size: 15px; color: var(--graphite); }
+.sample-in p { margin-top: 8px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.34; letter-spacing: -0.02em; }
+.sample-rows { display: grid; gap: 10px; margin: 0; }
+.sample-rows div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
+.sample-rows dt { color: var(--graphite); } .sample-rows dd { margin: 0; }
+.sample-end { font-size: 18px; letter-spacing: -0.02em; } .sample-end b { font-weight: 600; }
+
+/* How long the job takes today: a sentence the visitor completes. */
+.calc { margin-top: clamp(40px, 4.4vw, 64px); }
+.calc-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 14px; font-size: clamp(20px, 2vw, 28px); line-height: 1.3; letter-spacing: -0.025em; }
+.calc label { display: inline-flex; align-items: baseline; gap: 10px; }
+.calc input { width: 4.4em; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--band); color: var(--ink); font: inherit; font-weight: 600; letter-spacing: inherit; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.calc input::-webkit-inner-spin-button, .calc input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+.calc output b { font-weight: 600; font-variant-numeric: tabular-nums; } .calc output::before { content: "= "; }
+.calc-note { margin-top: 14px; font-size: 16px; color: var(--graphite); }
 @media (max-width: 960px) {
   .area { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
   /* One under the other, each panel is as tall as what it shows. */
@@ -117,7 +118,7 @@
 @media (max-width: 560px) {
   .area-tabs { gap: 0 24px; } .area-tabs button { min-height: 48px; }
   .sample { padding: 20px 16px; }
-  .sample-who { grid-template-columns: minmax(0, 1fr); gap: 18px; } .sample-who ul { grid-template-columns: minmax(0, 1fr); }
+  .sample-rows div { grid-template-columns: minmax(0, 1fr); gap: 0; } .sample-rows { gap: 14px; }
 }
 
 /* ---------- how we run the implementation: four steps, read in one go ---------- */

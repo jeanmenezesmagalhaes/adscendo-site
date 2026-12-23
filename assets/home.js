@@ -25,6 +25,16 @@
   });
 })();
 
+// How many hours the job takes today, with the visitor's own numbers.
+(() => {
+  const form = document.querySelector("[data-calc-form]");
+  if (!form) return;
+  const at = id => form.querySelector(`[data-calc="${id}"]`), n = id => Math.max(0, +at(id).value || 0);
+  form.addEventListener("submit", e => e.preventDefault());
+  form.addEventListener("input", () => { at("out").textContent = Math.round(n("times") * n("minutes") / 60).toLocaleString(document.documentElement.lang); });
+  form.addEventListener("change", () => window.track?.("calc"), { once: true });
+})();
+
 // The film of Prospector at work: loads and plays only while it is on screen, over its still picture.
 (() => {
   const v = document.querySelector("[data-film]");

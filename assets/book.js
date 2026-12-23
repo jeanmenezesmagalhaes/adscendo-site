@@ -1,6 +1,7 @@
 // Booking a meeting, on the home page: a day, a time, a name, an email. One plain form that never moves the page.
 // Free times come from Jean's Google Calendar (api/meeting.mjs) and show in the visitor's own time zone. Booking
-// also emails the summary (api/lead.mjs). Without free times the same form sends the name and email instead.
+// also emails the summary (api/lead.mjs). If the calendar can't be reached the form still offers days and times,
+// and sends the one picked as a request by email. With nothing free it asks only for the name and email.
 // CONFIG and window.track come from site.js and <head>; they are read when needed.
 (() => {
   const form = document.querySelector("[data-book]");
@@ -10,7 +11,7 @@
   const days = $(".book-days"), times = $(".book-times"), button = $("button[type=submit]"), status = $(".book-status");
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
   const query = new URLSearchParams(location.search); // read now: site.js tidies the address later
-  let started = false;
+  let started = false, wish = false; // wish: the calendar is out of reach, so the time picked is a request
 
   const key = d => new Date(d).toLocaleDateString("en-CA");
   const part = (d, opts) => new Date(d).toLocaleDateString(locale, opts).replace(/\.$/, "").replace("-feira", "").replace(" de ", " ");
@@ -47,16 +48,28 @@
   function pickDay(k) {
     times.querySelectorAll(".book-slots").forEach(el => el.classList.toggle("on", el.dataset.day === k));
     form.querySelectorAll("[name=start]:checked").forEach(i => { i.checked = false; });
-    button.textContent = T.confirm;
+    button.textContent = wish ? T.ask : T.confirm;
+  }
+  // The next five weekdays from tomorrow, 9:00 to 17:00 in São Paulo (UTC-3 all year).
+  function usual() {
+    const out = [], d = new Date(Date.now() - 3 * 36e5);
+    for (let days = 0; days < 5;) {
+      d.setUTCDate(d.getUTCDate() + 1);
+      if (d.getUTCDay() % 6 === 0) continue;
+      days++;
+      for (let m = 9 * 60; m <= 17 * 60; m += 30) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 3, m)).toISOString());
+    }
+    return out;
   }
   const load = () => fetch(CONFIG.meetingEndpoint, { headers: { Accept: "application/json" } })
-    .then(r => r.ok ? r.json() : {}).then(d => d.slots || []).catch(() => []).then(show);
+    .then(r => r.ok ? r.json() : Promise.reject()).then(d => { wish = false; return d.slots || []; })
+    .catch(() => { wish = true; return usual(); }).then(show);
 
   form.addEventListener("change", e => {
     status.textContent = form.classList.contains("is-open") ? T.noTimes : "";
     if (!started) { started = true; window.track?.("book_start"); }
     if (e.target.name === "day") pickDay(e.target.value);
-    if (e.target.name === "start") button.textContent = fill(T.confirmAt, { when: `${part(e.target.value, { weekday: "long" })}, ${hour(e.target.value)}` });
+    if (e.target.name === "start") button.textContent = fill(wish ? T.askAt : T.confirmAt, { when: `${part(e.target.value, { weekday: "long" })}, ${hour(e.target.value)}` });
   });
 
   // "Next" on the phone's keyboard goes to the email instead of sending a form that isn't finished.
@@ -86,7 +99,7 @@
 
     const L = T.labels, source = [query.get("utm_campaign"), query.get("utm_content")].filter(Boolean).join(" / ") || (query.get("site") ? L.siteSource : "");
     const fields = [[L.name, name], [L.email, email], [L.source, source]].filter(([, v]) => v);
-    const res = open ? {} : await post(CONFIG.meetingEndpoint, { start, name, email, title: fill(T.title, { name }), fields });
+    const res = open || wish ? {} : await post(CONFIG.meetingEndpoint, { start, name, email, title: fill(T.title, { name }), fields });
     if (res.error === "taken") {
       button.disabled = false;
       await load();
@@ -103,7 +116,7 @@
     const sent = await post(CONFIG.formEndpoint, { subject: fill(T.subjectOpen, { name }), replyTo: email, fields: start ? [...fields, [L.wanted, when(start, { timeZone: "America/Sao_Paulo" })]] : fields });
     if (sent.success) {
       window.track?.("generate_lead", { tier: "ia" });
-      return done(T.sent, fill(T.sentText, { email }));
+      return done(T.sent, start ? fill(T.askedText, { when: cap(when(start)), email }) : fill(T.sentText, { email }));
     }
     button.disabled = false;
     button.textContent = label;

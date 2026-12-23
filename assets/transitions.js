@@ -15,10 +15,10 @@
   const parts = s => {
     const head = document.querySelector(".case-head");
     if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
-    const boxes = [...document.querySelectorAll(".proj, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
-    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj")) || boxes[0];
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
-    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
   };
 
   let named = [];

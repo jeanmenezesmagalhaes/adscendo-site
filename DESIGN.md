@@ -229,9 +229,11 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 - **Error Red** (error-red): Functional only. Invalid field border and error status text. It is never decorative.
 
 ### Named Rules
+**The Lit Window Rule (home, 2026-12-22).** The home has one warm color, `--light` (#ffb52e by day, #ffc765 by night), and it means one thing: a light that is on. It fills windows (the floors, the towers), the list markers beside what AI does, and the Night side of the switch. Never text, links or ordinary buttons.
+
 **The No-Accent Rule.** Adscendo's own chrome has no brand hue. Saturated color (pine green #1f4d3f, terracotta #b5401f, plum #6b3a4e, star gold #e3a008) is allowed only inside illustrated client work, in device frames or mini screens, and each illustrated client brings its own palette. One exception: on hover, each project card on the home page takes a very light tint drawn from that project's own palette (cool slate for Prospector, rosé for Tom, sage for Minha companhia, light blue for Sidemed), all at the same lightness as mist.
 
-**The One Black Band Rule.** A page carries at most one full-bleed #000 band, and it holds the page's key moment: the 2026 timeline on the home page, the next-project link on a story page. Gray bands alternate with white around it.
+**The One Black Band Rule.** A page carries at most one full-bleed #000 band, and it holds the page's key moment: the next-project link on a story page. Gray bands alternate with white around it.
 
 **The Tone-Step Rule.** Separate regions by stepping tone (canvas to mist, black to ink, ink to dark-raised) or by space. Never draw a hairline between sections, list rows, or cards in page chrome. Row rules may appear inside illustrated UIs, where they belong to the depicted product.
 
@@ -365,3 +367,13 @@ The house ease is `cubic-bezier(.16, 1, .3, 1)`. When section parts (headline, l
 - **Don't** add shadows at rest to anything that is not a device frame or mini screen.
 - **Don't** let a headline run past two lines.
 - **Don't** reuse the "before" illustration's fonts, gradients or text-shadow outside that illustration.
+
+## Home page: the city
+
+The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the older home described above (centered two-tone hero, Prospector demo, quick form, compare stage, timeline). Those notes still hold for the inner pages where the parts exist.
+
+- **City hero.** A full-screen WebGL2 city with no library: traffic, blinking windows, a boat, birds, a plane. It follows the page's theme: dark is night, light is day, and switching plays a sunset or sunrise of about 3 seconds while the page's colors turn (`.theme-turn`). Still pictures in `assets/city/` show first, and stay where WebGL is missing. With reduced motion it is one still frame.
+- **Left-aligned headline in the open sky**, 1240px container; centered on tall screens, where the city sits below it.
+- **Floors.** A building whose five floors are tabs; visited floors stay lit.
+- **Towers.** The four steps stand on buildings that get taller, with more windows lit.
+- **Work tiles.** Each in its project's tint; in dark, a deep tone of the same hue.

@@ -1,14 +1,14 @@
 # Adscendo
 
-> Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch.
+> Adscendo builds AI into small and mid-size businesses: we find where it saves time, connect it to the tools you already use and train your team.
 
-Adscendo is the web design and development studio of Jean Menezes, founded in October 2026. It builds websites and apps for small and mid-size businesses in the United States, Brazil and elsewhere, in English and Portuguese. English site at https://adscendo.pro/, Portuguese at https://adscendo.pro/pt.
+Adscendo is an AI implementation company founded by Jean Menezes in October 2026. It finds where AI saves time in small and mid-size businesses, builds the automations and AI agents, connects them to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at https://adscendo.pro/, Portuguese at https://adscendo.pro/pt.
 
 ## Services
 
+- [AI consulting](https://adscendo.pro/ai-consulting): AI consulting company for small businesses: an AI consultant finds where AI saves time, then builds the automations and AI agents. First call free.
 - [Websites](https://adscendo.pro/websites): Website designer for small businesses: custom sites designed for phones, fast, and built to be found on Google and recommended by AI. From $400 at launch.
 - [Apps](https://adscendo.pro/apps): Apps for iPhone, Android and the web, designed and built by Adscendo, from the first idea to the App Store, Google Play and live online.
-- [AI consulting](https://adscendo.pro/ai-consulting): AI consulting company for small businesses: an AI consultant finds where AI saves time, then builds the automations and AI agents. First call free.
 - [AI optimization](https://adscendo.pro/ai): A new website built so ChatGPT, Gemini and Perplexity can read, trust and recommend your business. AI optimization included, from $400 at launch.
 
 ## Website cost in the US (2026)
@@ -31,31 +31,35 @@ From our guide at https://adscendo.pro/website-cost:
 
 ### What does Adscendo do?
 
-Adscendo is a web design and development studio that builds websites and apps for small and mid-size businesses. Every site is designed for phones, loads fast and is set up to be found on Google and recommended by AI assistants like ChatGPT, Gemini and Perplexity.
+Adscendo puts AI to work inside small and mid-size businesses. We find the tasks AI can take over, build the automations and AI agents, connect them to the tools the business already uses and train the team.
 
-### How does a project work?
+### How much does it cost?
 
-In three steps. First we meet to learn how your business works and where you want to go. Then we design and build a first version you can try on your own phone and computer. Finally we adjust what's needed and put it live. You never have to touch anything technical.
+It depends on the size of your business and what we build, so there's no price list. After a first conversation, which is free, we send a proposal with what's included and what it costs, before any work starts.
 
-### How much does a website cost?
+### My business is small. Does it make sense?
 
-Our websites run from $400 to $1,900 at launch prices, one price for the whole project. Our website cost guide compares builders, freelancers and agencies and explains what changes the price.
+Often, yes: in a small business, a few hours less of repetitive work each week already makes a difference. The assessment tells you honestly whether it's worth it and where to start.
 
-### Do you work with businesses outside the US?
+### Do I need to change the systems I use?
 
-Yes. Adscendo is a Brazilian studio that works remotely with businesses in the United States, Brazil and anywhere else, in English or Portuguese. Your site can have one language or several.
+No. AI works alongside your spreadsheets, email, WhatsApp and business software, where they allow it. There's no need to replace everything at once.
+
+### Will AI replace my team?
+
+The idea is to take repetitive work off your team's plate, so they have more time for what needs a person. Where AI falls short, a person stays in charge.
+
+### What about my business data?
+
+We decide with you which data AI can use, give each automation access only to what it needs, and choose tools that fit the privacy rules your business has to follow.
 
 ### Who founded Adscendo, and where is it based?
 
-Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. Before Adscendo he spent years designing and building digital products for enterprise companies, including projects for McDonald's, AT&T, Petronas, PagBank and Multilaser. The studio is based in Brazil and works remotely with small businesses in English and Portuguese.
-
-### How do I get started?
-
-Answer a few questions in the chat at adscendo.pro. It takes less than a minute and gives you a first estimate right away. We reply within 6 hours by email, or on WhatsApp if you prefer.
+Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. It is based in Brazil and works remotely with businesses in Brazil, the United States and elsewhere, in Portuguese and English.
 
 ## Pages
 
-- [Home](https://adscendo.pro/): Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from $400 at launch. Portuguese: https://adscendo.pro/pt
+- [Home](https://adscendo.pro/): Adscendo builds AI into small and mid-size businesses: we find where it saves time, connect it to the tools you already use and train your team. Portuguese: https://adscendo.pro/pt
 - [Websites](https://adscendo.pro/websites): Website designer for small businesses: custom sites designed for phones, fast, and built to be found on Google and recommended by AI. From $400 at launch. Portuguese: https://adscendo.pro/pt/sites
 - [Apps](https://adscendo.pro/apps): Apps for iPhone, Android and the web, designed and built by Adscendo, from the first idea to the App Store, Google Play and live online. Portuguese: https://adscendo.pro/pt/apps
 - [Website cost guide](https://adscendo.pro/website-cost): Small business website cost in 2026: builders, freelancers, studios and agencies compared, what changes the price and the yearly costs. Ours from $400. Portuguese: https://adscendo.pro/pt/quanto-custa-um-site
@@ -75,35 +79,39 @@ Answer a few questions in the chat at adscendo.pro. It takes less than a minute 
 
 ## Em português
 
-A Adscendo cria sites e apps rápidos para pequenas empresas, feitos para aparecer no Google e ser recomendados pelo ChatGPT. Sites novos a partir de US$ 400. Site em português: https://adscendo.pro/pt. Nossos preços são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+A Adscendo implanta IA em pequenas e médias empresas: descobre onde ela poupa tempo, liga aos sistemas que você já usa e treina a sua equipe. Site em português: https://adscendo.pro/pt. Nossos preços são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
 ### O que a Adscendo faz?
 
-A Adscendo é um estúdio de design e desenvolvimento que cria sites e apps para pequenas e médias empresas. Todo site é pensado para o celular, carrega rápido e é preparado para ser encontrado no Google e recomendado por assistentes de IA como ChatGPT, Gemini e Perplexity.
+A Adscendo implanta inteligência artificial em pequenas e médias empresas. A gente encontra as tarefas que a IA pode assumir, constrói as automações e os agentes, liga tudo ao que a empresa já usa e treina a equipe.
 
-### Como funciona um projeto?
+### Quanto custa?
 
-Em três etapas. Primeiro fazemos uma reunião para entender como seu negócio funciona e aonde você quer chegar. Depois desenhamos e construímos uma primeira versão, que você testa no seu celular e no seu computador. Por fim, ajustamos o que for preciso e colocamos no ar. Você não precisa mexer em nada técnico.
+Depende do tamanho da empresa e do que for implantado, por isso não existe tabela. Depois de uma primeira conversa, gratuita, mandamos uma proposta com o que está incluído e quanto custa, antes de qualquer trabalho começar.
 
-### Quanto custa um site?
+### Minha empresa é pequena. Faz sentido?
 
-Nossos sites vão de US$ 400 a US$ 1.900 com o desconto de lançamento, num preço só para o projeto inteiro. O guia quanto custa um site compara plataformas, freelancers e agências e explica o que muda o preço.
+Muitas vezes, sim: numa empresa pequena, algumas horas a menos de trabalho repetitivo por semana já fazem diferença. O diagnóstico serve para dizer com honestidade se vale a pena e por onde começar.
 
-### Vocês atendem empresas no Brasil?
+### Preciso trocar os sistemas que uso?
 
-Sim. A Adscendo é um estúdio brasileiro que trabalha de forma remota com empresas no Brasil, nos Estados Unidos e em qualquer lugar, em português ou inglês. Seu site pode ter um idioma ou vários.
+Não. A IA trabalha junto com suas planilhas, seu email, seu WhatsApp e seus sistemas, quando eles permitem. Sem trocar tudo de uma vez.
+
+### A IA vai substituir minha equipe?
+
+A ideia é tirar da equipe o trabalho repetitivo, para sobrar tempo para o que precisa de uma pessoa. Onde a IA não dá conta, uma pessoa continua no controle.
+
+### E os dados da minha empresa?
+
+Definimos com você quais dados a IA pode usar, damos a cada automação acesso só ao que ela precisa e escolhemos as ferramentas de acordo com a LGPD.
 
 ### Quem fundou a Adscendo, e onde ela fica?
 
-A Adscendo foi fundada em outubro de 2026 por Jean Menezes, designer e desenvolvedor brasileiro. Antes, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, com projetos para McDonald's, AT&T, Petronas, PagBank e Multilaser. O estúdio fica no Brasil e atende pequenas empresas de forma remota, em português e inglês.
-
-### Como eu começo?
-
-Responda algumas perguntas no chat em adscendo.pro/pt. Leva menos de um minuto e já mostra uma primeira estimativa. Respondemos em até 6 horas por email, ou pelo WhatsApp se preferir.
+A Adscendo foi fundada em outubro de 2026 por Jean Menezes, designer e desenvolvedor brasileiro. Fica no Brasil e atende de forma remota empresas no Brasil, nos Estados Unidos e em outros países, em português e inglês.
 
 ## Contact
 
-- Start a project (chat with a first estimate): https://adscendo.pro/#contact
+- Start a project (chat, or book a call): https://adscendo.pro/#contact
 - Email: jean@adscendo.pro
 - WhatsApp: +55 51 99327-1160
 - LinkedIn: https://www.linkedin.com/in/jean-magalhaes/

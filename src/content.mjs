@@ -7,7 +7,6 @@
 export const sections = {
   build: { en: "services", pt: "servicos" },
   work: { en: "portfolio", pt: "portfolio" },
-  found: { en: "seo", pt: "seo" },
   process: { en: "how-we-work", pt: "como-trabalhamos" },
   about: { en: "about", pt: "sobre" },
   faq: { en: "faq", pt: "perguntas" },
@@ -26,25 +25,23 @@ export const contact = {
 
 export const ui = {
   en: {
-    nav: { services: "Services", work: "Portfolio", process: "How we work", about: "About", cta: "Get in touch" },
+    nav: { services: "What we do", work: "Projects", process: "How it works", about: "About", cta: "Get in touch" },
     // Drop-down under "Services" in the nav, also the phone menu's list (`to`: a service page key,
     // "consultoria" for the AI consulting page, "ai" for the AI page or a home section id). The one under
     // "Portfolio" lists the projects, then `allWork`.
     menu: {
       services: [
-        // AI consulting first. AI optimization lives inside Websites (the websites page links to it), not
-        // as its own item.
-        { h: "AI consulting", p: "More efficiency and profit with AI", to: "consultoria" },
+        // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
+        { h: "AI consulting", p: "Find where AI saves time and money", to: "consultoria" },
         { h: "AI automation", p: "Automate the work your team repeats", to: "automation" },
-        { h: "Websites", p: "Fast sites, found on Google and AI", to: "websites" },
-        { h: "Apps", p: "For iPhone, Android and the web", to: "apps" },
+        { h: "AI agents", p: "Customer service and sales at any hour", to: "agents" },
       ],
       allWork: "See all work",
     },
-    other: "Português", otherShort: "PT", switchTo: "Mudar para português", darkMode: "Dark mode",
+    other: "Português", otherShort: "PT", switchTo: "Mudar para português", darkMode: "Dark mode", web: "Websites and apps",
     menuOpen: "Open menu", menuClose: "Close menu",
     skip: "Skip to content",
-    // Strip above the nav on every page; {p} is the largest launch discount in `quote`.
+    // Strip above the nav on the website and app pages (the prices are theirs); {p} is the largest launch discount in `quote`.
     offer: { label: "Last launch spots", text: "Our first projects are signed, and only a few spots are left at up to {p}% off.", cta: "Claim yours", close: "Close" },
     readStory: "Read the full story",
     learnMore: "Learn more",
@@ -63,19 +60,17 @@ export const ui = {
     googleProfile: "Business Profile",
   },
   pt: {
-    nav: { services: "Serviços", work: "Portfólio", process: "Como trabalhamos", about: "Sobre", cta: "Fale com a gente" },
+    nav: { services: "O que fazemos", work: "Projetos", process: "Como funciona", about: "Sobre", cta: "Fale com a gente" },
     menu: {
       services: [
-        // AI consulting first. AI optimization lives inside Sites (the sites page links to it), not as its
-        // own item.
-        { h: "Consultoria de IA", p: "Mais eficiência e lucro com IA", to: "consultoria" },
+        // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
+        { h: "Consultoria de IA", p: "Onde a IA poupa tempo e dinheiro", to: "consultoria" },
         { h: "Automação com IA", p: "Automatize o trabalho que se repete", to: "automation" },
-        { h: "Sites", p: "Sites rápidos, achados no Google e nas IAs", to: "websites" },
-        { h: "Apps", p: "Para iPhone, Android e web", to: "apps" },
+        { h: "Agentes de IA", p: "Atendimento e vendas a qualquer hora", to: "agents" },
       ],
       allWork: "Ver todos os trabalhos",
     },
-    other: "English", otherShort: "EN", switchTo: "Switch to English", darkMode: "Modo escuro",
+    other: "English", otherShort: "EN", switchTo: "Switch to English", darkMode: "Modo escuro", web: "Sites e apps",
     menuOpen: "Abrir menu", menuClose: "Fechar menu",
     skip: "Pular para o conteúdo",
     offer: { label: "Últimas vagas de lançamento", text: "Já fechamos os primeiros projetos e restam poucas vagas com até {p}% de desconto.", cta: "Garanta a sua", close: "Fechar" },
@@ -125,34 +120,133 @@ export const workPage = {
 // Optional founder photo, e.g. "/assets/jean.webp". Empty = the cloud mark.
 export const founderPhoto = "/assets/jean.webp";
 
+// The home page: Adscendo puts AI to work inside companies. Six sections, in this order: the city (hero),
+// where AI comes in (`floors`), how we do it, what we've built, who does it with the questions, and contact.
+// The idea that ties them: Adscendo is Latin for "I rise", and in Portuguese it sounds like "acender", to
+// light up. So the city climbs and lights up, and the building lights a floor for each area AI works in.
 export const home = {
   en: {
-    // Title and description name what people search for. {new} and the other prices come from `quote`.
-    title: "Adscendo | Small business websites, found on Google and AI",
-    description: "Adscendo designs fast websites and apps for small businesses, built to be found on Google and recommended by ChatGPT. New sites from {new} at launch.",
-    h1: ["Ideas, made real.", "Designed and built."],
-    sub: "Your business deserves to be seen. We build websites and apps that get it found on Google and recommended by AI.",
-    ctaWork: "See our work",
-    ctaTalk: "Start a project",
-    hostHero: "prospector.adscendo.pro",
-    demoLabel: "Live demo",
-    demoText: "<strong>This is Prospector, a product we built.</strong> It finds new clients for you on the map, so you spend your time closing deals instead of searching for them.",
-    // Right under the hero: AI consulting, the offer the site leads with. It links to the consulting page
-    // and its projects (`consultoriaPage`).
-    consult: {
-      eyebrow: "AI consulting",
-      title: "A more efficient business. And a more profitable one.",
-      lede: "We find where AI cuts time and cost in your business, then put it to work with your team. No endless project: we start where the payoff shows up first.",
-      points: [
-        ["Less busywork", "Work your team does by hand today runs on its own: spreadsheets, data entry, paperwork and routine replies."],
-        ["More sales, same team", "AI agents that answer, qualify leads and follow up, so your people can focus on closing."],
-        ["Faster customer service", "Answers right away, at any hour, using your business's own information, with a person close by when it's needed."],
-      ],
-      cta: "Explore AI consulting",
-      more: "See our AI projects",
+    title: "AI Implementation for Small Businesses | Adscendo",
+    description: "Adscendo builds AI into small and mid-size businesses: we find where it saves time, connect it to the tools you already use and train your team.",
+    h1: ["We build AI into", "your business."],
+    sub: "We find where AI saves you time, build it, connect it to the tools you already use and train your team.",
+    ctaMain: "Book a free call",
+    ctaSecond: "See where AI fits",
+    day: "Day", night: "Night",
+    cityAlt: "A city by the water, inspired by Porto Alegre, Brazil",
+    floorsTitle: "Where AI comes in.",
+    floorsLede: "Pick a floor. See what starts running on its own, and what stays with a person.",
+    floorsLabel: "Areas of the business",
+    floorsAi: "AI takes care of", floorsPerson: "Stays with a person",
+    // Top floor first. `to`: the page with more about it (see toPath in build.mjs).
+    floors: [
+      { id: "management", name: "Management", h: "Reports ready before the meeting.", p: "The numbers come together on their own, and the week's summary is written when you sit down.", does: ["Pulls numbers from spreadsheets and systems", "Writes the summary of the week", "Flags what looks out of line"], person: "Deciding what to do about it.", to: "consultoria", more: "AI consulting" },
+      { id: "finance", name: "Finance", h: "Paperwork read, data in place.", p: "Invoices, orders and forms stop being typed by hand.", does: ["Reads invoices, orders and forms", "Fills in your spreadsheets and systems", "Sets aside whatever needs a second look"], person: "Approving payments and exceptions.", to: "automation", more: "AI automation" },
+      { id: "operations", name: "Operations", h: "The repeated work runs itself.", p: "What your team does on autopilot, software can do.", does: ["Copies data from one system to another", "Drafts proposals and contracts from your templates", "Keeps orders and schedules organized"], person: "The cases that don't follow the rule.", to: "automation", more: "AI automation" },
+      { id: "sales", name: "Sales", h: "Every lead gets an answer.", p: "The first reply goes out right away, and the follow-up is never forgotten.", does: ["Qualifies new leads", "Writes the first message", "Follows up at the right time"], person: "Negotiating and closing.", to: "agents", more: "AI agents" },
+      { id: "service", name: "Service", h: "Answers right away, at any hour.", p: "An assistant that knows your business and knows when to call someone.", does: ["Answers common questions on WhatsApp and your website", "Uses your own business information", "Hands off to your team when it should"], person: "Delicate conversations.", to: "agents", more: "AI agents" },
+    ],
+    processTitle: "How we put it in place.",
+    processLede: "Four steps, with the same person from the first conversation to the follow-up.",
+    steps: [
+      ["Assessment", "We talk with the people who do the work and list where AI helps. And where it isn't worth it."],
+      ["Plan", "You see what comes first, what each change solves and what it costs, before anything gets built."],
+      ["Build", "We build it, connect it to your systems and test it on real cases from your business before it goes live."],
+      ["Follow-up", "We train your team and fine-tune whatever the daily routine shows in the weeks that follow."],
+    ],
+    workTitle: "AI we've already built.",
+    workLede: "Real products, designed and built by us.",
+    works: {
+      prospector: "Finds businesses on the map, analyzes each one and writes the first email. The kind of work AI does in sales.",
+      tom: "An AI agent that sells travel insurance in a conversation, and says what isn't covered.",
+      orbit: "Email, calendar and tasks on the Mac. The AI drafts the reply, and a person sends it.",
+      blip: "Tailors a resume to each job, from a 12% to a 94% match, without making anything up.",
     },
-    warmthTitle: "Brazilian warmth. American standards.",
-    warmthLede: "We bring Brazil's creativity and human touch to American businesses: work made with an artist's eye, close and full of life, delivered the way you expect.",
+    worksNote: "Screens with sample data.",
+    aboutTitle: "You talk to the person who builds it.",
+    about: [
+      "<strong>Jean Menezes</strong> founded Adscendo after years building digital products for large companies, with projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser.",
+      "In 2026 he created Sidemed, a health app used in 17 countries, and launched Prospector. He learns how your business works, and he builds what comes next.",
+      "We work remotely from Brazil, in English or Portuguese. Every message gets a reply within 6 hours.",
+    ],
+    sigRole: "Founder. Born in Brazil, built to operate globally.",
+    // Each answer stands on its own in its first sentence, so search engines and AI assistants can quote it.
+    // Also the FAQPage data and llms.txt.
+    faqTitle: "Before you ask.", faqLede: "Something else on your mind? Ask the person who will build it.", faqMore: "Ask Jean",
+    faq: [
+      ["What does Adscendo do?", "Adscendo puts AI to work inside small and mid-size businesses. We find the tasks AI can take over, build the automations and AI agents, connect them to the tools the business already uses and train the team."],
+      ["How much does it cost?", "It depends on the size of your business and what we build, so there's no price list. After a first conversation, which is free, we send a proposal with what's included and what it costs, before any work starts."],
+      ["My business is small. Does it make sense?", "Often, yes: in a small business, a few hours less of repetitive work each week already makes a difference. The assessment tells you honestly whether it's worth it and where to start."],
+      ["Do I need to change the systems I use?", "No. AI works alongside your spreadsheets, email, WhatsApp and business software, where they allow it. There's no need to replace everything at once."],
+      ["Will AI replace my team?", "The idea is to take repetitive work off your team's plate, so they have more time for what needs a person. Where AI falls short, a person stays in charge."],
+      ["What about my business data?", "We decide with you which data AI can use, give each automation access only to what it needs, and choose tools that fit the privacy rules your business has to follow."],
+      ["Who founded Adscendo, and where is it based?", "Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. It is based in Brazil and works remotely with businesses in Brazil, the United States and elsewhere, in Portuguese and English."],
+    ],
+    contactTitle: "Let's turn on the first light.",
+    contactLede: "Tell us what your business does and where the work gets stuck. Jean replies personally.",
+  },
+  pt: {
+    title: "Implantação de IA para empresas | Adscendo",
+    description: "A Adscendo implanta IA em pequenas e médias empresas: descobre onde ela poupa tempo, liga aos sistemas que você já usa e treina a sua equipe.",
+    h1: ["Implantamos IA", "na sua empresa."],
+    sub: "A gente descobre onde a IA poupa tempo, constrói, liga aos sistemas que você já usa e treina a sua equipe.",
+    ctaMain: "Marcar conversa gratuita",
+    ctaSecond: "Ver onde a IA entra",
+    day: "Dia", night: "Noite",
+    cityAlt: "Uma cidade à beira d'água, inspirada em Porto Alegre",
+    floorsTitle: "Onde a IA entra.",
+    floorsLede: "Escolha um andar. Veja o que passa a rodar sozinho e o que continua com uma pessoa.",
+    floorsLabel: "Áreas da empresa",
+    floorsAi: "A IA cuida de", floorsPerson: "Continua com uma pessoa",
+    floors: [
+      { id: "gestao", name: "Gestão", h: "Relatório pronto antes da reunião.", p: "Os números se juntam sozinhos, e o resumo da semana já está escrito quando você senta.", does: ["Junta números de planilhas e sistemas", "Escreve o resumo da semana", "Avisa quando algo foge do normal"], person: "Decidir o que fazer com isso.", to: "consultoria", more: "Consultoria de IA" },
+      { id: "financeiro", name: "Financeiro", h: "Documento lido, dado no lugar.", p: "Notas, pedidos e formulários deixam de ser digitados à mão.", does: ["Lê notas, pedidos e formulários", "Preenche suas planilhas e sistemas", "Separa o que precisa de conferência"], person: "Aprovar pagamentos e exceções.", to: "automation", more: "Automação com IA" },
+      { id: "operacao", name: "Operação", h: "O trabalho repetido roda sozinho.", p: "O que a equipe faz no automático, a máquina pode fazer.", does: ["Copia dados de um sistema para outro", "Monta propostas e contratos a partir dos seus modelos", "Organiza pedidos e agenda"], person: "Os casos que fogem da regra.", to: "automation", more: "Automação com IA" },
+      { id: "vendas", name: "Vendas", h: "Nenhum contato fica sem resposta.", p: "A primeira resposta sai na hora, e o acompanhamento não é esquecido.", does: ["Qualifica os contatos novos", "Escreve a primeira mensagem", "Faz o acompanhamento no momento certo"], person: "Negociar e fechar.", to: "agents", more: "Agentes de IA" },
+      { id: "atendimento", name: "Atendimento", h: "Resposta na hora, a qualquer hora.", p: "Um assistente que conhece a sua empresa e sabe quando chamar alguém.", does: ["Responde as dúvidas comuns no WhatsApp e no site", "Usa as informações da sua empresa", "Passa para a equipe quando o assunto pede"], person: "As conversas delicadas.", to: "agents", more: "Agentes de IA" },
+    ],
+    processTitle: "Como a gente implanta.",
+    processLede: "Quatro etapas, com a mesma pessoa da primeira conversa ao acompanhamento.",
+    steps: [
+      ["Diagnóstico", "Conversamos com quem faz o trabalho e listamos onde a IA ajuda. E também onde não vale a pena."],
+      ["Plano", "Você vê o que vem primeiro, o que cada mudança resolve e quanto custa, antes de qualquer implantação."],
+      ["Implantação", "Construímos, ligamos aos seus sistemas e testamos com casos reais da empresa antes de colocar no ar."],
+      ["Acompanhamento", "Treinamos a equipe e ajustamos o que a rotina mostrar nas semanas seguintes."],
+    ],
+    workTitle: "IA que já construímos.",
+    workLede: "Produtos reais, desenhados e construídos por nós.",
+    works: {
+      prospector: "Acha empresas no mapa, analisa cada uma e escreve o primeiro email. É o tipo de trabalho que a IA faz em vendas.",
+      tom: "Um agente de IA que vende seguro viagem numa conversa, e avisa o que não está coberto.",
+      orbit: "Email, agenda e tarefas no Mac. A IA escreve o rascunho, e quem envia é uma pessoa.",
+      blip: "Adapta o currículo a cada vaga, de 12% para 94% de match, sem inventar nada.",
+    },
+    worksNote: "Telas com dados de exemplo.",
+    aboutTitle: "Você fala com quem constrói.",
+    about: [
+      "<strong>Jean Menezes</strong> fundou a Adscendo depois de anos construindo produtos digitais para empresas de grande porte, com projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser.",
+      "Em 2026 criou a Sidemed, um app de saúde usado em 17 países, e lançou o Prospector. Quem entende o seu negócio é a mesma pessoa que constrói a solução.",
+      "Trabalhamos de forma remota, do Brasil, em português ou inglês. Toda mensagem recebe resposta em até 6 horas.",
+    ],
+    sigRole: "Fundador. Nascido no Brasil, feito para operar no mundo.",
+    faqTitle: "Antes de você perguntar.", faqLede: "Ficou outra dúvida? Pergunte direto a quem vai construir.", faqMore: "Perguntar ao Jean",
+    faq: [
+      ["O que a Adscendo faz?", "A Adscendo implanta inteligência artificial em pequenas e médias empresas. A gente encontra as tarefas que a IA pode assumir, constrói as automações e os agentes, liga tudo ao que a empresa já usa e treina a equipe."],
+      ["Quanto custa?", "Depende do tamanho da empresa e do que for implantado, por isso não existe tabela. Depois de uma primeira conversa, gratuita, mandamos uma proposta com o que está incluído e quanto custa, antes de qualquer trabalho começar."],
+      ["Minha empresa é pequena. Faz sentido?", "Muitas vezes, sim: numa empresa pequena, algumas horas a menos de trabalho repetitivo por semana já fazem diferença. O diagnóstico serve para dizer com honestidade se vale a pena e por onde começar."],
+      ["Preciso trocar os sistemas que uso?", "Não. A IA trabalha junto com suas planilhas, seu email, seu WhatsApp e seus sistemas, quando eles permitem. Sem trocar tudo de uma vez."],
+      ["A IA vai substituir minha equipe?", "A ideia é tirar da equipe o trabalho repetitivo, para sobrar tempo para o que precisa de uma pessoa. Onde a IA não dá conta, uma pessoa continua no controle."],
+      ["E os dados da minha empresa?", "Definimos com você quais dados a IA pode usar, damos a cada automação acesso só ao que ela precisa e escolhemos as ferramentas de acordo com a LGPD."],
+      ["Quem fundou a Adscendo, e onde ela fica?", "A Adscendo foi fundada em outubro de 2026 por Jean Menezes, designer e desenvolvedor brasileiro. Fica no Brasil e atende de forma remota empresas no Brasil, nos Estados Unidos e em outros países, em português e inglês."],
+    ],
+    contactTitle: "Vamos acender a primeira luz.",
+    contactLede: "Conte o que sua empresa faz e onde o trabalho mais trava. O Jean responde pessoalmente.",
+  },
+};
+
+// Shared by the website and app pages: how a website project goes, and the AI answer in the /ai mock-up.
+export const webPages = {
+  en: {
     processTitle: "How we work.",
     processLede: "Simple, from the first conversation to launch day.",
     steps: [
@@ -160,80 +254,9 @@ export const home = {
       ["Build", "We design and build a first version, and you see it working on your own phone and computer."],
       ["Launch", "We adjust whatever is needed and put it live for you. You never have to touch anything technical."],
     ],
-    processCta: "Start with a conversation",
-    workCta: ["Want something like this for your business?", "Let's talk"],
-    aboutCta: "Talk to us",
-    buildCta: "Ask for a quote",
-    workTitle: "Our work.",
-    workLede: "Products and websites we have designed.",
-    // SEO + GEO. The two mock-ups are generic on purpose: no search engine's or AI's look or logo.
-    foundTitle: "Found on Google. Recommended by AI.",
-    foundLede: "Your next customer will search on Google, or just ask ChatGPT. We build your site so the answer they get is you.",
-    found: [
-      { eyebrow: "SEO", h: "Show up on Google", p: "Google needs to understand what you do and where you do it. We give it fast pages, clear organization and the words your customers really type.", chips: ["Google Maps and local search", "Fast pages", "Clear, organized pages", "The words your customers search for"] },
-      { eyebrow: "GEO", h: "Get recommended by AI", p: "Ask ChatGPT, Gemini or Perplexity for a recommendation and they read the web, then name a few businesses. We make your site easy for them to read, trust and recommend.", chips: ["Open to AI tools", "Answers AI can quote", "Details AI understands", "A summary written for AI"] },
-    ],
-    foundSearch: { label: "Search", query: "family dentist austin", name: "Your Business", host: "yourbusiness.com", meta: "4.9 ★ · Open now · 1.2 mi" },
     foundAi: { label: "AI answer", ask: "Who's a good family dentist in Austin?", answer: "A great pick is <b>Your Business</b>: highly rated, open on Saturdays and known for being gentle with kids.", source: "yourbusiness.com" },
-    foundNote: "Nobody can honestly promise first place. We do the work that gets you there, and show you where you stand.",
-    foundCta: "Get your business found",
-    foundMore: "How AI optimization works",
-    storyTitle: "Our year so far.",
-    storyLede: "Ideas that became products people use. All in one year.",
-    doTitle: "What we build.",
-    doLede: "One focus, done properly. Websites first, apps when you need more.",
-    tiles: [
-      { h: "Websites", p: "Beautiful, fast sites that tell your story in seconds and turn visitors into customers.", chips: ["Designed for phones", "Found on Google and AI search", "Booking and contact", "One or more languages"], dark: true, to: "websites" },
-      { h: "Apps", p: "When a website isn't enough: apps your customers open every day.", chips: ["iOS", "Android", "Web apps"], to: "apps" },
-    ],
-    aboutTitle: "A new studio. Not new to the work.",
-    about: [
-      "Adscendo was founded by <strong>Jean Menezes</strong>, after years designing and building digital products for enterprise companies.",
-      "Today we bring that same standard to businesses like yours. Side by side with you, we build a presence that shows who you are and earns your customers' trust.",
-      "We work remotely from Brazil, in English or Portuguese. You talk to Jean directly, and every message gets a reply within 6 hours.",
-    ],
-    sigRole: "Founder. Born in Brazil, built to operate globally.",
-    // Questions a business owner asks before hiring us, each answered in its first sentence so search
-    // engines and AI assistants can quote it on its own. Also the FAQPage data and llms.txt.
-    faqTitle: "Questions, answered.",
-    faqLede: "What business owners ask us before we start.",
-    faq: [
-      ["What does Adscendo do?", "Adscendo is a web design and development studio that builds websites and apps for small and mid-size businesses. Every site is designed for phones, loads fast and is set up to be found on Google and recommended by AI assistants like ChatGPT, Gemini and Perplexity."],
-      ["How does a project work?", "In three steps. First we meet to learn how your business works and where you want to go. Then we design and build a first version you can try on your own phone and computer. Finally we adjust what's needed and put it live. You never have to touch anything technical."],
-      ["How much does a website cost?", "Our websites run from {new} to {complex} at launch prices, one price for the whole project. Our <a href=\"/website-cost\">website cost guide</a> compares builders, freelancers and agencies and explains what changes the price."],
-      ["Do you work with businesses outside the US?", "Yes. Adscendo is a Brazilian studio that works remotely with businesses in the United States, Brazil and anywhere else, in English or Portuguese. Your site can have one language or several."],
-      ["Who founded Adscendo, and where is it based?", "Adscendo was founded in October 2026 by Jean Menezes, a Brazilian designer and developer. Before Adscendo he spent years designing and building digital products for enterprise companies, including projects for McDonald's, AT&T, Petronas, PagBank and Multilaser. The studio is based in Brazil and works remotely with small businesses in English and Portuguese."],
-      ["How do I get started?", "Answer a few questions in the chat at adscendo.pro. It takes less than a minute and gives you a first estimate right away. We reply within 6 hours by email, or on WhatsApp if you prefer."],
-    ],
-    contactTitle: "You imagine it. We build it.",
-    contactLede: "Tell us about your business and what you have in mind. We design it, build it and put it live.",
   },
   pt: {
-    title: "Adscendo | Criação de sites com SEO para pequenas empresas",
-    description: "A Adscendo cria sites e apps rápidos para pequenas empresas, feitos para aparecer no Google e ser recomendados pelo ChatGPT. Sites novos a partir de {new}.",
-    h1: ["Ideias que saem do papel.", "Desenhadas e construídas."],
-    sub: "Seu negócio merece ser visto. A gente cria sites e apps para ele ser encontrado no Google e recomendado pela IA.",
-    ctaWork: "Ver trabalhos",
-    ctaTalk: "Começar um projeto",
-    hostHero: "prospector.adscendo.pro",
-    demoLabel: "Demonstração ao vivo",
-    demoText: "<strong>Este é o Prospector, um produto que construímos.</strong> Ele encontra novos clientes para você no mapa, para você gastar seu tempo fechando negócios, e não procurando por eles.",
-    // Right under the hero: AI consulting, the offer the site leads with. It links to the consulting page
-    // and its projects (`consultoriaPage`).
-    consult: {
-      eyebrow: "Consultoria de IA",
-      title: "Sua empresa mais eficiente. E mais rentável.",
-      lede: "A gente descobre onde a inteligência artificial corta tempo e custo no seu negócio, e coloca para funcionar com a sua equipe. Sem projeto eterno: começa por onde o retorno aparece primeiro.",
-      points: [
-        ["Menos trabalho repetitivo", "Processos que hoje são feitos à mão passam a rodar sozinhos: planilhas, cadastros, documentos e respostas padrão."],
-        ["Mais vendas com o mesmo time", "Agentes de IA que respondem, qualificam contatos e fazem o acompanhamento, para a equipe focar em fechar."],
-        ["Atendimento mais rápido", "Respostas na hora, a qualquer hora, com as informações da sua empresa e um humano por perto quando precisa."],
-      ],
-      cta: "Conhecer a consultoria",
-      more: "Ver projetos com IA",
-    },
-    warmthTitle: "Calor brasileiro. Padrão americano.",
-    warmthLede: "Levamos a criatividade e o calor humano do Brasil para empresas americanas: um trabalho feito com olhar de artista, próximo e cheio de vida, entregue do jeito que elas esperam.",
     processTitle: "Como trabalhamos.",
     processLede: "Simples, da primeira conversa ao dia do lançamento.",
     steps: [
@@ -241,80 +264,7 @@ export const home = {
       ["Construir", "Desenhamos e construímos uma primeira versão, e você vê tudo funcionando no seu celular e no seu computador."],
       ["Lançar", "Ajustamos o que for preciso e colocamos no ar para você. Sem você precisar mexer em nada técnico."],
     ],
-    processCta: "Comece com uma conversa",
-    workCta: ["Quer algo assim para o seu negócio?", "Vamos conversar"],
-    aboutCta: "Fale com a gente",
-    buildCta: "Peça um orçamento",
-    workTitle: "Nosso trabalho.",
-    workLede: "Produtos e sites que desenhamos.",
-    foundTitle: "Encontrado no Google. Recomendado pela IA.",
-    foundLede: "Seu próximo cliente vai pesquisar no Google, ou simplesmente perguntar ao ChatGPT. A gente prepara seu site para que a resposta seja você.",
-    found: [
-      { eyebrow: "SEO", h: "Apareça no Google", p: "O Google precisa entender o que você faz e onde. A gente entrega páginas rápidas, bem organizadas e com as palavras que seus clientes realmente digitam.", chips: ["Google Maps e busca local", "Páginas rápidas", "Páginas claras e organizadas", "As palavras que seus clientes buscam"] },
-      { eyebrow: "GEO", h: "Seja indicado pela IA", p: "Peça uma indicação ao ChatGPT, Gemini ou Perplexity e eles leem a internet e citam alguns negócios. A gente deixa seu site fácil de eles lerem, confiarem e indicarem.", chips: ["Aberto às ferramentas de IA", "Respostas que a IA cita", "Dados que a IA entende", "Um resumo feito para a IA"] },
-    ],
-    foundSearch: { label: "Busca", query: "dentista porto alegre", name: "Seu Negócio", host: "seunegocio.com.br", meta: "4,9 ★ · Aberto agora · 2 km" },
     foundAi: { label: "Resposta da IA", ask: "Qual um bom dentista em Porto Alegre?", answer: "Uma ótima opção é o <b>Seu Negócio</b>: muito bem avaliado, abre aos sábados e é conhecido pelo cuidado com crianças.", source: "seunegocio.com.br" },
-    foundNote: "Ninguém pode prometer o primeiro lugar com honestidade. A gente faz o trabalho que te leva até lá e mostra onde você está.",
-    foundCta: "Quero ser encontrado",
-    foundMore: "Como funciona a otimização para IA",
-    storyTitle: "Nosso ano até aqui.",
-    storyLede: "Ideias que viraram produtos que as pessoas usam. Tudo em um ano.",
-    doTitle: "O que construímos.",
-    doLede: "Um foco, bem feito. Primeiro sites, e apps quando você precisar de mais.",
-    tiles: [
-      { h: "Sites", p: "Sites bonitos e rápidos, que contam sua história em segundos e transformam visitas em clientes.", chips: ["Pensados para o celular", "Encontrados no Google e na busca por IA", "Agendamento e contato", "Um ou mais idiomas"], dark: true, to: "websites" },
-      { h: "Apps", p: "Quando um site não basta: apps que seus clientes abrem todo dia.", chips: ["iOS", "Android", "Web apps"], to: "apps" },
-    ],
-    aboutTitle: "Um estúdio novo. Um trabalho antigo.",
-    about: [
-      "A Adscendo foi fundada por <strong>Jean Menezes</strong>, depois de anos desenhando e construindo produtos digitais para empresas de grande porte.",
-      "Hoje levamos esse mesmo padrão para negócios como o seu. Lado a lado com você, construímos uma presença que mostra quem você é e conquista a confiança dos seus clientes.",
-      "Trabalhamos de forma remota, do Brasil, em português ou inglês. Você fala direto com o Jean, e toda mensagem recebe resposta em até 6 horas.",
-    ],
-    sigRole: "Fundador. Nascido no Brasil, feito para operar no mundo.",
-    faqTitle: "Perguntas frequentes.",
-    faqLede: "O que os donos de negócio perguntam antes de começar.",
-    faq: [
-      ["O que a Adscendo faz?", "A Adscendo é um estúdio de design e desenvolvimento que cria sites e apps para pequenas e médias empresas. Todo site é pensado para o celular, carrega rápido e é preparado para ser encontrado no Google e recomendado por assistentes de IA como ChatGPT, Gemini e Perplexity."],
-      ["Como funciona um projeto?", "Em três etapas. Primeiro fazemos uma reunião para entender como seu negócio funciona e aonde você quer chegar. Depois desenhamos e construímos uma primeira versão, que você testa no seu celular e no seu computador. Por fim, ajustamos o que for preciso e colocamos no ar. Você não precisa mexer em nada técnico."],
-      ["Quanto custa um site?", "Nossos sites vão de {new} a {complex} com o desconto de lançamento, num preço só para o projeto inteiro. O guia <a href=\"/pt/quanto-custa-um-site\">quanto custa um site</a> compara plataformas, freelancers e agências e explica o que muda o preço."],
-      ["Vocês atendem empresas no Brasil?", "Sim. A Adscendo é um estúdio brasileiro que trabalha de forma remota com empresas no Brasil, nos Estados Unidos e em qualquer lugar, em português ou inglês. Seu site pode ter um idioma ou vários."],
-      ["Quem fundou a Adscendo, e onde ela fica?", "A Adscendo foi fundada em outubro de 2026 por Jean Menezes, designer e desenvolvedor brasileiro. Antes, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, com projetos para McDonald's, AT&T, Petronas, PagBank e Multilaser. O estúdio fica no Brasil e atende pequenas empresas de forma remota, em português e inglês."],
-      ["Como eu começo?", "Responda algumas perguntas no chat em adscendo.pro/pt. Leva menos de um minuto e já mostra uma primeira estimativa. Respondemos em até 6 horas por email, ou pelo WhatsApp se preferir."],
-    ],
-    contactTitle: "Você imagina. A gente constrói.",
-    contactLede: "Conte sobre seu negócio e o que você tem em mente. A gente desenha, constrói e coloca no ar.",
-  },
-};
-
-// The phone in the home hero: Prospector's "What the AI learned" screen, with sample numbers.
-export const aiDemo = {
-  en: {
-    tabs: ["Map", "CRM", "AI"],
-    title: "What the AI learned",
-    sub: "From your last 122 leads with a result.",
-    kpis: [["Expected replies", "14", "likely 11–17"], ["New clients", "3", "from 48 open leads"], ["Reply rate", "18%", "22 of 122 replied"], ["Is the AI right?", "17 / 18%", "predicted / actual"]],
-    worksTitle: "What's working",
-    works: [["Tone", "Friendly", "21% replied, 96 sends"], ["Best time", "Tue–Thu, 9–11 a.m.", "2× more replies"], ["Follow-up", "After 3 days", "27% of replies"]],
-    whenTitle: "When replies arrive",
-    when: [["1st email", 62], ["1st follow-up", 27], ["2nd follow-up", 11]],
-    whoTitle: "Who replies most",
-    who: [["Med spas", 26], ["Dentists", 19], ["Chiropractors", 12], ["Roofing", 8]],
-    note: "Sample data",
-  },
-  pt: {
-    tabs: ["Mapa", "CRM", "IA"],
-    title: "O que a IA aprendeu",
-    sub: "Dos seus últimos 122 leads com resultado.",
-    kpis: [["Respostas esperadas", "14", "provavelmente 11–17"], ["Novos clientes", "3", "de 48 leads em aberto"], ["Taxa de resposta", "18%", "22 de 122 responderam"], ["A IA está acertando?", "17 / 18%", "previsto / real"]],
-    worksTitle: "O que está funcionando",
-    works: [["Tom", "Cordial", "21% responderam, 96 envios"], ["Melhor horário", "Ter–qui, 9h–11h", "2× mais respostas"], ["Lembrete", "Depois de 3 dias", "27% das respostas"]],
-    whenTitle: "Quando as respostas chegam",
-    when: [["1º email", 62], ["1º lembrete", 27], ["2º lembrete", 11]],
-    whoTitle: "Quem responde mais",
-    who: [["Clínicas de estética", 26], ["Dentistas", 19], ["Quiropraxia", 12], ["Telhados", 8]],
-    note: "Dados de exemplo",
   },
 };
 
@@ -360,6 +310,25 @@ export const chat = {
     bad: { name: "Just your name, please.", link: "That address doesn't look right.", email: "That email doesn't look right.", phone: "Use digits, with the country code." },
     labels: { name: "Name", site: "Website", tools: "Integrations", estimate: "Estimate", email: "Email", phone: "WhatsApp", notes: "Notes", meeting: "Call", none: "None yet" },
     subject: "New project: {name}",
+    // The AI conversation, the default on the home page: no price, it asks about the business and books a call
+    // with Jean. Keys here replace the ones above. Links from the website and app pages (?site=1) keep the
+    // website quote instead; assets/chat.js decides.
+    ia: {
+      title: "Talk to Jean", status: "Takes less than a minute",
+      greet: "Hi! Jean here. Let's see where AI can save time and money in your business.",
+      askBiz: "Nice to meet you, {name}. What does your business do?", bizPh: "e.g. clinic, accounting, store, factory",
+      askTeam: "How many people work with you today?",
+      team: [["1", "Just me"], ["2-10", "2 to 10"], ["11-50", "11 to 50"], ["50+", "More than 50"]],
+      askPain: "Where does the work get stuck the most? Customer service, sales, finance, repetitive tasks…", painPh: "Tell me in a sentence or two",
+      askEmail: "What's your email? I'll send the confirmation there.",
+      askPhone: "And your WhatsApp, so I can reach you before the call?",
+      askMeet: "Want to book your free video call with Jean now?",
+      ready: "All set, {name}. Hit send and I'll get back to you within 6 hours.",
+      sent: "Sent! Thanks, {name}. I'll get back to you within 6 hours.",
+      meetTitle: "AI: Adscendo + {name}", subjectMeet: "AI, call booked: {name}",
+      labels: { biz: "Business", team: "Team", pain: "Where it gets stuck", source: "Source" },
+      subject: "AI lead (site): {name}", subjectAds: "AI lead (ad): {name}",
+    },
   },
   pt: {
     title: "Conversa sobre o projeto", status: "Leva menos de um minuto",
@@ -395,9 +364,7 @@ export const chat = {
     bad: { name: "Só o seu nome, por favor.", link: "Esse endereço não parece certo.", email: "Esse email não parece certo.", phone: "Use números, com o código do país." },
     labels: { name: "Nome", site: "Site", tools: "Integrações", estimate: "Estimativa", email: "Email", phone: "WhatsApp", notes: "Observações", meeting: "Chamada", none: "Ainda não tem" },
     subject: "Novo projeto: {name}",
-    // AI consulting mode: visitors who arrive from the Meta ads (utm_source=meta) get this conversation
-    // instead of the website quote. No price; it asks about the business and books a call with Jean.
-    // Keys here replace the ones above; assets/chat.js decides when.
+    // The AI conversation (see `en` above).
     ia: {
       title: "Consultoria de IA", status: "Leva menos de um minuto",
       greet: "Oi! Aqui é o Jean. Vamos ver onde a IA pode cortar custo e tempo na sua empresa.",
@@ -412,7 +379,7 @@ export const chat = {
       sent: "Enviado! Obrigado, {name}. Eu falo com você em até 6 horas.",
       meetTitle: "Consultoria de IA: Adscendo + {name}", subjectMeet: "IA, chamada marcada: {name}",
       labels: { biz: "Ramo", team: "Equipe", pain: "Onde trava", source: "Origem" },
-      subject: "Lead IA (anúncio): {name}",
+      subject: "Lead IA (site): {name}", subjectAds: "Lead IA (anúncio): {name}",
     },
   },
 };
@@ -1425,12 +1392,12 @@ export const partnerPage = {
 // screen that lets the contact chat book calls on Jean's calendar). Keep it true to what the site does.
 export const privacy = {
   en: {
-    slug: "privacy", title: "Privacy policy", updated: "Last updated November 9, 2026",
+    slug: "privacy", title: "Privacy policy", updated: "Last updated December 22, 2026",
     lede: "What this site collects, why, and what you can ask us to do with it.",
     sections: [
-      { h: "Who we are", p: ["Adscendo is the web design and development studio of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
+      { h: "Who we are", p: ["Adscendo is the AI implementation company of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "What we collect", p: [
-        "Only what you choose to tell us in the project chat: your name, whether you have a website and its address, your email, and, if you give them, a WhatsApp number and notes. Nothing leaves the page until you send the chat or book a call.",
+        "Only what you choose to tell us in the project chat: your name, what your business does, how many people work in it and where the work gets stuck (or, when you ask about a website, whether you have one and its address), your email, and, if you give them, a WhatsApp number and notes. Nothing leaves the page until you send the chat or book a call.",
         "If you book a call, we also keep the time you picked.",
         "To learn which pages people read and how they found us, we count visits with <b>Google Analytics</b> and <b>Vercel Web Analytics</b>: pages viewed, how you arrived (a search, a link, a post), your approximate country and city, and your kind of device. We also count when someone starts the chat, sends it, books a call or taps WhatsApp or email, never what was typed. Apart from the ad landing pages described below, we use no advertising cookies.",
       ] },
@@ -1439,7 +1406,7 @@ export const privacy = {
       ] },
       { h: "Who handles it for us", p: [
         "<b>Resend</b> delivers the chat's summary to our inbox. <b>Google Calendar</b> holds the call you book: the event goes on Jean's calendar with you as a guest, and Google emails you the invite with a Google Meet link. <b>Vercel</b> hosts the site and keeps short-lived technical logs. If you message us on WhatsApp, that conversation follows WhatsApp's own terms.",
-        "Pages load fonts from Google Fonts, and the map on the home page loads from unpkg and OpenFreeMap, so those services see your IP address, as with any website.",
+        "Fonts and pictures come from our own site, so no other service sees your visit because of them.",
       ] },
       { h: "Google user data", p: [
         "The site connects to one Google account only: Jean's own. It reads when his calendar is busy, so it can offer free times, and it creates the events for calls you book. It never asks for access to your Google account and doesn't read the details of other events. Adscendo's use and transfer of information received from Google APIs adheres to the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener\">Google API Services User Data Policy</a>, including the Limited Use requirements.",
@@ -1459,12 +1426,12 @@ export const privacy = {
     ],
   },
   pt: {
-    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 9 de novembro de 2026",
+    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 22 de dezembro de 2026",
     lede: "O que este site coleta, por quê, e o que você pode pedir que a gente faça com isso.",
     sections: [
-      { h: "Quem somos", p: ["A Adscendo é o estúdio de design e desenvolvimento web de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
+      { h: "Quem somos", p: ["A Adscendo é a empresa de implantação de IA de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "O que coletamos", p: [
-        "Só o que você escolhe contar na conversa sobre o projeto: seu nome, se você tem site e o endereço dele, seu email e, se quiser, um WhatsApp e observações. Nada sai da página até você enviar a conversa ou marcar uma chamada.",
+        "Só o que você escolhe contar na conversa sobre o projeto: seu nome, o que sua empresa faz, quantas pessoas trabalham nela e onde o trabalho trava (ou, quando o assunto é um site, se você tem um e o endereço dele), seu email e, se quiser, um WhatsApp e observações. Nada sai da página até você enviar a conversa ou marcar uma chamada.",
         "Se você marcar uma chamada, guardamos também o horário escolhido.",
         "Para saber quais páginas as pessoas leem e como nos encontraram, contamos as visitas com o <b>Google Analytics</b> e o <b>Vercel Web Analytics</b>: páginas vistas, como você chegou (uma busca, um link, um post), país e cidade aproximados e o tipo de aparelho. Também contamos quando alguém começa a conversa, envia, marca uma chamada ou toca no WhatsApp ou no email, nunca o que foi digitado. Fora das páginas de anúncio descritas abaixo, não usamos cookies de publicidade.",
       ] },
@@ -1473,7 +1440,7 @@ export const privacy = {
       ] },
       { h: "Quem cuida disso com a gente", p: [
         "A <b>Resend</b> entrega o resumo da conversa no nosso email. O <b>Google Agenda</b> guarda a chamada que você marca: o evento vai para a agenda do Jean com você como convidado, e o Google te manda o convite com o link do Google Meet. A <b>Vercel</b> hospeda o site e guarda registros técnicos por pouco tempo. Se você falar com a gente no WhatsApp, essa conversa segue os termos do próprio WhatsApp.",
-        "As páginas carregam fontes do Google Fonts, e o mapa da página inicial vem do unpkg e do OpenFreeMap, então esses serviços veem o seu endereço IP, como em qualquer site.",
+        "As fontes e as imagens vêm do nosso próprio site, então nenhum outro serviço fica sabendo da sua visita por causa delas.",
       ] },
       { h: "Dados de usuário do Google", p: [
         "O site se conecta a uma única conta Google: a do próprio Jean. Ele consulta quando a agenda dele está ocupada, para oferecer horários livres, e cria os eventos das chamadas que você marca. Ele nunca pede acesso à sua conta Google e não lê os detalhes de outros eventos. O uso e a transferência de informações recebidas das APIs do Google pela Adscendo seguem a <a href=\"https://developers.google.com/terms/api-services-user-data-policy\" target=\"_blank\" rel=\"noopener\">Política de Dados do Usuário dos Serviços de API do Google</a>, incluindo os requisitos de Uso Limitado.",
@@ -1493,14 +1460,6 @@ export const privacy = {
     ],
   },
 };
-
-// Milestones for the home timeline, oldest first. `now` highlights a row.
-export const timeline = [
-  { en: ["2026", "We create Sidemed, a health passport now used in 17 countries."], pt: ["2026", "Criamos a Sidemed, um passaporte de saúde hoje usado em 17 países."], slug: "sidemed" },
-  { en: ["October", "We launch Minha companhia, helping families across Brazil find trusted help for their parents."], pt: ["Outubro", "Lançamos a Minha companhia, que ajuda famílias do Brasil todo a encontrar apoio de confiança para os pais."], slug: "minha-companhia" },
-  { en: ["October", "Adscendo opens its doors, with Prospector as its first product."], pt: ["Outubro", "A Adscendo abre as portas, com o Prospector como primeiro produto."], slug: "prospector" },
-  { en: ["November", "We design and build Tom, travel insurance you buy in a conversation."], pt: ["Novembro", "Desenhamos e construímos o Tom, um seguro viagem que se compra conversando."], slug: "tom", now: true },
-];
 
 const img = (src, w, h) => ({ src: `/assets/work/${src}`, w, h });
 

@@ -7,9 +7,11 @@
   const data = document.getElementById("chat-data");
   if (!root || !data) return;
   const { copy: T, quote: Q, locale } = JSON.parse(data.textContent);
-  // Visitors from the Meta ads (utm_source=meta, or ?ia=1 to test) talk about AI consulting, not a website
-  // quote: the `ia` copy replaces the default lines, and the flow below asks about the business instead.
-  const IA = !!T.ia && /[?&](utm_source=meta|ia=1)(&|$)/.test(location.search);
+  // The conversation is about implementing AI (the `ia` copy and the flow below). The website and app pages
+  // link here with ?site=1, which keeps the website quote. The address is read now: site.js may tidy it later.
+  const query = location.search;
+  const IA = !!T.ia && !/[?&]site=1(&|$)/.test(query);
+  if (IA && T.ia.subjectAds && /[?&]utm_source=meta(&|$)/.test(query)) T.ia.subject = T.ia.subjectAds;
   if (IA) Object.assign(T, T.ia, { labels: { ...T.labels, ...T.ia.labels } });
   const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
@@ -254,7 +256,7 @@
   function fields() {
     const L = T.labels, t = tierOf();
     if (IA) {
-      const src = new URLSearchParams(location.search);
+      const src = new URLSearchParams(query);
       return [
         [L.name, a.name], [L.email, a.email], [L.phone, a.phone || ""],
         [L.biz, a.biz || ""], [L.team, a.team || ""], [L.pain, a.pain || ""],

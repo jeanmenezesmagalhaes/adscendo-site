@@ -46,10 +46,10 @@
   const parts = s => {
     const head = document.querySelector(".case-head");
     if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
-    const boxes = [...document.querySelectorAll(".proj, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
-    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj")) || boxes[0];
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
-    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
   };
 
   let named = [];
@@ -82,41 +82,38 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="contrast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.8" r=".55"/><circle cx="4.5" cy="1.8" r=".55"/><circle cx="7.4" cy="1.8" r=".55"/><circle cx="10.299999999999999" cy="1.8" r=".55"/><circle cx="1.6" cy="5.3" r=".55"/><circle cx="4.5" cy="5.3" r=".55"/><circle cx="7.4" cy="5.3" r=".55"/><circle cx="10.299999999999999" cy="5.3" r=".55"/><circle cx="1.6" cy="8.8" r=".55"/><circle cx="4.5" cy="8.8" r=".55"/><circle cx="7.4" cy="8.8" r=".55"/><circle cx="10.299999999999999" cy="8.8" r=".55"/></g></symbol>
   <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
   <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
 </svg><a class="btn btn--sm skip" href="#main">Pular para o conteúdo</a>
-<div class="offer" role="region" aria-label="Últimas vagas de lançamento">
-  <p><b>Últimas vagas de lançamento.</b> Já fechamos os primeiros projetos e restam poucas vagas com até 50% de desconto. <a href="/pt#contact">Garanta a sua<svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
-  <button class="offer-close" type="button" aria-label="Fechar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-</div>
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/pt" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg>Adscendo.</a>
     <ul>
-      <li class="has-menu"><a href="/pt#build">Serviços<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/consultoria-ia"><b>Consultoria de IA</b><span>Mais eficiência e lucro com IA</span></a><a href="/pt/automacao-com-ia"><b>Automação com IA</b><span>Automatize o trabalho que se repete</span></a><a href="/pt/sites"><b>Sites</b><span>Sites rápidos, achados no Google e nas IAs</span></a><a href="/pt/apps"><b>Apps</b><span>Para iPhone, Android e web</span></a></div></div></li>
-      <li class="has-menu"><a href="/pt#work">Portfólio<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/work/prospector"><b>Prospector</b><span>Vendas</span></a><a href="/pt/work/tom"><b>Tom</b><span>Seguros</span></a><a href="/pt/work/sidemed"><b>Sidemed</b><span>Saúde</span></a><a href="/pt/work"><b>Ver todos os trabalhos</b></a></div></div></li>
-      <li><a href="/pt#process">Como trabalhamos</a></li>
+      <li class="has-menu"><a href="/pt#build">O que fazemos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/consultoria-ia"><b>Consultoria de IA</b><span>Onde a IA poupa tempo e dinheiro</span></a><a href="/pt/automacao-com-ia"><b>Automação com IA</b><span>Automatize o trabalho que se repete</span></a><a href="/pt/agentes-de-ia"><b>Agentes de IA</b><span>Atendimento e vendas a qualquer hora</span></a></div></div></li>
+      <li class="has-menu"><a href="/pt#work">Projetos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/work/prospector"><b>Prospector</b><span>Vendas</span></a><a href="/pt/work/tom"><b>Tom</b><span>Seguros</span></a><a href="/pt/work/sidemed"><b>Sidemed</b><span>Saúde</span></a><a href="/pt/work"><b>Ver todos os trabalhos</b></a></div></div></li>
+      <li><a href="/pt#process">Como funciona</a></li>
       <li><a href="/pt#about">Sobre</a></li>
     </ul>
     <a class="lang" href="/work/prospector" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg aria-hidden="true"><use href="#flag-pt"/></svg>PT</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Modo escuro" title="Modo escuro" hidden><svg aria-hidden="true"><use href="#contrast"/></svg></button>
+    <button class="theme" type="button" aria-pressed="false" aria-label="Modo escuro" title="Modo escuro" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
     <a class="btn btn--sm" href="/pt#contact">Fale com a gente</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menu" data-open="Abrir menu" data-close="Fechar menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">Serviços</p><ul><li><a href="/pt/consultoria-ia">Consultoria de IA</a></li><li><a href="/pt/automacao-com-ia">Automação com IA</a></li><li><a href="/pt/sites">Sites</a></li><li><a href="/pt/apps">Apps</a></li></ul>
-      <p class="sheet-label">Portfólio</p><ul><li><a href="/pt/work/prospector">Prospector</a></li><li><a href="/pt/work/tom">Tom</a></li><li><a href="/pt/work/sidemed">Sidemed</a></li><li><a href="/pt/work">Ver todos os trabalhos</a></li></ul>
-      <ul class="sheet-more"><li><a href="/pt#process">Como trabalhamos</a></li><li><a href="/pt#about">Sobre</a></li></ul>
+      <p class="sheet-label">O que fazemos</p><ul><li><a href="/pt/consultoria-ia">Consultoria de IA</a></li><li><a href="/pt/automacao-com-ia">Automação com IA</a></li><li><a href="/pt/agentes-de-ia">Agentes de IA</a></li></ul>
+      <p class="sheet-label">Projetos</p><ul><li><a href="/pt/work/prospector">Prospector</a></li><li><a href="/pt/work/tom">Tom</a></li><li><a href="/pt/work/sidemed">Sidemed</a></li><li><a href="/pt/work">Ver todos os trabalhos</a></li></ul>
+      <ul class="sheet-more"><li><a href="/pt#process">Como funciona</a></li><li><a href="/pt#about">Sobre</a></li></ul>
       <a class="btn sheet-cta" href="/pt#contact">Fale com a gente</a>
       <div class="sheet-prefs">
         <a class="lang" href="/work/prospector" hreflang="en" lang="en"><svg aria-hidden="true"><use href="#flag-en"/></svg>English</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#contrast"/></svg>Modo escuro</button>
+        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Modo escuro</button>
       </div>
     </nav>
   </div>
@@ -202,6 +199,7 @@
       </div>
       <div class="outro-row">
         <span>&copy; 2026 Adscendo</span>
+        <a href="/pt/sites">Sites e apps</a>
         <a href="/pt/privacidade">Privacidade</a>
         <a href="/work/prospector" hreflang="en" lang="en">English</a>
         <a class="to-top" href="#top">Voltar ao topo<svg aria-hidden="true"><use href="#arrow"/></svg></a>

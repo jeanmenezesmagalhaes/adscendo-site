@@ -4,7 +4,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { contact, ui, home, timeline, projects, founderPhoto, aiDemo, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides } from "./content.mjs";
+import { contact, ui, home, webPages, projects, founderPhoto, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides } from "./content.mjs";
 // Public origin, e.g. "https://adscendo.pro". When set, pages get canonical, hreflang, og:url and
 // og:image, and the build also writes sitemap.xml (robots.txt and llms.txt are written either way).
 const SITE = "https://adscendo.pro";
@@ -32,6 +32,8 @@ const sectionPath = (lang, id) => `${base(lang)}/${sections[id][lang]}`;
 // What links use: the section as an anchor on the home page (/#contact, /pt#contato), so crawlers see one
 // home page instead of a copy of it at every section address. site.js scrolls there and shows sectionPath.
 const sectionHref = (lang, id) => `${base(lang) || "/"}#${id}`;
+// The contact chat with the website quote instead of the AI conversation, for the website and app pages.
+const siteContactHref = lang => `${base(lang) || "/"}?site=1#contact`;
 const privacyPath = lang => `${base(lang)}/${privacy[lang].slug}`;
 const aiPath = lang => `${base(lang)}/${aiPage[lang].slug}`;
 const servicePath = (lang, key) => `${base(lang)}/${servicePages[key][lang].slug}`;
@@ -73,7 +75,8 @@ const transitions = readFileSync(join(ROOT, "assets/transitions.js"), "utf8").tr
 const icons = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="contrast" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
   <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff">${Array.from({ length: 12 }, (_, i) => `<circle cx="${1.6 + (i % 4) * 2.9}" cy="${1.8 + Math.floor(i / 4) * 3.5}" r=".55"/>`).join("")}</g></symbol>
@@ -149,21 +152,22 @@ const sheet = (lang, altPath, cta) => {
       <a class="btn sheet-cta" href="${c.href}"${c.attrs}>${c.label}</a>
       <div class="sheet-prefs">
         <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}"><svg aria-hidden="true"><use href="#flag-${other(lang)}"/></svg>${t.other}</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden>${icon("contrast")}${t.darkMode}</button>
+        <button class="theme theme--label" type="button" aria-pressed="false" hidden>${icon("moon")}${icon("sun")}${t.darkMode}</button>
       </div>
     </nav>
   </div>`;
 };
 
-// `offer: false` leaves out the launch offer strip (it is about websites, so not on the AI consulting page).
-const nav = (lang, altPath, { cta, offer = true } = {}) => {
+// `offer: true` adds the launch offer strip (it is about websites, so only on the website and app pages).
+// `clear: true` lets the home's sky show behind the nav while the page is at the top (site.js, home.css).
+const nav = (lang, altPath, { cta, offer = false, clear = false } = {}) => {
   const t = ui[lang], c = ctaLink(lang, cta);
   return `<a class="btn btn--sm skip" href="#main">${t.skip}</a>
 ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
-  <p><b>${t.offer.label}.</b> ${t.offer.text.replace("{p}", bestOff)} <a href="${sectionHref(lang, "contact")}">${t.offer.cta}${icon("arrow")}</a></p>
+  <p><b>${t.offer.label}.</b> ${t.offer.text.replace("{p}", bestOff)} <a href="${siteContactHref(lang)}">${t.offer.cta}${icon("arrow")}</a></p>
   <button class="offer-close" type="button" aria-label="${t.offer.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
 </div>
-` : ""}<header class="nav" id="top">
+` : ""}<header class="nav${clear ? " nav--clear" : ""}" id="top">
   <div class="wrap">
     <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}Adscendo.</a>
     <ul>
@@ -176,7 +180,7 @@ ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
       <li><a href="${sectionHref(lang, "about")}">${t.nav.about}</a></li>
     </ul>
     <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}" aria-label="${t.switchTo}" title="${t.switchTo}"><svg aria-hidden="true"><use href="#flag-${lang}"/></svg>${lang.toUpperCase()}</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="${t.darkMode}" title="${t.darkMode}" hidden>${icon("contrast")}</button>
+    <button class="theme" type="button" aria-pressed="false" aria-label="${t.darkMode}" title="${t.darkMode}" hidden>${icon("moon")}${icon("sun")}</button>
     <a class="btn btn--sm" href="${c.href}"${c.attrs}>${c.label}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="${t.menuOpen}" data-open="${t.menuOpen}" data-close="${t.menuClose}" hidden><i></i><i></i></button>
   </div>
@@ -212,6 +216,7 @@ const footer = (lang, altPath, { cta } = {}) => {
       </div>
       <div class="outro-row">
         <span>&copy; 2026 Adscendo</span>
+        <a href="${servicePath(lang, "websites")}">${t.web}</a>
         <a href="${privacyPath(lang)}">${t.privacy}</a>
         <a href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}">${t.other}</a>
         <a class="to-top" href="#top">${t.backTop}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -237,29 +242,6 @@ const phoneShell = (inner, bar = "#fff") => {
 };
 const phone = (im, alt, eager, bar) => phoneShell(imgTag(im, alt, eager), bar);
 
-// Prospector's "What the AI learned" screen, drawn in HTML so it stays sharp. It doesn't scroll: the phone
-// shows its top, like a screenshot.
-const aiScreen = lang => {
-  const a = aiDemo[lang];
-  const bars = (rows, unit) => rows.map(([k, v], i) => `<div class="ai-bar${i ? "" : " best"}"><span>${k}</span><i><b style="--w:${v / rows[0][1] * 100}%"></b></i><em>${v}${unit}</em></div>`).join("");
-  return `<div class="ai-screen" aria-label="${a.title}">
-    <div class="ai-top"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M19.4 26H35A7 7 0 1 0 31.37 13.02A8.5 8.5 0 0 0 14.53 15.22A5.5 5.5 0 0 0 8.55 23.73" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14.2" cy="26" r="2.2" fill="currentColor"/></svg><span class="ai-tabs">${a.tabs.map((t, i) => `<i${i === 2 ? ` class="on"` : ""}>${t}</i>`).join("")}</span></div>
-    <p class="ai-title">${a.title}</p><p class="ai-sub">${a.sub}</p>
-    <div class="ai-kpis">${a.kpis.map(([k, v, s]) => `<div><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("")}</div>
-    <div class="ai-card"><p class="ai-h">${a.worksTitle}</p>${a.works.map(([k, v, s]) => `<div class="ai-row"><span>${k}</span><b>${v}</b><small>${s}</small></div>`).join("")}</div>
-    <div class="ai-card"><p class="ai-h">${a.whenTitle}</p>${bars(a.when, "%")}</div>
-    <div class="ai-card"><p class="ai-h">${a.whoTitle}</p>${bars(a.who, "%")}</div>
-    <p class="ai-note">${a.note}</p>
-  </div>`;
-};
-const heroDemo = (p, lang) => {
-  const d = p[lang];
-  // The demo is a video of the live app (src/record-demo.mjs): its first frame shows at once, as an image
-  // (the narrow cut on phones), and site.js plays the video over it. A link laid over the whole browser
-  // opens Prospector's story.
-  const still = `/assets/demo/${lang}-`, alt = lang === "en" ? "Prospector's AI pilot finding businesses on a map" : "O piloto de IA do Prospector achando empresas no mapa";
-  return `<div class="duo duo--demo"><div class="browser browser--link"${cursorTo(p)}><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(d.name)}</span></div><div class="demo" data-demo="${lang}"><picture><source media="(max-width: 600px)" srcset="${still}narrow.webp" width="1040" height="650"><img src="${still}wide.webp" width="1600" height="1000" alt="${alt}" fetchpriority="high" decoding="async"></picture><video muted loop playsinline preload="none" aria-hidden="true"></video></div><a class="demo-hit" href="${casePath(lang, p.slug)}" aria-label="${esc(`${d.name}: ${d.tagline}`)}"></a></div>${phoneShell(aiScreen(lang), "#fff")}</div>`;
-};
 // Structured data shared by the inner pages. Google doesn't follow an @id to another page, so every page
 // carries a short copy of the studio, the website and the founder it points to (the home has the full ones).
 const orgStub = () => ({ "@type": "ProfessionalService", "@id": abs("/#org"), name: "Adscendo", url: abs("/"), logo: abs("/apple-touch-icon.png"), hasMap: contact.google, sameAs: [contact.google, contact.instagram, contact.linkedin] });
@@ -306,189 +288,168 @@ const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=docu
 const cookieBanner = k => META_PIXEL ? `<div class="cc" role="region" aria-label="${k.label}"><p>${k.text} <a href="${k.href}">${k.more}</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">${k.deny}</button><button type="button" class="btn btn--sm" data-consent="granted">${k.accept}</button></div></div>
 ` : "";
 
+// The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is
+// assets/city.js over a still picture of itself, one per theme and per screen shape (assets/city/).
 const homePage = lang => {
   const t = ui[lang], c = home[lang], path = homePath(lang), altPath = homePath(other(lang));
-  const lead = projects[0];
-  const image = ogImage(cover(lead, lang));
-  const description = fill(lang, c.description);
-  const faq = c.faq.map(([q, a]) => [q, fill(lang, a)]);
-  // Everything in the structured data is also said on the page: services and prices (tiles, SEO and GEO
-  // cards, the questions), the founder (About) and the questions themselves.
+  const image = { src: `/assets/og/home${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
   const org = { "@id": abs("/#org") }, founder = { "@id": abs("/#jean") };
-  const prices = Object.values(quote);
-  const service = (name, desc, q) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: strip(name), ...(desc ? { description: strip(desc) } : {}), provider: org },
-    ...(q ? { price: price(q), priceCurrency: "USD" } : {}),
-  });
+  // Everything in the structured data is also said on the page: the services, the founder and the questions.
+  const service = (name, description, url) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description, provider: org, ...(url ? { url: abs(url) } : {}) } });
+  const phoneNumber = "+" + contact.whatsappLabel.replace(/\D/g, "");
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: "Adscendo", inLanguage: ["en", "pt-BR"], publisher: org },
-      { "@type": "WebPage", "@id": abs(path), url: abs(path), name: c.title, description, inLanguage: hreflang(lang), isPartOf: { "@id": abs("/#website") }, about: org, primaryImageOfPage: abs(image.src) },
+      { "@type": "WebPage", "@id": abs(path), url: abs(path), name: c.title, description: c.description, inLanguage: hreflang(lang), isPartOf: { "@id": abs("/#website") }, about: org, primaryImageOfPage: abs(image.src) },
       {
-        "@type": "ProfessionalService", ...org, name: "Adscendo", url: abs("/"), description, slogan: t.footer, address: { "@type": "PostalAddress", addressCountry: "BR" },
+        "@type": "ProfessionalService", ...org, name: "Adscendo", url: abs("/"), description: c.description, slogan: t.footer, address: { "@type": "PostalAddress", addressCountry: "BR" },
         logo: abs("/apple-touch-icon.png"), image: abs(image.src), hasMap: contact.google,
-        email: contact.email, telephone: "+" + contact.whatsappLabel.replace(/\D/g, ""), foundingDate: "2026-10-27",
-        priceRange: `${money(lang, Math.min(...prices.map(price)))}–${money(lang, Math.max(...prices.map(q => q.regular)))}`,
+        email: contact.email, telephone: phoneNumber, foundingDate: "2026-10-27",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Brazil" }],
         knowsLanguage: ["en", "pt-BR"],
-        knowsAbout: ["Web design", "Web development", "App development", "Search engine optimization", "Generative engine optimization", "Local SEO"],
-        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: "+" + contact.whatsappLabel.replace(/\D/g, ""), availableLanguage: ["English", "Portuguese"] },
+        knowsAbout: ["Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "AI agents", "Workflow automation"],
+        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
-        hasOfferCatalog: { "@type": "OfferCatalog", name: c.doTitle.replace(/\.$/, ""), itemListElement: [
-          ...Object.entries(quote).map(([k, q]) => service(chat[lang].tiers[k], null, q)),
-          ...c.tiles.filter(x => !x.dark).map(x => service(x.h, x.p)),
-          ...c.found.map(x => service(x.h, x.p)),
+        hasOfferCatalog: { "@type": "OfferCatalog", name: c.floorsTitle.replace(/\.$/, ""), itemListElement: [
+          ...t.menu.services.map(x => service(x.h, x.p, toPath(lang, x.to))),
+          ...c.floors.map(f => service(f.name, `${f.h} ${f.p}`)),
         ] },
         sameAs: [contact.google, contact.instagram, contact.linkedin],
       },
       { "@type": "Person", ...founder, name: "Jean Menezes", jobTitle: lang === "en" ? "Founder" : "Fundador", url: abs(homePath(lang)), alternateName: "Jean Menezes Magalhães", image: founderPhoto ? abs(founderPhoto) : undefined, worksFor: org, sameAs: [contact.linkedin, GITHUB] },
-      { "@type": "FAQPage", "@id": abs(`${path}#faq`), inLanguage: hreflang(lang), mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
+      { "@type": "FAQPage", "@id": abs(`${path}#faq`), inLanguage: hreflang(lang), mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
     ],
   };
-  const projectsList = projects.filter(p => p.inWork !== false).map(p => projCard(p, lang, { cta: true })).join("\n      ");
-  const steps = c.steps.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n        ");
-  const story = timeline.map(m => {
-    const [when, what] = m[lang];
-    return `<li${m.now ? ` class="now"` : ""}><time>${when}</time><a href="${casePath(lang, m.slug)}">${what}</a></li>`;
+  const still = mode => `<picture class="city-still city-still--${mode}"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/${mode}-tall.webp" width="900" height="1800"><img src="/assets/city/${mode}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>`;
+
+  // The building: one floor per area, each a tab. A floor lights up when picked and stays lit (home.js).
+  // Without JavaScript every panel shows, one after the other.
+  const windows = n => `<span class="win" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
+  const floors = c.floors.map((f, n) => {
+    const on = n === c.floors.length - 1; // the ground floor starts lit
+    return {
+      tab: `<button type="button" class="floor${on ? " on" : ""}" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${on}"${on ? "" : ` tabindex="-1"`}><span class="floor-name">${f.name}</span>${windows(9)}</button>`,
+      panel: `<article class="floor-panel${on ? " on" : ""}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
+            <h3>${f.h}</h3>
+            <p>${f.p}</p>
+            <div class="floor-split">
+              <div><h4>${c.floorsAi}</h4><ul>${f.does.map(x => `<li>${x}</li>`).join("")}</ul></div>
+              <div><h4>${c.floorsPerson}</h4><p>${f.person}</p></div>
+            </div>
+            <a class="link" href="${toPath(lang, f.to)}">${f.more}${icon("arrow")}</a>
+          </article>`,
+    };
+  });
+
+  // The four steps climb like a skyline: each one taller than the last, with more of its windows lit.
+  const lit = [[2, 2], [4, 9], [6, 22], [8, 48]]; // rows of windows, how many lit
+  const steps = c.steps.map(([h, p], n) => {
+    const [rows, count] = lit[n], total = rows * 6;
+    const cells = Array.from({ length: total }, (_, k) => (k * 7 + 3) % total < count || n === 3 ? `<i class="lit"></i>` : "<i></i>").join("");
+    return `<li class="rise-step"><h3>${h}</h3><p>${p}</p><span class="win" aria-hidden="true">${cells}</span></li>`;
   }).join("\n        ");
-  const tiles = c.tiles.map(x => `<article class="tile${x.dark ? " tile--dark" : ""}"><h3>${x.h}</h3><p>${x.p}</p><ul>${x.chips.map(ch => `<li>${ch}</li>`).join("")}</ul>${x.to ? `<a class="link tile-more" href="${toPath(lang, x.to)}">${t.learnMore}${icon("arrow")}</a>` : ""}</article>`).join("\n        ");
-  // SEO and GEO cards, each above a small mock-up: a search result and an AI answer naming the business.
-  const search = c.foundSearch, ai = c.foundAi;
-  const shots = [
-    `<div class="find-shot" aria-hidden="true"><p class="find-label">${search.label}</p><p class="find-q">${search.query}</p><div class="find-hit"><small>${search.host}</small><b>${search.name}</b><span>${search.meta}</span></div><i class="find-ghost"></i><i class="find-ghost"></i></div>`,
-    `<div class="find-shot" aria-hidden="true"><p class="find-label">${ai.label}</p><p class="find-ask">${ai.ask}</p><p class="find-answer">${ai.answer}</p><span class="find-src">${ai.source}</span></div>`,
-  ];
-  const found = c.found.map((x, n) => `<article class="find">${shots[n]}<div class="find-text"><p class="eyebrow">${x.eyebrow}</p><h3>${x.h}</h3><p>${x.p}</p><ul>${x.chips.map(ch => `<li>${ch}</li>`).join("")}</ul></div></article>`).join("\n        ");
-  // The first answer starts open, so the list reads as questions with answers, not a wall of headings.
-  const questions = faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
+
+  // The work: Prospector large, Tom tall beside Orbit and Blip. Each tile opens the project's story.
+  const pics = {
+    prospector: { im: lang === "pt" ? "map.pt" : "map", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 780px" },
+    tom: { im: "app-m", w: 780, h: 1599, sizes: "(max-width: 860px) 62vw, 330px" },
+    orbit: { im: "mail-reply", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 560px" },
+    blip: { im: lang === "pt" ? "job.pt" : "job", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 560px" },
+  };
+  const works = Object.keys(c.works).map(slug => {
+    const p = projects.find(x => x.slug === slug), d = p[lang], pic = pics[slug];
+    return `<li class="made made--${slug}" style="--tint:${p.tint}"${cursorTo(p)}>
+        <div class="made-text"><h3><a class="stretch" href="${casePath(lang, slug)}">${d.name}</a></h3><p>${c.works[slug]}</p></div>
+        <div class="made-pic"><img src="/assets/work/${slug}/${pic.im}.webp" width="${pic.w}" height="${pic.h}" alt="${esc(`${d.name}: ${d.tagline}`)}" loading="lazy" decoding="async"></div>
+      </li>`;
+  }).join("\n      ");
+  const questions = c.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h4>${q}</h4>${icon("plus")}</summary><p>${a}</p></details>`).join("\n          ");
   // Only the Portuguese home carries the pixel: /pt/contato (the contact chat) is the form our Meta ads send to.
   const ads = lang === "pt";
-  return head({ lang, title: c.title, description, path, altPath, ld, image, imageAlt: `${lead[lang].name}: ${lead[lang].tagline}`, extra: ads ? metaPixel() : "" })
-    + nav(lang, altPath) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
+  return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
+    .replace("<body>", `<body class="home">`)
+    + nav(lang, altPath, { clear: true }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
-  <section class="hero wrap">
-    <h1>${c.h1[0]}<br><span>${c.h1[1]}</span></h1>
-    <p class="sub">${c.sub}</p>
-    <div class="actions-row"><a class="btn" href="${sectionHref(lang, "work")}">${c.ctaWork}</a><a class="btn btn--ghost" href="${sectionHref(lang, "contact")}">${c.ctaTalk}</a></div>
-    <div class="demo-intro"><span class="demo-label"><i></i>${c.demoLabel}</span><p>${c.demoText}</p></div>
-    ${heroDemo(lead, lang)}
+  <section class="city-hero">
+    <div class="city" role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas data-city aria-hidden="true"></canvas></div>
+    <div class="wrap">
+      <h1>${c.h1[0]}<br>${c.h1[1]}</h1>
+      <p class="city-sub">${c.sub}</p>
+      <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a><a class="btn btn--ghost" href="${sectionHref(lang, "build")}">${c.ctaSecond}</a></div>
+    </div>
+    <button class="theme city-switch" type="button" aria-pressed="false" aria-label="${t.darkMode}" hidden><span>${icon("sun")}${c.day}</span><span>${icon("moon")}${c.night}</span></button>
   </section>
-${c.consult ? `
-  <section class="band band--black consult" id="consultoria">
-    <div class="wrap" data-rise=".eyebrow, .h2, .lede, .tile">
-      <p class="eyebrow">${c.consult.eyebrow}</p>
-      <h2 class="h2">${c.consult.title.replace(". ", ".<br>")}</h2>
-      <p class="lede">${c.consult.lede}</p>
-      <div class="tiles tiles--plain">
-        ${c.consult.points.map(([h, p]) => `<article class="tile tile--dark"><h3>${h}</h3><p>${p}</p></article>`).join("\n        ")}
+
+  <section class="band" ${sectionAttrs(lang, "build")}>
+    <div class="wrap floors" data-floors data-rise=".h2, .lede, .building, .floor-panels">
+      <div class="floors-head"><h2 class="h2">${c.floorsTitle}</h2><p class="lede">${c.floorsLede}</p></div>
+      <div class="building">
+        <div class="building-roof" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="building-floors" role="tablist" aria-orientation="vertical" aria-label="${c.floorsLabel}">
+          ${floors.map(f => f.tab).join("\n          ")}
+        </div>
       </div>
-      <p class="section-cta actions-row"><a class="btn" href="${consultoriaPath(lang)}">${c.consult.cta}</a><a class="link" href="${consultoriaPath(lang)}#${consultoriaPage[lang].workId}">${c.consult.more}${icon("arrow")}</a></p>
+      <div class="floor-panels">
+          ${floors.map(f => f.panel).join("\n          ")}
+      </div>
     </div>
   </section>
-` : ""}
-  <section class="band band--gray process" ${sectionAttrs(lang, "process")}>
-    <div class="process-pin">
-      <div class="wrap" data-rise=".h2, .lede">
-        <h2 class="h2">${c.processTitle}</h2>
-        <p class="lede">${c.processLede}</p>
-        <ol class="steps">
+
+  <section class="band band--gray" ${sectionAttrs(lang, "process")}>
+    <div class="wrap" data-rise=".h2, .lede, .rise-step">
+      <div class="head-row"><h2 class="h2">${c.processTitle}</h2><p class="lede">${c.processLede}</p></div>
+      <ol class="rise-steps">
         ${steps}
-        </ol>
-        <p class="section-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${c.processCta}</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" ${sectionAttrs(lang, "work")}>
-    <div class="wrap" data-rise=".h2, .lede, .proj">
-      <h2 class="h2">${c.workTitle}</h2>
-      <p class="lede">${c.workLede}</p>
-      <ul class="projects">
-      ${projectsList}
-      </ul>
-      <p class="section-cta"><a class="link" href="${workPath(lang)}">${t.menu.allWork}${icon("arrow")}</a></p>
-      <div class="cta-line"><p>${c.workCta[0]}</p><a class="btn" href="${sectionHref(lang, "contact")}">${c.workCta[1]}</a></div>
-    </div>
-  </section>
-
-  <section class="band band--black found" ${sectionAttrs(lang, "found")}>
-    <div class="wrap" data-rise=".h2, .lede, .find">
-      <h2 class="h2">${c.foundTitle.replace(". ", ".<br>")}</h2>
-      <p class="lede">${c.foundLede}</p>
-      <div class="finds">
-        ${found}
-      </div>
-      <p class="find-note">${c.foundNote}</p>
-      <p class="section-cta actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.foundCta}</a><a class="link" href="${aiPath(lang)}">${c.foundMore}${icon("arrow")}</a></p>
-    </div>
-  </section>
-
-  <section class="band band--gray warmth">
-    <div class="wrap center" data-rise=".h2, .lede">
-      <h2 class="h2">${c.warmthTitle}</h2>
-      <p class="lede">${c.warmthLede}</p>
-    </div>
-  </section>
-
-  <section class="band band--black" id="story">
-    <div class="wrap" data-rise=".h2, .lede, .timeline li">
-      <h2 class="h2">${c.storyTitle}</h2>
-      <p class="lede">${c.storyLede}</p>
-      <ol class="timeline">
-        ${story}
       </ol>
     </div>
   </section>
 
-  <section class="band" ${sectionAttrs(lang, "about")}>
-    <div class="wrap founder" data-rise=".portrait, .h2, .body">
-      ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${c.sigRole}</span></figcaption></figure>` : ""}
-      <h2 class="h2">${c.aboutTitle.replace(". ", ".<br>")}</h2>
-      <div class="body">${c.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.aboutCta}</a><a class="link" href="${casePath(lang, "adscendo")}">${t.studioStory}${icon("arrow")}</a></p></div>
+  <section class="band" ${sectionAttrs(lang, "work")}>
+    <div class="wrap" data-rise=".h2, .lede, .made, .made-foot">
+      <div class="head-row"><h2 class="h2">${c.workTitle}</h2><p class="lede">${c.workLede}</p></div>
+      <ul class="made-list">
+      ${works}
+      </ul>
+      <p class="made-foot"><a class="link" href="${workPath(lang)}">${t.menu.allWork}${icon("arrow")}</a><span>${c.worksNote}</span></p>
     </div>
   </section>
 
-  <section class="band band--gray" ${sectionAttrs(lang, "build")}>
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">${c.doTitle}</h2>
-      <p class="lede">${c.doLede}</p>
-      <div class="tiles tiles--${c.tiles.length}">
-        ${tiles}
+  <section class="band band--gray" ${sectionAttrs(lang, "about")}>
+    <div class="wrap" data-rise=".portrait, .h2, .who-text p, .who-faq-head, .faq-list details">
+      <div class="who">
+        ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${c.sigRole}</span></figcaption></figure>` : ""}
+        <div class="who-text"><h2 class="h2">${c.aboutTitle}</h2>${c.about.map(p => `<p>${p}</p>`).join("")}</div>
       </div>
-      <p class="section-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${c.buildCta}</a></p>
-    </div>
-  </section>
-
-  <section class="band faq" ${sectionAttrs(lang, "faq")}>
-    <div class="wrap" data-rise=".h2, .lede, .faq-list details">
-      <h2 class="h2">${c.faqTitle}</h2>
-      <p class="lede">${c.faqLede}</p>
-      <div class="faq-list">
-        ${questions}
+      <div class="who-faq" ${sectionAttrs(lang, "faq")}>
+        <div class="who-faq-head"><h3>${c.faqTitle}</h3><p>${c.faqLede}</p><a class="link" href="${sectionHref(lang, "contact")}">${c.faqMore}${icon("arrow")}</a></div>
+        <div class="faq-list">
+          ${questions}
+        </div>
       </div>
     </div>
   </section>
 
   <section class="band contact-light" ${sectionAttrs(lang, "contact")}>
-    <div class="wrap" data-rise=".h2, .lede, .channels, .form">
-      <h2 class="h2">${c.contactTitle.replace(". ", ".<br>")}</h2>
-      <p class="lede">${c.contactLede}</p>
-      <div class="contact">
+    <div class="wrap talk" data-rise=".h2, .lede, .channels, .chat">
+      <div class="talk-text">
+        <h2 class="h2">${c.contactTitle}</h2>
+        <p class="lede">${c.contactLede}</p>
         <div class="channels">
-          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
           <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
+          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
           <a href="${contact.linkedin}" target="_blank" rel="noopener">LinkedIn<span>Jean Menezes</span></a>
           <a href="${contact.instagram}" target="_blank" rel="noopener">Instagram<span>@adscendo.pro</span></a>
           <a href="${contact.google}" target="_blank" rel="noopener">Google<span>${t.googleProfile}</span></a>
         </div>
-      <div class="chat" data-chat><noscript><p class="chat-noscript">${contact.email}</p></noscript></div>
-      <script type="application/json" id="chat-data">${JSON.stringify({ copy: chat[lang], quote, locale: lang === "en" ? "en-US" : "pt-BR" }).replace(/</g, "\\u003c")}</script>
       </div>
+      <div class="chat" data-chat data-ui><noscript><p class="chat-noscript">${contact.email}</p></noscript></div>
+      <script type="application/json" id="chat-data">${JSON.stringify({ copy: chat[lang], quote, locale: lang === "en" ? "en-US" : "pt-BR" }).replace(/</g, "\\u003c")}</script>
     </div>
   </section>
 </main>
+<script src="/assets/city.js" defer></script>
+<script src="/assets/home.js" defer></script>
 <script src="/assets/chat.js" defer></script>
 ` + footer(lang, altPath);
 };
@@ -567,7 +528,7 @@ const casePage = (lang, i) => {
 // The AI optimization page: a new website sold together with GEO. Before/after AI answers, how AI picks a
 // business, why it takes a new site, what's included, prices (from `quote`), questions and a free AI check.
 const aiPageHtml = lang => {
-  const d = aiPage[lang], c = home[lang], t = ui[lang], path = aiPath(lang), altPath = aiPath(other(lang));
+  const d = aiPage[lang], c = webPages[lang], t = ui[lang], path = aiPath(lang), altPath = aiPath(other(lang));
   const description = fill(lang, d.description);
   const image = ogImage(cover(projects[0], lang));
   const org = { "@id": abs("/#org") };
@@ -599,7 +560,7 @@ const aiPageHtml = lang => {
     p: d.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off), chips: [d.included],
   }, " tile--price")).join("\n        ");
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath) + `
+  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath, { offer: true }) + `
 <main id="main">
   <section class="case-head ai-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>
@@ -654,7 +615,7 @@ const aiPageHtml = lang => {
         ${prices}
       </div>
       <p class="find-note">${chat[lang].fine} ${d.honest}</p>
-      <p class="section-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${d.ctaProject}</a></p>
+      <p class="section-cta"><a class="btn" href="${siteContactHref(lang)}">${d.ctaProject}</a></p>
     </div>
   </section>
 
@@ -670,7 +631,7 @@ const aiPageHtml = lang => {
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
       <div><h2 class="h2">${d.ctaTitle}</h2><p class="lede">${d.ctaText}</p></div>
-      <div class="actions-row">${check("btn")}<a class="btn btn--ghost" href="${sectionHref(lang, "contact")}">${t.nav.cta}</a></div>
+      <div class="actions-row">${check("btn")}<a class="btn btn--ghost" href="${siteContactHref(lang)}">${t.nav.cta}</a></div>
     </div>
   </section>
 </main>
@@ -681,7 +642,7 @@ const aiPageHtml = lang => {
 // work (the home's steps), the projects that show it, prices (websites) or how pricing works (apps),
 // questions and a closing call to action. Copy in `servicePages`.
 const servicePageHtml = (lang, key) => {
-  const sp = servicePages[key], d = sp[lang], c = home[lang], t = ui[lang];
+  const sp = servicePages[key], d = sp[lang], c = webPages[lang], t = ui[lang];
   const path = servicePath(lang, key), altPath = servicePath(other(lang), key);
   const description = fill(lang, d.description);
   const hero = projects.find(p => p.slug === sp.hero);
@@ -716,8 +677,8 @@ const servicePageHtml = (lang, key) => {
       </div>
       <p class="find-note">${chat[lang].fine}</p>` : "";
   const questions = faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  const contactHref = sectionHref(lang, "contact");
-  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath) + `
+  const contactHref = siteContactHref(lang);
+  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath, { offer: true }) + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>
@@ -819,8 +780,8 @@ const costPageHtml = lang => {
   const body = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${fill(lang, li)}</li>`).join("")}</ul>` : `<p>${fill(lang, x)}</p>`;
   const tiles = Object.entries(quote).map(([k, q]) => `<article class="tile tile--price"><p class="eyebrow">${chat[lang].tiers[k]}</p><h3>${money(lang, price(q))}</h3><p>${w.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off)}</p><ul>${w.priceChips.map(ch => `<li>${ch}</li>`).join("")}</ul></article>`).join("\n        ");
   const questions = faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  const contactHref = sectionHref(lang, "contact");
-  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath) + `
+  const contactHref = siteContactHref(lang);
+  return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath, { offer: true }) + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow"><a href="${servicePath(lang, "websites")}">${w.name}</a> / ${d.eyebrow}</p>
@@ -967,7 +928,7 @@ const consultoriaPageHtml = lang => {
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
   const navCta = wa ? { href: wa, label: d.ctaNav, attrs: out } : undefined;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1, extra: pixel })
-    + nav(lang, altPath, { cta: navCta, offer: false }) + banner + `
+    + nav(lang, altPath, { cta: navCta }) + banner + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>
@@ -1124,7 +1085,7 @@ const partnerPageHtml = lang => {
   // consulting page's cookie banner; a sent form counts as Lead.
   const pixelOn = d.pixel && META_PIXEL;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt, extra: pixelOn ? metaPixel() : "" })
-    + nav(lang, altPath, { cta, offer: false }) + (pixelOn ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
+    + nav(lang, altPath, { cta }) + (pixelOn ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
   <section class="case-head wrap">
     <p class="eyebrow">${d.eyebrow}</p>
@@ -1271,7 +1232,7 @@ write("vercel.json", JSON.stringify(vercel, null, 2) + "\n");
 
 // Every page with its English name and description, for the sitemap and llms.txt.
 const pages = [
-  { paths: ["/", "/pt"], name: "Home", desc: fill("en", home.en.description) },
+  { paths: ["/", "/pt"], name: "Home", desc: home.en.description },
   ...Object.keys(servicePages).map(key => ({ paths: [servicePath("en", key), servicePath("pt", key)], name: servicePages[key].en.name, desc: fill("en", servicePages[key].en.description) })),
   { paths: [costPath("en"), costPath("pt")], name: costPage.en.name, desc: fill("en", costPage.en.description) },
   { paths: [consultoriaPath("en"), consultoriaPath("pt")], name: consultoriaPage.en.name, desc: consultoriaPage.en.description },
@@ -1308,13 +1269,13 @@ ${[...pairs, [privacyPath("en"), privacyPath("pt")]].flatMap(pair => pair.map(lo
 const en = home.en;
 write("llms.txt", `# Adscendo
 
-> ${fill("en", en.description)}
+> ${en.description}
 
-Adscendo is the web design and development studio of Jean Menezes, founded in October 2026. It builds websites and apps for small and mid-size businesses in the United States, Brazil and elsewhere, in English and Portuguese. English site at ${SITE}/, Portuguese at ${SITE}/pt.
+Adscendo is an AI implementation company founded by Jean Menezes in October 2026. It finds where AI saves time in small and mid-size businesses, builds the automations and AI agents, connects them to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at ${SITE}/, Portuguese at ${SITE}/pt.
 
 ## Services
 
-${[...Object.keys(servicePages).map(k => ({ h: servicePages[k].en.name, url: servicePath("en", k), p: fill("en", servicePages[k].en.description) })), { h: consultoriaPage.en.name, url: consultoriaPath("en"), p: consultoriaPage.en.description }, { h: aiPage.en.name, url: aiPath("en"), p: fill("en", aiPage.en.description) }].map(x => `- [${x.h}](${SITE}${x.url}): ${strip(x.p)}`).join("\n")}
+${[{ h: consultoriaPage.en.name, url: consultoriaPath("en"), p: consultoriaPage.en.description }, ...Object.keys(servicePages).sort((a, b) => /^web|^app/.test(a) - /^web|^app/.test(b)).map(k => ({ h: servicePages[k].en.name, url: servicePath("en", k), p: fill("en", servicePages[k].en.description) })), { h: aiPage.en.name, url: aiPath("en"), p: fill("en", aiPage.en.description) }].map(x => `- [${x.h}](${SITE}${x.url}): ${strip(x.p)}`).join("\n")}
 
 ## Website cost in the US (2026)
 
@@ -1343,7 +1304,7 @@ ${home.pt.faq.map(([q, a]) => `### ${q}\n\n${strip(fill("pt", a))}`).join("\n\n"
 
 ## Contact
 
-- Start a project (chat with a first estimate): ${SITE}${sectionHref("en", "contact")}
+- Start a project (chat, or book a call): ${SITE}${sectionHref("en", "contact")}
 - Email: ${contact.email}
 - WhatsApp: ${contact.whatsappLabel}
 - LinkedIn: ${contact.linkedin}

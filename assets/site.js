@@ -12,8 +12,8 @@ const CONFIG = {
 
 const PT = document.documentElement.lang.startsWith("pt");
 const T = PT
-  ? { wa: "Oi Jean, vi o portfólio da Adscendo e queria conversar sobre um projeto." }
-  : { wa: "Hi Jean, I saw the Adscendo portfolio and I'd like to talk about a project." };
+  ? { wa: "Oi Jean, vi o site da Adscendo e quero entender como implantar IA na minha empresa." }
+  : { wa: "Hi Jean, I saw the Adscendo site and I'd like to talk about implementing AI in my business." };
 
 // Analytics: every way of reaching Jean (WhatsApp, email, LinkedIn, Instagram) counts as a "contact" event
 // (window.track is in <head>: Google Analytics and Vercel Web Analytics).
@@ -40,25 +40,15 @@ document.querySelector(".offer-close")?.addEventListener("click", () => {
   try { localStorage.setItem("offer-spots", "closed"); } catch {}
 });
 
-// Home hero: the Prospector demo is a video (src/record-demo.mjs) over its first frame. It loads only as
-// the frame comes near the screen, in the cut the image picked (wide, or narrow on phones), AV1 where the
-// browser plays it and H.264 elsewhere. It waits for the page to finish loading, so it never competes
-// with it; with reduced motion, Save-Data or a 2G or 3G connection it stays a still.
-const demo = document.querySelector("[data-demo]");
-const conn = navigator.connection;
-if (demo && !matchMedia("(prefers-reduced-motion: reduce)").matches && !conn?.saveData && !/2g|3g/.test(conn?.effectiveType || "")) {
-  const watch = () => new IntersectionObserver(([e], io) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    const video = demo.querySelector("video"), still = demo.querySelector("img");
-    if (!video) return;
-    const base = `/assets/demo/${demo.dataset.demo}-${(still.currentSrc || still.src).includes("narrow") ? "narrow" : "wide"}`;
-    video.innerHTML = `<source src="${base}.webm" type='video/webm; codecs="av01.0.08M.08"'><source src="${base}.mp4" type="video/mp4">`;
-    video.addEventListener("playing", () => demo.classList.add("playing"), { once: true });
-    video.load();
-    video.play().catch(() => {});
-  }, { rootMargin: "200px" }).observe(demo);
-  if (document.readyState === "complete") watch(); else addEventListener("load", watch, { once: true });
+// The home's nav is clear over the city's sky while the page is at the very top.
+const clearNav = document.querySelector(".nav--clear");
+if (clearNav) {
+  const top = () => {
+    clearNav.classList.toggle("nav--clear", scrollY < 8);
+    if (scrollY >= 8) document.body.classList.add("moved"); // the cookie notice waits for this (home.css)
+  };
+  addEventListener("scroll", top, { passive: true });
+  top();
 }
 
 // The nav turns dark over a black band. The switch is instant: with the usual transitions the nav and
@@ -79,11 +69,13 @@ if (nav && darks.length) {
 
 // Light or dark: follows the system until the visitor picks one. Picking the system's own scheme forgets
 // the choice, so the page goes back to following the system.
-// Two switches, same job: the round one in the nav and the labelled one in the phone menu.
+// Several switches, same job: the round one in the nav, the labelled one in the phone menu, and Day/Night
+// over the city on the home. The page changes color slowly (.theme-turn), in step with the city's sky.
 const themeBtns = [...document.querySelectorAll(".theme")];
 if (themeBtns.length) {
   const root = document.documentElement;
   const sys = matchMedia("(prefers-color-scheme: dark)");
+  let turning = 0;
   const isDark = () => (root.dataset.theme || (sys.matches ? "dark" : "light")) === "dark";
   const sync = () => {
     themeBtns.forEach(b => b.setAttribute("aria-pressed", isDark()));
@@ -94,6 +86,9 @@ if (themeBtns.length) {
   themeBtns.forEach(b => { b.hidden = false; b.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
     const follow = next === (sys.matches ? "dark" : "light");
+    root.classList.add("theme-turn");
+    clearTimeout(turning);
+    turning = setTimeout(() => root.classList.remove("theme-turn"), 1300);
     if (follow) delete root.dataset.theme; else root.dataset.theme = next;
     try { follow ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
     sync();
@@ -282,7 +277,7 @@ if (floatCta) {
 // Home sections have clean addresses (/how-we-work, /pt/como-trabalhamos…) that serve the home page.
 // On the home page, links to them scroll there without a reload and the address follows; arriving at
 // one scrolls to its section, and the language switch points at the same section in the other language.
-const sections = new Map([...document.querySelectorAll("section[data-path]")].map(s => [s.dataset.path, s]));
+const sections = new Map([...document.querySelectorAll("main [data-path]")].map(s => [s.dataset.path, s]));
 const langLink = document.querySelector(".nav .lang"), altHome = langLink?.getAttribute("href");
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 // "Get in touch" lands on the project chat itself, centered on screen, not on the contact heading.

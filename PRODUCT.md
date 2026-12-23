@@ -22,6 +22,8 @@ Adscendo is an AI implementation company, led by Jean Menezes (positioning decid
 
 "We implement AI for your business" / "Implantamos IA na sua empresa": find where AI can cut costs and speed up processes, run the implementation, train the team.
 
+Audience: small and mid-size B2B companies. The look is sober: no illustration, no toy metaphors.
+
 Voice (user decision, 2026-12-22): a company, never one person doing freelance AI work. "We" / "nós", never "I" or "a gente" on the home. Strategic first: the effect on the business, then how. Short and plain enough for someone who doesn't work with technology. The founder appears once, in the third person, as the company's record. Never invent a team, clients or results, and never promise a return.
 
 The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds like "acender" (to light up) in Portuguese. So the home opens on a real city, São Paulo, that lights up when the page turns dark.
@@ -40,7 +42,7 @@ The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds 
 - Name: Adscendo (written "Adscendo." with a period in the logotype).
 - Mark: line-drawn cloud logo; must remain the main mark.
 - Taglines in use: "From complexity to forward motion." / "Born in Brazil. Built to operate globally." / "To rise. To move upward. To climb."
-- User-pinned visual constraint: white and black, simple, reminiscent of Apple. One exception since 2026-12-22: the warm light of a lit window, on the home only.
+- User-pinned visual constraint: white and black, simple, reminiscent of Apple. No accent color on the home: color comes only from the city film and the product screens.
 - Voice: direct, professional, honest about being a new studio.
 
 ## Evidence on Hand

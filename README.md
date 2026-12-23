@@ -37,7 +37,7 @@ src/content.mjs                            All copy, EN and PT
 src/build.mjs                              Page templates and generator
 src/serve.mjs                              Local server with the production URL rules
 assets/site.css, assets/site.js            Shared styles and script
-assets/home.css, assets/home.js            The home only: city hero layout, floors, towers, work tiles
+assets/home.css, assets/home.js            The home only: city hero layout, areas and their example screens, method, work tiles
 assets/city.js                             The home hero: plays the city film, which follows light and dark, and blinks its windows at night (no library)
 assets/city/                               The city film: day and night loops, dusk and dawn between them, and a still of day and night (-tall for phones)
 assets/demo/                               Video of the Prospector demo (the old home hero; no page uses it now)

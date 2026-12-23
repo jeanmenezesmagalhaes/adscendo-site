@@ -121,13 +121,12 @@ export const workPage = {
 export const founderPhoto = "/assets/jean.webp";
 
 // The home page: Adscendo implements AI inside companies. Six sections, in this order: the city (hero), where
-// AI helps (`floors`), the method, what we have built with the founder's record, questions, and contact.
+// AI helps (`areas`), the method, what we have built with the founder's record, questions, and contact.
 // The company speaks ("we"), to whoever decides the investment: the effect on the business first, then how.
 // Short and plain enough for someone who doesn't work with technology. No promised results, no invented team
-// or clients; the big names are the founder's record and the page says so. Each floor has a title (the effect),
-// a line, and an example picture (`scene`, drawn in build.mjs) with made-up data, labelled `exampleNote`.
-// The idea that ties it together: Adscendo sounds like "acender", to light up, in Portuguese. The city lights
-// up at night, and the building lights a floor for each area.
+// or clients; the big names are the founder's record and the page says so. Each area has a title (the effect),
+// a line, and an example screen (`demo`, drawn in build.mjs) with made-up data, labelled `exampleNote`. Every
+// screen says where the information came from (`source`) and, when a person decides, what waits for them (`next`).
 export const home = {
   en: {
     title: "AI Implementation for Businesses | Adscendo",
@@ -136,27 +135,27 @@ export const home = {
     sub: "We identify where AI can reduce costs and speed up processes. We handle the implementation and train your team.",
     ctaMain: "Schedule a meeting", ctaNote: "The first meeting is free.",
     cityAlt: "São Paulo, Brazil, seen from above",
-    floorsTitle: "Where can AI help your operations?",
-    floorsLede: "Examples in each area of the business.",
-    floorsLabel: "Areas of the business",
+    areasTitle: "Where can AI help your operations?",
+    areasLabel: "Areas of the business",
     exampleNote: "Example",
-    // Top floor first; the last one starts lit.
-    floors: [
-      { id: "management", name: "Management", scene: "report", h: "Your numbers in one place.", p: "AI combines your spreadsheet data to answer questions about business performance.",
-        x: { ask: "How much did we sell this week?", answer: "$18,400 in 46 sales. Friday was the best day.", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] } },
-      { id: "finance", name: "Finance", scene: "invoice", h: "Discrepancies flagged before payment.", p: "AI matches invoices against purchase orders and flags the differences for approval.",
-        x: { rows: [["Purchase order", "$2,150"], ["Invoice", "$2,510"]], flag: "$360 over the order", state: "Waiting for approval" } },
-      { id: "operations", name: "Operations", scene: "order", h: "Less manual order entry.", p: "AI reads the orders that arrive by email and fills in your system for review.",
-        x: { mail: "Hello, we need 12 boxes of coffee and 6 of tea, delivered on Thursday.", rows: [["Coffee", "12 boxes"], ["Tea", "6 boxes"], ["Delivery", "Thursday"]], state: "Ready for review" } },
-      { id: "sales", name: "Sales", scene: "quote", h: "Less time to send a quote.", p: "AI prepares quotes from your products and prices. The sales team reviews and sends them.",
-        x: { title: "Quote no. 218", rows: [["40 chairs", "$4,800"], ["Delivery", "$180"]], total: ["Total", "$4,980"], state: "Ready for review" } },
-      { id: "service", name: "Customer service", scene: "chat", h: "Shorter waits for the customer.", p: "AI checks your systems and answers questions about orders, timing and delivery.",
-        x: { ask: "Has my order shipped yet?", askAt: "10:47 PM", answer: "Yes. It left today at 2 PM and arrives tomorrow before noon.", answerAt: "10:47 PM" } },
+    // The first one starts open.
+    areas: [
+      { id: "service", name: "Customer service", h: "Shorter waits for the customer.", p: "AI checks your systems and answers questions about orders, timing and delivery.",
+        demo: { kind: "chat", title: "Customer conversation", ask: "Has my order shipped yet?", from: "Customer, 10:47 PM", answer: "Yes. It left today at 2 PM and arrives tomorrow before noon.", by: "AI assistant, 10:47 PM",
+          record: "Order 4821", rows: [["Status", "In transit"], ["Shipped", "Today, 2 PM"], ["Delivery", "Tomorrow, by noon"]], source: "Checked in the order system" } },
+      { id: "sales", name: "Sales", h: "Less time to send a quote.", p: "AI prepares quotes from your products and prices. The sales team reviews and sends them.",
+        demo: { kind: "quote", title: "Quote 218", head: ["Item", "Qty", "Price", "Total"], rows: [["Office chair", "40", "$120", "$4,800"], ["Delivery", "1", "$180", "$180"]], total: ["Total", "$4,980"], source: "Prices from your product list", next: "Waiting for sales review" } },
+      { id: "operations", name: "Operations", h: "Less manual order entry.", p: "AI reads the orders that arrive by email and fills in your system for review.",
+        demo: { kind: "order", title: "New order", subject: "Order for Thursday", from: "Email received at 9:12 AM", mail: "Hello, we need 12 boxes of coffee and 6 of tea, delivered on Thursday.", record: "Order details", rows: [["Coffee", "12 boxes"], ["Tea", "6 boxes"], ["Delivery", "Thursday"]], source: "Filled in from the email", next: "Waiting for review" } },
+      { id: "finance", name: "Finance", h: "Discrepancies flagged before payment.", p: "AI matches invoices against purchase orders and flags the differences for approval.",
+        demo: { kind: "invoice", title: "Invoice check", head: ["", "Order", "Invoice"], rows: [["Quantity", "50", "50"], ["Unit price", "$43.00", "$50.20"], ["Total", "$2,150", "$2,510"]], off: [1], flag: "The invoice is $360 over the order.", source: "Purchase order and invoice", next: "Waiting for review" } },
+      { id: "management", name: "Management", h: "Your numbers in one place.", p: "AI combines your spreadsheet data to answer questions about business performance.",
+        demo: { kind: "report", title: "Sales question", ask: "How much did we sell this week?", answer: "$18,400 in 46 sales. Friday was the best day.", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], values: ["$2.6k", "$2.9k", "$3.1k", "$2.7k", "$4.2k", "$2.9k"], source: "Checked in the store and online sales spreadsheets" } },
     ],
     processTitle: "How we run the implementation.",
     steps: [
       ["Assessment", "We review your operations and find the costs, delays and repetitive work AI can help reduce."],
-      ["Priorities", "We weigh the expected impact against the investment. You receive the proposal and decide where to start."],
+      ["Priorities", "We weigh the expected impact against the investment. <strong>You receive the proposal and decide where to start.</strong>"],
       ["Implementation", "We build the solution, connect it to your systems and train your team."],
       ["Follow-up", "We track how AI is being used in the operation and find what to improve."],
     ],
@@ -167,8 +166,8 @@ export const home = {
       orbit: { area: "Productivity", p: "Organizes email and meetings on the Mac. AI prepares the reply, and a person approves it." },
     },
     worksNote: "Screens with sample data.",
-    founderTitle: "Who leads Adscendo",
-    founder: "<strong>Jean Menezes</strong>, founder, has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser. He also created Sidemed, a health app used in 17 countries.",
+    founderRole: "Founder of Adscendo",
+    founder: "Has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.",
     sigRole: "Founder. Born in Brazil, built to operate globally.",
     // Also the FAQPage data and llms.txt.
     faqTitle: "Before you invest in AI.",
@@ -188,26 +187,26 @@ export const home = {
     sub: "Identificamos onde a IA pode reduzir custos e acelerar processos. Conduzimos a implantação e preparamos sua equipe.",
     ctaMain: "Agendar uma reunião", ctaNote: "A primeira reunião é gratuita.",
     cityAlt: "São Paulo vista do alto",
-    floorsTitle: "Onde a IA ajuda sua operação?",
-    floorsLede: "Exemplos em cada área da empresa.",
-    floorsLabel: "Áreas da empresa",
+    areasTitle: "Onde a IA ajuda sua operação?",
+    areasLabel: "Áreas da empresa",
     exampleNote: "Exemplo",
-    floors: [
-      { id: "gestao", name: "Gestão", scene: "report", h: "Os números da empresa em uma única consulta.", p: "A IA reúne os dados das suas planilhas e responde a perguntas sobre o desempenho da empresa.",
-        x: { ask: "Quanto vendemos nesta semana?", answer: "R$ 18.400 em 46 vendas. Sexta foi o melhor dia.", days: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"] } },
-      { id: "financeiro", name: "Financeiro", scene: "invoice", h: "Divergências identificadas antes do pagamento.", p: "A IA compara notas fiscais com pedidos de compra e sinaliza as diferenças para aprovação.",
-        x: { rows: [["Pedido de compra", "R$ 2.150"], ["Nota fiscal", "R$ 2.510"]], flag: "R$ 360 acima do pedido", state: "Aguardando aprovação" } },
-      { id: "operacao", name: "Operações", scene: "order", h: "Menos trabalho manual no registro de pedidos.", p: "A IA lê os pedidos que chegam por email e preenche o sistema para conferência.",
-        x: { mail: "Bom dia, precisamos de 12 caixas de café e 6 de chá, com entrega na quinta.", rows: [["Café", "12 caixas"], ["Chá", "6 caixas"], ["Entrega", "Quinta"]], state: "Pronto para conferência" } },
-      { id: "vendas", name: "Vendas", scene: "quote", h: "Menos tempo para enviar propostas.", p: "A IA prepara orçamentos com seus produtos e preços. A equipe comercial revisa e envia.",
-        x: { title: "Orçamento nº 218", rows: [["40 cadeiras", "R$ 4.800"], ["Entrega", "R$ 180"]], total: ["Total", "R$ 4.980"], state: "Pronto para revisão" } },
-      { id: "atendimento", name: "Atendimento", scene: "chat", h: "Menos tempo de espera para o cliente.", p: "A IA consulta seus sistemas e responde sobre pedidos, prazos e entregas.",
-        x: { ask: "Meu pedido já saiu?", askAt: "22:47", answer: "Sim. Saiu hoje às 14h e chega amanhã até o meio-dia.", answerAt: "22:47" } },
+    areas: [
+      { id: "atendimento", name: "Atendimento", h: "Menos tempo de espera para o cliente.", p: "A IA consulta seus sistemas e responde sobre pedidos, prazos e entregas.",
+        demo: { kind: "chat", title: "Conversa com cliente", ask: "Meu pedido já saiu?", from: "Cliente, 22:47", answer: "Sim. Saiu hoje às 14h e chega amanhã até o meio-dia.", by: "Assistente de IA, 22:47",
+          record: "Pedido 4821", rows: [["Situação", "Em transporte"], ["Saída", "Hoje, 14h"], ["Entrega", "Amanhã, até 12h"]], source: "Consultado no sistema de pedidos" } },
+      { id: "vendas", name: "Vendas", h: "Menos tempo para enviar propostas.", p: "A IA prepara orçamentos com seus produtos e preços. A equipe comercial revisa e envia.",
+        demo: { kind: "quote", title: "Orçamento 218", head: ["Item", "Qtd.", "Preço", "Total"], rows: [["Cadeira de escritório", "40", "R$ 120", "R$ 4.800"], ["Entrega", "1", "R$ 180", "R$ 180"]], total: ["Total", "R$ 4.980"], source: "Preços da sua tabela de produtos", next: "Aguardando revisão comercial" } },
+      { id: "operacao", name: "Operações", h: "Menos trabalho manual no registro de pedidos.", p: "A IA lê os pedidos que chegam por email e preenche o sistema para conferência.",
+        demo: { kind: "order", title: "Novo pedido", subject: "Pedido para quinta", from: "Email recebido às 9:12", mail: "Bom dia, precisamos de 12 caixas de café e 6 de chá, com entrega na quinta.", record: "Dados do pedido", rows: [["Café", "12 caixas"], ["Chá", "6 caixas"], ["Entrega", "Quinta-feira"]], source: "Preenchido a partir do email", next: "Aguardando conferência" } },
+      { id: "financeiro", name: "Financeiro", h: "Divergências identificadas antes do pagamento.", p: "A IA compara notas fiscais com pedidos de compra e sinaliza as diferenças para aprovação.",
+        demo: { kind: "invoice", title: "Conferência de nota fiscal", head: ["", "Pedido", "Nota"], rows: [["Quantidade", "50", "50"], ["Valor unitário", "R$ 43,00", "R$ 50,20"], ["Total", "R$ 2.150", "R$ 2.510"]], off: [1], flag: "A nota está R$ 360 acima do pedido.", source: "Pedido de compra e nota fiscal", next: "Aguardando revisão" } },
+      { id: "gestao", name: "Gestão", h: "Os números da empresa em uma única consulta.", p: "A IA reúne os dados das suas planilhas e responde a perguntas sobre o desempenho da empresa.",
+        demo: { kind: "report", title: "Consulta de vendas", ask: "Quanto vendemos nesta semana?", answer: "R$ 18.400 em 46 vendas. Sexta foi o melhor dia.", days: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], values: ["2,6 mil", "2,9 mil", "3,1 mil", "2,7 mil", "4,2 mil", "2,9 mil"], source: "Consultado nas planilhas da loja e do online" } },
     ],
     processTitle: "Como conduzimos a implantação.",
     steps: [
       ["Diagnóstico", "Analisamos sua operação e identificamos custos, atrasos e tarefas repetitivas que a IA pode ajudar a reduzir."],
-      ["Prioridades", "Avaliamos o impacto esperado e o investimento. Você recebe a proposta e decide por onde começar."],
+      ["Prioridades", "Avaliamos o impacto esperado e o investimento. <strong>Você recebe a proposta e decide por onde começar.</strong>"],
       ["Implantação", "Desenvolvemos a solução, conectamos aos seus sistemas e treinamos sua equipe."],
       ["Acompanhamento", "Acompanhamos o uso da IA na operação e identificamos o que melhorar."],
     ],
@@ -218,8 +217,8 @@ export const home = {
       orbit: { area: "Produtividade", p: "Organiza emails e compromissos no Mac. A IA prepara a resposta, e uma pessoa aprova." },
     },
     worksNote: "Telas com dados de exemplo.",
-    founderTitle: "Quem lidera a Adscendo",
-    founder: "<strong>Jean Menezes</strong>, fundador, já desenvolveu projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser. Também criou a Sidemed, app de saúde usado em 17 países.",
+    founderRole: "Fundador da Adscendo",
+    founder: "Já desenvolveu projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, app de saúde usado em 17 países.",
     sigRole: "Fundador. Nascido no Brasil, feito para operar no mundo.",
     faqTitle: "Antes de investir em IA.",
     faq: [
@@ -303,7 +302,7 @@ export const chat = {
     // with Jean. Keys here replace the ones above. Links from the website and app pages (?site=1) keep the
     // website quote instead; assets/chat.js decides.
     ia: {
-      title: "AI implementation", status: "Takes less than a minute",
+      title: "AI implementation", status: "",
       greet: "Hello! A few quick questions so we can prepare for your meeting.",
       askBiz: "Thank you, {name}. What does your business do?", bizPh: "e.g. clinic, accounting, store, factory",
       askTeam: "How many people work at the company today?",
@@ -355,7 +354,7 @@ export const chat = {
     subject: "Novo projeto: {name}",
     // The AI conversation (see `en` above).
     ia: {
-      title: "Implantação de IA", status: "Leva menos de um minuto",
+      title: "Implantação de IA", status: "",
       greet: "Olá! Algumas perguntas rápidas para prepararmos a sua reunião.",
       askBiz: "Obrigado, {name}. Qual é o ramo da sua empresa?", bizPh: "Ex.: clínica, contabilidade, loja, indústria",
       askTeam: "Quantas pessoas trabalham na empresa hoje?",

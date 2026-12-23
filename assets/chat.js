@@ -20,7 +20,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   root.innerHTML = `
-    <div class="chat-head"><span class="chat-mark" aria-hidden="true"><svg><use href="#cloud"/></svg></span><div><b>${esc(T.title)}</b><span>${esc(T.status)}</span></div>
+    <div class="chat-head"><span class="chat-mark" aria-hidden="true"><svg><use href="#cloud"/></svg></span><div><b>${esc(T.title)}</b>${T.status ? `<span>${esc(T.status)}</span>` : ""}</div>
       <button type="button" class="chat-restart" hidden>${esc(T.restart)}</button>
       <button type="button" class="chat-close" aria-label="${esc(T.close)}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <div class="chat-log" role="log" aria-live="polite"></div>
@@ -28,6 +28,10 @@
     <input class="chat-keep" tabindex="-1" aria-hidden="true" autocomplete="off">`;
   const log = root.querySelector(".chat-log"), dock = root.querySelector(".chat-input"), restart = root.querySelector(".chat-restart"), close = root.querySelector(".chat-close"), keep = root.querySelector(".chat-keep");
   let a = {}, gen = 0;
+  // The chat starts before it is on screen, so it never arrives empty; it takes the cursor only once someone answers.
+  let touched = false;
+  root.addEventListener("pointerdown", () => { touched = true; }, { passive: true });
+  root.addEventListener("keydown", () => { touched = true; });
 
   const scroll = () => log.scrollTo({ top: log.scrollHeight, behavior: REDUCED ? "auto" : "smooth" });
   const bubble = (html, who = "bot", cls = "") => {
@@ -56,7 +60,7 @@
       <button type="submit" class="chat-send" aria-label="${esc(T.send)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="chat-err" role="alert"></p>${domains ? `<div class="chat-suggest"></div>` : ""}</form>`;
     const form = dock.querySelector("form"), field = form.querySelector("input, textarea"), err = form.querySelector(".chat-err");
-    if (matchMedia("(hover: hover)").matches || root.contains(document.activeElement)) field.focus({ preventScroll: true });
+    if ((touched && matchMedia("(hover: hover)").matches) || root.contains(document.activeElement)) field.focus({ preventScroll: true });
     if (multiline) field.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
     const finish = value => { holdKeyboard(); dock.innerHTML = ""; if (value) bubble(esc(value), "me"); done(value); };
     // Email shortcuts: once something is typed, offer the common providers; a tap completes the address.
@@ -388,5 +392,5 @@
 
   restart.addEventListener("click", () => { dock.innerHTML = ""; run(); });
   // Start when the chat scrolls into view, so the conversation is fresh when someone gets there.
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { threshold: .35 }).observe(root);
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); run(); } }, { rootMargin: "900px 0px" }).observe(root);
 })();

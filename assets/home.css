@@ -1,16 +1,10 @@
 /* The home page only (body.home). Tokens, nav, buttons, chat and footer are in site.css.
-   One accent on this page, and only for one thing: a lit window (--light). */
-.home {
-  --light: light-dark(#ffb52e, #ffc765);
-  --facade: light-dark(#dfe2e8, #1f2024);
-  --window: light-dark(#f6f7f9, #34363c);
-}
+   The city belongs to the hero. Below it the page is neutral: type, space and product screens. */
+/* A step brighter than the rest of the site: small secondary text on the dark theme. */
+.home { --graphite: light-dark(#424245, #b8b8be); }
+.home .nav:not(.nav--clear) ul { color: var(--graphite); }
 .home .wrap { width: min(1240px, 100% - 2 * var(--pad)); }
-.home .head-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 24px; align-items: end; }
-.home .head-row .h2 { grid-column: span 7; }
-.home .head-row .lede { grid-column: 8 / -1; margin: 0; }
 .home h4 { margin: 0; font-weight: 600; }
-@media (max-width: 860px) { .home .head-row .h2, .home .head-row .lede { grid-column: 1 / -1; } }
 
 /* ---------- light and dark, in step with the city ---------- */
 /* Text color fades on the page and on the parts that set their own; everything else inherits it, frame by frame. */
@@ -18,7 +12,7 @@
 .theme-turn { --turn: .45s ease 1.15s; }
 .theme-turn[data-turn="day"] { --turn: .45s ease .55s; }
 .theme-turn .home, .theme-turn .home * { transition: background-color var(--turn) !important; }
-.theme-turn .home, .theme-turn .home :is(.nav, .nav ul, .btn, .lang, .theme, .lede, .say, .floor, .link, .made-foot span, .channels a span, .outro) { transition: background-color var(--turn), color var(--turn) !important; }
+.theme-turn .home, .theme-turn .home :is(.nav, .nav ul, .btn, .lang, .theme, .lede, .say, .link, .area-tabs button, .area-text p, .sample, .sample *, .made-foot span, .channels a span, .outro) { transition: background-color var(--turn), color var(--turn) !important; }
 
 /* ---------- hero: the city ---------- */
 /* The first screen is the city's: the cookie notice comes in with the first scroll. */
@@ -55,7 +49,7 @@
 @media (max-aspect-ratio: 4/5) {
   .city::after { background: linear-gradient(180deg, rgba(240,246,252,.72), rgba(240,246,252,.6) 38%, rgba(240,246,252,0) 62%); }
   .city-hero .wrap { padding-top: 96px; text-align: center; }
-  .city-hero h1 { font-size: clamp(40px, 11.4vw, 88px); }
+  .city-hero h1 { font-size: clamp(32px, 10.8vw, 88px); }
   .city-sub { margin: 18px auto 0; max-width: 32ch; }
   .city-hero .actions-row { justify-content: center; margin-top: 24px; gap: 10px; }
   }
@@ -65,95 +59,96 @@
   .city-hero .actions-row { margin-top: 22px; }
 }
 
-/* ---------- where AI fits: a building, one floor per area ---------- */
-.floors { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 5vw, 64px) clamp(40px, 6vw, 88px); align-items: end; }
-.floors-head { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px 24px; align-items: end; }
-.floors-head .h2 { grid-column: span 7; }
-.floors-head .lede { grid-column: 8 / -1; margin: 0; }
-.building-roof { display: flex; align-items: flex-end; gap: 12%; padding: 0 9%; }
-.building-roof i { display: block; background: var(--facade); }
-.building-roof i:nth-child(1) { width: 26%; height: 34px; }
-.building-roof i:nth-child(2) { width: 6px; height: 84px; margin-left: 18%; }
-.building-roof i:nth-child(3) { width: 14%; height: 20px; }
-.building-floors { display: grid; background: var(--facade); padding: 10px 10px 0; }
-.floor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: center; gap: 16px; width: 100%; min-height: clamp(68px, 6.6vw, 92px); padding: 10px 16px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 500 clamp(19px, 1.8vw, 24px)/1.1 var(--sans); letter-spacing: -0.03em; text-align: left; cursor: pointer; transition: background-color .3s var(--ease); }
-.floor:hover { background: light-dark(#d3d7df, #292b31); }
-.floor[aria-selected="true"] { background: light-dark(#1d1d1f, #42454e); color: #fff; }
-.floor:focus-visible { outline-offset: -4px; border-radius: 0; }
-.floor[aria-selected="true"]:focus-visible { outline-color: #fff; }
-.win { display: grid; gap: clamp(5px, .6vw, 8px); }
-.floor .win { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-.win i { display: block; aspect-ratio: 3 / 5; background: var(--window); transition: background-color .5s ease; }
-.floor[aria-selected="true"] .win i { background: light-dark(#4a4a50, #5b5e68); }
-.floor.on .win i, .floor.on[aria-selected="true"] .win i { background: var(--light); }
-.floor.on .win i:nth-child(1) { transition-delay: .05s; } .floor.on .win i:nth-child(2) { transition-delay: .3s; }
-.floor.on .win i:nth-child(3) { transition-delay: .12s; } .floor.on .win i:nth-child(4) { transition-delay: .42s; }
-.floor.on .win i:nth-child(5) { transition-delay: .2s; } .floor.on .win i:nth-child(6) { transition-delay: .5s; }
-.floor.on .win i:nth-child(7) { transition-delay: .08s; } .floor.on .win i:nth-child(8) { transition-delay: .36s; }
-.floor.on .win i:nth-child(9) { transition-delay: .24s; }
-.floor .win i.blink { background: var(--light); transition-duration: .12s; transition-delay: 0s; }
-.floor.on .win i.blink, .floor.on[aria-selected="true"] .win i.blink { background: light-dark(#c9ab6e, #7c653d); }
-.floor-panels { display: grid; align-self: stretch; align-items: end; }
-.floor-panel + .floor-panel { margin-top: 56px; }
-.floors--live .floor-panel { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; transform: translateY(14px); }
-.floors--live .floor-panel.on { visibility: visible; opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .7s var(--ease); }
-.floor-panel { display: grid; }
-.floor-panel h3 { max-width: 22ch; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spacing: -0.04em; }
-.floor-line { margin-top: 16px; max-width: 46ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.42; letter-spacing: -0.015em; }
-/* The example under the words: a chat, a quote, an order. Its parts arrive one by one, as if AI were doing it now. */
-.scene { position: relative; display: grid; align-content: center; gap: 12px; min-height: clamp(280px, 25vw, 336px); margin: 32px 0 0; padding: 40px clamp(20px, 3vw, 44px) 48px; border-radius: 28px; background: var(--band); font-size: 17px; line-height: 1.4; letter-spacing: -0.01em; }
-.scene figcaption { position: absolute; left: clamp(20px, 3vw, 44px); bottom: 16px; font-size: 14px; color: var(--muted); }
-.say { width: fit-content; max-width: min(34ch, 88%); padding: 12px 18px; border-radius: 22px; background: var(--surface); }
-.say small { display: block; margin-top: 2px; font-size: 13px; opacity: .65; }
-.say--out { justify-self: end; background: light-dark(#1d1d1f, #f5f5f7); color: light-dark(#fff, #1d1d1f); }
-.paper { width: min(400px, 100%); justify-self: end; padding: 18px 22px; border-radius: 18px; background: var(--surface); }
-.scene--quote .paper, .scene--invoice .paper { justify-self: center; }
-.paper b { display: block; margin-bottom: 10px; font-weight: 600; }
-.paper dl { margin: 0; display: grid; gap: 8px; }
-.paper dl div { display: flex; justify-content: space-between; gap: 16px; }
-.paper dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; }
-.paper-total { margin-top: 14px; font-size: 20px; font-weight: 600; }
-.paper-flag { margin-top: 14px; padding: 8px 14px; border-radius: 10px; background: var(--light); color: #1d1d1f; font-weight: 500; }
-.scene-state { width: min(400px, 100%); justify-self: end; display: flex; align-items: center; gap: 10px; padding: 0 22px; font-weight: 500; }
-.scene--quote .scene-state, .scene--invoice .scene-state { justify-self: center; }
-.scene-state::before { content: ""; width: 10px; height: 14px; background: var(--light); }
-.bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 6px; font-size: 13px; text-align: center; color: var(--muted); }
-.bars span { display: grid; grid-template-rows: 84px auto; align-items: end; gap: 6px; }
-.bars i { display: block; background: var(--facade); }
-.bars .top { color: var(--ink); } .bars .top i { background: var(--light); }
-.floors--live .floor-panel.on .scene > :not(figcaption) { animation: arrive .7s var(--ease) both .25s; }
-.floors--live .floor-panel.on .scene > :nth-child(2) { animation-delay: .95s; }
-.floors--live .floor-panel.on .scene > .scene-state { animation-delay: 1.5s; }
-@keyframes arrive { from { opacity: 0; transform: translateY(16px); } }
-@media (max-width: 860px) {
-  .floors { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .floors-head .h2, .floors-head .lede { grid-column: 1 / -1; }
-  .floors .building { order: 1; }
-  .floor-panels { order: 2; align-items: start; }
-  .floor { min-height: 60px; padding: 8px 12px; }
-}
-@media (max-width: 520px) { .scene { padding: 28px 18px 48px; } .scene figcaption { left: 18px; } }
+/* ---------- where AI helps: tabs in a row, the effect beside a working screen ---------- */
+.area-tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(24px, 3vw, 44px); margin-top: clamp(28px, 3vw, 40px); }
+.area-tabs button { min-height: 52px; padding: 0; border: 0; background: none; color: var(--graphite); font: 500 clamp(18px, 1.5vw, 20px)/1 var(--sans); letter-spacing: -0.02em; cursor: pointer; transition: color .2s; }
+.area-tabs span { position: relative; display: inline-grid; text-align: left; padding-bottom: 10px; }
+/* The bold copy holds the width, so picking a tab never moves the others. */
+.area-tabs span::before { content: attr(data-text); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.area-tabs span::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.area-tabs button:hover { color: var(--ink); }
+.area-tabs [aria-selected="true"] { color: var(--ink); font-weight: 600; }
+.area-tabs [aria-selected="true"] span::after { transform: none; }
+.area-tabs button:focus-visible { outline-offset: 4px; border-radius: 4px; }
+.area-panels { display: grid; margin-top: clamp(28px, 3vw, 40px); }
+.area { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.area + .area { margin-top: 56px; }
+.areas--live .area { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; }
+.areas--live .area.on { visibility: visible; opacity: 1; transition: opacity .35s ease; }
+.area h3 { font-size: clamp(28px, 2.75vw, 38px); line-height: 1.08; letter-spacing: -0.04em; }
+.area-text p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
 
-/* ---------- how we implement: a skyline that climbs and lights up ---------- */
-.home .rise-steps { list-style: none; margin: clamp(48px, 6vw, 88px) 0 calc(-1 * clamp(88px, 13vw, 160px)); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: end; }
-.rise-step h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; letter-spacing: -0.035em; }
-.rise-step p { margin-top: 12px; line-height: 1.45; }
-.rise-step .win { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 12px; margin-top: 28px; padding: 24px 22px 32px; background: var(--facade); }
-.rise-step .win i { aspect-ratio: 1 / 1.15; }
-.rise-step .win i.lit { background: var(--light); }
-.head-cta { grid-column: 8 / -1; justify-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.head-cta span { order: -1; }
-@media (max-width: 860px) { .head-cta { grid-column: 1 / -1; justify-self: start; } .head-cta span { order: 0; } }
-@media (max-width: 1000px) { .home .rise-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; row-gap: 56px; } }
-@media (max-width: 560px) {
-  .home .rise-steps { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; row-gap: 48px; }
-  .rise-step .win { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px 8px; margin-top: 20px; padding: 16px; }
+/* The example screens: what came in, what AI did with it, where the data is from and who decides next. */
+.sample { display: grid; grid-template-rows: auto 1fr auto; gap: 20px; align-self: stretch; min-height: clamp(400px, 34vw, 460px); margin: 0; padding: clamp(18px, 2vw, 28px); border-radius: 20px; background: var(--band); font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; }
+.sample figcaption, .sample-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.sample figcaption { max-width: none; margin: 0; padding: 0; color: var(--ink); }
+.sample figcaption b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; }
+.sample figcaption span, .sample-foot span { font-size: 15px; color: var(--graphite); }
+.sample-foot { min-height: 38px; }
+.sample-foot b { padding: 8px 14px; border-radius: 999px; background: var(--surface); font-size: 15px; font-weight: 600; }
+.sample-body { display: grid; gap: 16px; align-content: center; }
+.sample-body--chat { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 24px; }
+.sample-body--order { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.talk-log { display: grid; gap: 12px; }
+.sample .say { width: fit-content; max-width: 88%; padding: 12px 16px; border-radius: 16px 16px 16px 4px; background: var(--surface); }
+.sample .say--ai { justify-self: end; border-radius: 16px 16px 4px 16px; background: var(--ink); color: var(--on-ink); }
+.sample small { display: block; margin-top: 4px; font-size: 13px; color: var(--graphite); }
+.sample .say--ai small { color: inherit; opacity: .72; }
+.sheet-card { padding: 20px 22px; border-radius: 14px; background: var(--surface); }
+.sheet-card > b { display: block; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.sheet-card--mail p { margin-top: 16px; }
+.sheet-card dl { display: grid; gap: 12px; margin: 16px 0 0; }
+.sample-body--order .sheet-card dl { gap: 8px; }
+.sample-body--order .sheet-card dl div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; background: var(--chip); }
+.sheet-card dt { color: var(--graphite); font-size: 15px; }
+.sheet-card dd { margin: 0; font-weight: 500; }
+.sample table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+.sample th, .sample td { padding: 13px 12px; text-align: right; font-weight: 400; }
+.sample thead th { padding-block: 4px 10px; font-size: 14px; color: var(--graphite); }
+.sample td, .sample dd { white-space: nowrap; }
+.sample tr > :first-child { text-align: left; }
+.sample tbody tr:nth-child(odd) > * { background: var(--chip); }
+.sample tr > :first-child { border-radius: 8px 0 0 8px; } .sample tr > :last-child { border-radius: 0 8px 8px 0; }
+.sample tfoot > tr > * { padding-top: 18px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.sample-body--invoice td { font-weight: 500; }
+.sample-body--invoice tr:last-child > * { font-weight: 600; }
+.sample-body--invoice .off td:last-child, .flag { color: var(--error); font-weight: 600; }
+.flag { margin-top: 14px; padding: 0 12px; }
+.bars { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; margin-top: 14px; font-size: 14px; text-align: center; color: var(--graphite); }
+.bars span { display: grid; gap: 6px; }
+.bars i { display: block; border-radius: 4px; background: light-dark(#d9d9de, #48484c); }
+.bars .top { color: var(--ink); font-weight: 600; } .bars .top i { background: var(--ink); }
+@media (max-width: 960px) {
+  .area { grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+  /* One under the other, each example is as tall as what it shows. */
+  .areas--live .area:not(.on) { display: none; }
+  .sample { min-height: 0; gap: 24px; }
 }
+@media (max-width: 560px) {
+  .area-tabs { gap: 0 24px; } .area-tabs button { min-height: 48px; }
+  .sample { padding: 20px 16px 16px; font-size: 15px; }
+  .sample figcaption { padding: 0 4px; } .sample-foot { padding-left: 4px; }
+  .sample-body--chat, .sample-body--order { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .sheet-card { padding: 16px; }
+  .sample-body--chat .sheet-card dl { gap: 6px; } .sample-body--chat .sheet-card dl div { display: flex; justify-content: space-between; gap: 12px; }
+  .sample-body--quote .sheet-card, .sample-body--invoice .sheet-card { padding: 12px 6px; }
+  .sample th, .sample td { padding: 11px 8px; } .flag { padding: 0 8px; }
+  .sample-body--report .sheet-card .bars { gap: 6px; font-size: 12px; }
+}
+
+/* ---------- how we run the implementation: four steps, read in one go ---------- */
+.method { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: 32px clamp(32px, 5vw, 72px); }
+.method .h2 { font-size: clamp(36px, 4.1vw, 56px); }
+.method-steps { grid-area: 1 / 2 / span 2; list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(36px, 3.4vw, 48px); }
+.method-steps h3 { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.1; letter-spacing: -0.035em; }
+.method-steps p { margin-top: 10px; max-width: 54ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.46; letter-spacing: -0.015em; }
+.method-steps strong { font-weight: 600; }
+.method-cta { display: flex; flex-wrap: wrap; align-items: center; align-self: start; gap: 12px 20px; }
+@media (max-width: 860px) { .method { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 40px; } .method-steps { grid-area: auto; } }
 
 /* ---------- AI we have built ---------- */
 .made--prospector { --tint-dark: #1a2130 !important; } .made--tom { --tint-dark: #2f1b22 !important; }
 .made--orbit { --tint-dark: #1e2126 !important; }
-.work-title { max-width: 20ch; }
 .made-list { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
 .made { --tint-dark: color-mix(in oklab, var(--tint, #2c2c2e) 24%, #07070a); position: relative; overflow: hidden; border-radius: 28px; background: light-dark(var(--tint, var(--band)), var(--tint-dark)); display: grid; }
 .made-text { padding: clamp(24px, 3vw, 40px); }
@@ -191,31 +186,37 @@
   .made--tom .made-pic img { width: min(330px, 80%); }
 }
 
-/* ---------- who leads the company: a line of record, not a portrait ---------- */
-.lead { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: center; margin-top: clamp(72px, 8vw, 112px); scroll-margin-top: 120px; }
-.lead img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--band); }
-.lead h3 { font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -0.03em; }
-.lead p { margin-top: 8px; max-width: 72ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.46; letter-spacing: -0.015em; }
-.lead strong { font-weight: 600; }
-@media (max-width: 560px) { .lead { grid-template-columns: minmax(0, 1fr); } .lead img { width: 88px; height: 88px; } }
+/* ---------- who leads the company: the name and the record, on the page's two columns ---------- */
+.lead { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(72px, 8vw, 112px); scroll-margin-top: 120px; }
+.lead img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: var(--band); }
+.lead h3 { font-size: clamp(24px, 2vw, 28px); letter-spacing: -0.035em; line-height: 1.1; }
+.lead-name { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 24px; align-items: center; }
+.lead-name img { grid-row: span 2; }
+.lead-name h3 { align-self: end; } .lead-name p { align-self: start; margin-top: 6px; }
+.lead-record { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.42; letter-spacing: -0.02em; }
+@media (max-width: 860px) { .lead { grid-template-columns: minmax(0, 1fr); } .lead img { width: 80px; height: 80px; } }
 
-/* ---------- questions ---------- */
-.who-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 88px); align-items: start; }
-.who-faq .faq-list { margin-top: 0; max-width: none; }
-.who-faq .faq-list details { background: var(--surface); }
-.who-faq .faq-list details p { color: var(--ink); }
+/* ---------- questions: one field, no boxes ---------- */
+.who-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.who-faq .faq-list { gap: 8px; margin-top: -10px; max-width: none; }
+.who-faq .faq-list details, .who-faq .faq-list details:not([open]):hover { background: none; border-radius: 0; }
+.who-faq .faq-list summary { padding: 16px 0; border-radius: 6px; }
+.who-faq .faq-list summary svg { color: var(--ink); }
+.who-faq .faq-list details p { padding: 0 48px 20px 0; color: var(--ink); }
 @media (max-width: 860px) { .who-faq { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- contact ---------- */
 .talk { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); align-items: center; }
 .talk .channels { margin-top: 40px; }
 @media (max-width: 860px) { .talk { grid-template-columns: minmax(0, 1fr); } .talk .chat { order: 1; } .talk .talk-text { display: contents; } .talk .h2, .talk .lede { order: 0; } .talk .lede { margin-top: -20px; } .talk .channels { order: 2; margin-top: 0; } }
+/* The chat starts short and grows with the conversation. */
+@media (min-width: 861px) { .home .talk { align-items: start; } .home .chat:not(.is-full) { height: auto; min-height: 460px; max-height: clamp(500px, 64vh, 620px); } }
+@media (max-width: 860px) { .home .chat:not(.is-full) { height: 440px; } }
 .contact-light .channels a { background: var(--band); }
 .contact-light .channels a:hover { background: var(--pressed); }
 
 @media (prefers-reduced-motion: reduce) {
   .city-hero .wrap > * { animation: none; }
-  .theme-turn .home, .theme-turn .home *, .win i, .made-pic img, .floors--live .floor-panel.on { transition: none !important; }
-  .floors--live .floor-panel.on .scene > :not(figcaption) { animation: none; }
+  .theme-turn .home, .theme-turn .home *, .area-tabs span::after, .made-pic img, .areas--live .area.on { transition: none !important; }
   .made:hover .made-pic img { transform: none; }
 }

@@ -311,9 +311,9 @@ const homePage = lang => {
         knowsAbout: ["Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "AI agents", "Workflow automation"],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
-        hasOfferCatalog: { "@type": "OfferCatalog", name: c.floorsTitle.replace(/\.$/, ""), itemListElement: [
+        hasOfferCatalog: { "@type": "OfferCatalog", name: c.areasTitle.replace(/\.$/, ""), itemListElement: [
           ...t.menu.services.map(x => service(x.h, x.p, toPath(lang, x.to))),
-          ...c.floors.map(f => service(f.name, `${f.h} ${f.p}`)),
+          ...c.areas.map(f => service(f.name, `${f.h} ${f.p}`)),
         ] },
         sameAs: [contact.google, contact.instagram, contact.linkedin],
       },
@@ -323,39 +323,33 @@ const homePage = lang => {
   };
   const still = mode => `<picture class="city-still city-still--${mode}"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/${mode}-tall.webp" width="608" height="1080"><img src="/assets/city/${mode}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>`;
 
-  // The building: one floor per area, each a tab. A floor lights up when picked and stays lit (home.js).
-  // Without JavaScript every panel shows, one after the other.
-  const windows = n => `<span class="win" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
-  // The example picture of each floor: a small piece of the screen or paper where AI does the work.
-  const rows = list => `<dl>${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
-  const state = x => `<p class="scene-state">${x}</p>`;
-  const sales = [2600, 2900, 3100, 2700, 4200, 2900]; // adds up to the 18,400 in the answer
-  const scenes = {
-    chat: x => `<p class="say say--in">${x.ask}<small>${x.askAt}</small></p><p class="say say--out">${x.answer}<small>${x.answerAt}</small></p>`,
-    quote: x => `<div class="paper"><b>${x.title}</b>${rows(x.rows)}<div class="paper-total">${rows([x.total])}</div></div>${state(x.state)}`,
-    order: x => `<p class="say say--in">${x.mail}</p><div class="paper">${rows(x.rows)}</div>${state(x.state)}`,
-    invoice: x => `<div class="paper">${rows(x.rows)}<p class="paper-flag">${x.flag}</p></div>${state(x.state)}`,
-    report: x => `<p class="say say--in">${x.ask}</p><div class="paper"><b>${x.answer}</b><div class="bars">${sales.map((v, n) => `<span${v === Math.max(...sales) ? ` class="top"` : ""}><i style="height:${Math.round(v / 42)}%"></i>${x.days[n]}</span>`).join("")}</div></div>`,
-  };
-  const floors = c.floors.map((f, n) => {
-    const on = n === c.floors.length - 1; // the ground floor starts lit
-    return {
-      tab: `<button type="button" class="floor${on ? " on" : ""}" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${on}"${on ? "" : ` tabindex="-1"`}><span class="floor-name">${f.name}</span>${windows(9)}</button>`,
-      panel: `<article class="floor-panel${on ? " on" : ""}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
-            <h3>${f.h}</h3>
-            <p class="floor-line">${f.p}</p>
-            <figure class="scene scene--${f.scene}" data-ui>${scenes[f.scene](f.x)}<figcaption>${c.exampleNote}</figcaption></figure>
-          </article>`,
-    };
-  });
+  // One name for the one action, in the bar, the hero, the method, the floating button and the footer.
+  const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
-  // The four steps climb like a skyline: each one taller than the last, with more of its windows lit.
-  const lit = [[2, 2], [4, 8], [6, 22], [8, 48]]; // rows of windows, how many lit
-  const steps = c.steps.map(([h, p], n) => {
-    const [rows, count] = lit[n], total = rows * 6;
-    const cells = Array.from({ length: total }, (_, k) => (k * 7 + 3) % total < count ? `<i class="lit"></i>` : "<i></i>").join("");
-    return `<li class="rise-step"><h3>${h}</h3><p>${p}</p><span class="win" aria-hidden="true">${cells}</span></li>`;
-  }).join("\n        ");
+  // The areas: tabs in a row, and for each one the effect on the business beside an example screen.
+  // Without JavaScript every panel shows, one after the other.
+  const facts = list => `<dl>${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const record = d => `<div class="sheet-card"><b>${d.record}</b>${facts(d.rows)}</div>`;
+  const table = (d, foot = "") => `<table><thead><tr>${d.head.map((x, n) => n || x ? `<th scope="col">${x}</th>` : "<td></td>").join("")}</tr></thead><tbody>${d.rows.map((row, n) => `<tr${d.off?.includes(n) ? ` class="off"` : ""}>${row.map((x, k) => k ? `<td>${x}</td>` : `<th scope="row">${x}</th>`).join("")}</tr>`).join("")}</tbody>${foot}</table>`;
+  const sales = [2600, 2900, 3100, 2700, 4200, 2900]; // adds up to the 18,400 in the answer
+  const screens = {
+    chat: d => `<div class="talk-log"><p class="say">${d.ask}<small>${d.from}</small></p><p class="say say--ai">${d.answer}<small>${d.by}</small></p></div>${record(d)}`,
+    quote: d => `<div class="sheet-card">${table(d, `<tfoot><tr><th scope="row" colspan="3">${d.total[0]}</th><td>${d.total[1]}</td></tr></tfoot>`)}</div>`,
+    order: d => `<div class="sheet-card sheet-card--mail"><b>${d.subject}</b><small>${d.from}</small><p>${d.mail}</p></div>${record(d)}`,
+    invoice: d => `<div class="sheet-card">${table(d)}<p class="flag">${d.flag}</p></div>`,
+    report: d => `<p class="say">${d.ask}</p><div class="sheet-card"><b>${d.answer}</b><div class="bars">${sales.map((v, n) => `<span${v === Math.max(...sales) ? ` class="top"` : ""}>${d.values[n]}<i style="height:${Math.round(v / 42)}px"></i>${d.days[n]}</span>`).join("")}</div></div>`,
+  };
+  const areas = c.areas.map((f, n) => ({
+    tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
+    panel: `<article class="area${n ? "" : " on"}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
+          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p></div>
+          <figure class="sample" data-ui>
+            <figcaption><b>${f.demo.title}</b><span>${c.exampleNote}</span></figcaption>
+            <div class="sample-body sample-body--${f.demo.kind}">${screens[f.demo.kind](f.demo)}</div>
+            <p class="sample-foot"><span>${f.demo.source}</span>${f.demo.next ? `<b>${f.demo.next}</b>` : ""}</p>
+          </figure>
+        </article>`,
+  }));
 
   // The work: Prospector large, as a film of it at work (home.js plays it on screen); Tom and Orbit below.
   const pics = {
@@ -375,7 +369,7 @@ const homePage = lang => {
   const ads = lang === "pt";
   return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
     .replace("<body>", `<body class="home">`)
-    + nav(lang, altPath, { clear: true }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
+    + nav(lang, altPath, { clear: true, cta: meet }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
   <section class="city-hero">
     <div class="city" data-city role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas aria-hidden="true"></canvas></div>
@@ -387,26 +381,24 @@ const homePage = lang => {
   </section>
 
   <section class="band" ${sectionAttrs(lang, "build")}>
-    <div class="wrap floors" data-floors data-rise=".h2, .lede, .building, .floor-panels">
-      <div class="floors-head"><h2 class="h2">${c.floorsTitle}</h2><p class="lede">${c.floorsLede}</p></div>
-      <div class="building">
-        <div class="building-roof" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="building-floors" role="tablist" aria-orientation="vertical" aria-label="${c.floorsLabel}">
-          ${floors.map(f => f.tab).join("\n          ")}
-        </div>
+    <div class="wrap" data-areas data-rise=".h2, .area-tabs, .area-panels">
+      <h2 class="h2">${c.areasTitle}</h2>
+      <div class="area-tabs" role="tablist" aria-label="${c.areasLabel}">
+        ${areas.map(f => f.tab).join("\n        ")}
       </div>
-      <div class="floor-panels">
-          ${floors.map(f => f.panel).join("\n          ")}
+      <div class="area-panels">
+        ${areas.map(f => f.panel).join("\n        ")}
       </div>
     </div>
   </section>
 
   <section class="band band--gray" ${sectionAttrs(lang, "process")}>
-    <div class="wrap" data-rise=".h2, .head-cta, .rise-step">
-      <div class="head-row"><h2 class="h2">${c.processTitle}</h2><p class="head-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a><span>${c.ctaNote}</span></p></div>
-      <ol class="rise-steps">
-        ${steps}
+    <div class="wrap method" data-rise=".h2, .method-cta, .method-steps li">
+      <h2 class="h2">${c.processTitle}</h2>
+      <ol class="method-steps">
+        ${c.steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
       </ol>
+      <p class="method-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a><span>${c.ctaNote}</span></p>
     </div>
   </section>
 
@@ -418,8 +410,8 @@ const homePage = lang => {
       </ul>
       <p class="made-foot"><a class="link" href="${workPath(lang)}">${t.menu.allWork}${icon("arrow")}</a><span>${c.worksNote}</span></p>
       <div class="lead" ${sectionAttrs(lang, "about")}>
-        ${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}
-        <div><h3>${c.founderTitle}</h3><p>${c.founder}</p></div>
+        <div class="lead-name">${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<h3>Jean Menezes</h3><p>${c.founderRole}</p></div>
+        <p class="lead-record">${c.founder}</p>
       </div>
     </div>
   </section>
@@ -441,9 +433,6 @@ const homePage = lang => {
         <div class="channels">
           <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
           <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
-          <a href="${contact.linkedin}" target="_blank" rel="noopener">LinkedIn<span>Jean Menezes</span></a>
-          <a href="${contact.instagram}" target="_blank" rel="noopener">Instagram<span>@adscendo.pro</span></a>
-          <a href="${contact.google}" target="_blank" rel="noopener">Google<span>${t.googleProfile}</span></a>
         </div>
       </div>
       <div class="chat" data-chat data-ui><noscript><p class="chat-noscript">${contact.email}</p></noscript></div>
@@ -454,7 +443,7 @@ const homePage = lang => {
 <script src="/assets/city.js" defer></script>
 <script src="/assets/home.js" defer></script>
 <script src="/assets/chat.js" defer></script>
-` + footer(lang, altPath);
+` + footer(lang, altPath, { cta: meet });
 };
 
 const figure = (fig, p, lang) => {

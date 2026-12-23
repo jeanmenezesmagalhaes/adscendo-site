@@ -229,7 +229,7 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 - **Error Red** (error-red): Functional only. Invalid field border and error status text. It is never decorative.
 
 ### Named Rules
-**The Lit Window Rule (home, 2026-12-22).** The home has one warm color, `--light` (#ffb52e by day, #ffc765 by night), and it means one thing: a light that is on. It fills windows (the floors, the towers), and the one thing to notice in an example picture (the difference on an invoice, the best day, the state mark). Never text, links or ordinary buttons.
+**The Neutral Home Rule (2026-12-22).** The home has no accent color. Color comes only from the city film and from the products' own screens. One exception: the error red marks a real discrepancy in the finance example. Yellow windows, drawn buildings and any flat illustration of the city were tried and rejected by the user as childish for a serious B2B company: don't bring them back.
 
 **The No-Accent Rule.** Adscendo's own chrome has no brand hue. Saturated color (pine green #1f4d3f, terracotta #b5401f, plum #6b3a4e, star gold #e3a008) is allowed only inside illustrated client work, in device frames or mini screens, and each illustrated client brings its own palette. One exception: on hover, each project card on the home page takes a very light tint drawn from that project's own palette (cool slate for Prospector, rosé for Tom, sage for Minha companhia, light blue for Sidemed), all at the same lightness as mist.
 
@@ -374,6 +374,8 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 
 - **City hero.** A full-screen film of São Paulo, photorealistic (user decision: no modeled or boxy city). It follows the page's theme: dark is night, light is day, and switching plays the real dusk or dawn while the page's colors turn (`.theme-turn`). At night a canvas over the film turns windows off and on. A soft veil of daylight behind the headline keeps it readable. No day/night button: only the theme button in the bar. Reduced motion and data saving get the still pictures.
 - **Left-aligned headline in the open sky**, 1240px container; centered on tall screens, where the city sits below it.
-- **Floors.** A building whose five floors are tabs; visited floors stay lit. Each shows the effect on the business, one line, and an example picture (`.scene`: a chat, a quote, an order, an invoice, a report) whose parts arrive one by one.
-- **Towers.** The four steps stand on buildings that get taller, with more windows lit.
+- **Areas.** Five text tabs in a row, a 3px underline under the picked one. Left, the effect on the business and one line; right, an example screen (`.sample`) built like working software: what came in, what AI did, and in the footer where the data is from and what waits for a person. Always labelled "Example". Nothing plays on its own. On phones all five tabs stay visible, wrapped in two rows.
+- **Method.** Editorial, two columns: title and the action on the left, the four steps on the right, all visible. No numbers, cards, connectors or drawings. The only emphasis is the client's decision.
+- **One language per section.** Hero is cinema, areas are product screens, method is type, work is real demos, questions are reading, contact is the conversation.
+- **One action, one name.** "Agendar uma reunião" / "Schedule a meeting" everywhere on the home.
 - **Work tiles.** Each in its project's tint; in dark, a deep tone of the same hue.

@@ -1682,7 +1682,6 @@ export const projects = [
   {
     slug: "tom",
     tint: "#f4e6ea", // card hover tone on the home page: a light rosé of Tom's wine #8e3b4f
-    cursor: ["#8e3b4f", "#ffffff"], // pointer over the work: Tom's one color
     cardDuo: true, // the home card shows the site and the app together
     cta: "seeIt",
     url: "https://falacomotom.com.br/",
@@ -1800,7 +1799,6 @@ export const projects = [
   {
     slug: "minha-companhia",
     tint: "#e5efe8", // card hover tone on the home page
-    cursor: ["#f18eb2", "#0f281f"], // pointer over the work: the site's pink, its dark green on top
     inWork: false, // on the work page, not on the home or the menu (Tom took its place on 2026-11-23)
     cta: "seeIt",
     url: "https://minhacompanhia.com.br/",
@@ -1907,7 +1905,6 @@ export const projects = [
   {
     slug: "sidemed",
     tint: "#e4ebff", // card hover tone on the home page: the light blue band of the new sidemed.com.br
-    cursor: ["#1957ff", "#ffffff"], // pointer over the work: Sidemed blue
     cta: "download",
     ctaUrl: "https://www.sidemed.com.br/app",
     url: "https://www.sidemed.com.br/",

@@ -899,17 +899,19 @@ html.chat-open, html.chat-open body { overflow: hidden; }
 .outro-partner svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
 .outro-partner:hover svg { transform: translateX(2px); }
 
-/* ---------- the article (/ai-studies): one reading column under a wide picture ---------- */
+/* ---------- the article (/ai-studies): the text as wide as the picture ---------- */
 .post { padding: clamp(40px, 8vh, 88px) clamp(20px, 5vw, 48px) clamp(72px, 9vw, 120px); }
-.post-head, .post-text { max-width: 720px; margin-inline: auto; }
-.post-head h1 { font-size: clamp(32px, 9.6vw, 76px); line-height: 1; letter-spacing: -0.05em; }
-.post-head .lede { max-width: 34ch; font-size: clamp(21px, 2.2vw, 26px); }
+.post-head, .post-text { max-width: 1080px; margin-inline: auto; }
+.post-head h1 { font-size: clamp(32px, 9.6vw, 96px); line-height: 1; letter-spacing: -0.05em; }
+.post-head .lede { max-width: none; font-size: clamp(21px, 2.5vw, 30px); }
 .post-by { margin-top: 24px; font-size: 16px; color: var(--muted); }
 .post-cover { display: block; width: 100%; max-width: 1080px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; margin: clamp(36px, 5vw, 56px) auto clamp(40px, 6vw, 72px); border-radius: 20px; }
-.post-text { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.6; letter-spacing: -0.012em; }
-.post-text h2 { margin: 2em 0 .7em; font-size: clamp(27px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.04em; text-wrap: balance; }
+.post-text { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.55; letter-spacing: -0.016em; }
+.post-text h2 { margin: 2em 0 .7em; font-size: clamp(27px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
 .post-text p + p, .post-text ul + p { margin-top: 1.1em; }
 .post-text ul { margin: .8em 0 0; padding-left: 1.2em; display: grid; gap: .4em; }
 .post-text a { color: inherit; text-underline-offset: 3px; }
 .post-text [id] { scroll-margin-top: 110px; }
 @media (max-width: 560px) { .post-cover { aspect-ratio: 4 / 3; } }
+/* The text runs the full width here, so the floating button would cover it; the bar keeps the same action in view. */
+@media (min-width: 821px) { body:has(.post) .float-cta { display: none; } }

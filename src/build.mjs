@@ -85,8 +85,6 @@ const icons = `<svg width="0" height="0" style="position:absolute" aria-hidden="
   <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
   <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
 </svg>`;
-// Over a project the pointer becomes a "View project" disc in the client's own color (assets/cursor.js).
-const cursorTo = (p, kind = "view") => ` data-cursor="${kind}"${p.cursor ? ` data-cursor-color="${p.cursor[0]}" data-cursor-ink="${p.cursor[1]}"` : ""}`;
 const icon = (id, cls = "") => `<svg${cls ? ` class="${cls}"` : ""} aria-hidden="true"><use href="#${id}"/></svg>`;
 
 // `extra`: more markup at the end of <head> (the Meta Pixel).
@@ -121,7 +119,6 @@ ${SITE && !noindex ? `<meta property="og:url" content="${SITE}${path}">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/cursor.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
 <script>${transitions}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
@@ -199,7 +196,7 @@ const footer = (lang, altPath, { cta } = {}) => {
   return `<a class="btn float-cta" href="${c.href}"${c.attrs} hidden>${c.label}</a>
 <footer class="outro">
   <div class="outro-pin">
-    <p class="outro-sign" data-cursor="drag" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></p>
+    <p class="outro-sign" role="img" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></p>
     <div class="outro-meta wrap">
       <div class="outro-top">
       <div class="outro-main">
@@ -226,7 +223,6 @@ const footer = (lang, altPath, { cta } = {}) => {
   </div>
 </footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/cursor.js" defer></script>
 </body>
 </html>
 `;
@@ -266,7 +262,7 @@ const shot = (p, lang, alt, eager) => p.window ? `<div class="mac-window">${imgT
 const projCard = (p, lang, { cta = false } = {}) => {
   const d = p[lang], t = ui[lang];
   const btn = cta && p.cta ? `<a class="btn btn--sm cta" href="${p.ctaUrl || p.url}" target="_blank" rel="noopener">${t[p.cta]}${icon("out")}</a>` : "";
-  return `<li class="proj"${p.tint ? ` style="--tint:${p.tint}"` : ""}${cursorTo(p)}>
+  return `<li class="proj"${p.tint ? ` style="--tint:${p.tint}"` : ""}>
         <div class="text"><p class="eyebrow">${d.kind}</p><h3>${d.name}</h3><p>${d.summary}</p><div class="proj-actions"><a class="link stretch" href="${casePath(lang, p.slug)}">${t.readStory}${icon("arrow")}</a>${btn}</div></div>
         <div class="media">${p.cardDuo ? `<div class="duo duo--card">${shot(p, lang, `${d.name}, site`)}${phone(coverPhone(p, lang), `${d.name}, app`, false, p.phoneBar)}</div>` : shot(p, lang, d.name)}</div>
       </li>`;
@@ -459,7 +455,7 @@ const casePage = (lang, i) => {
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
-      <a class="next" href="${casePath(lang, next.slug)}"${cursorTo(next, "next")}>
+      <a class="next" href="${casePath(lang, next.slug)}">
         <p class="eyebrow">${t.next}</p>
         <h2>${next[lang].name}${icon("arrow")}</h2>
         <p>${next[lang].summary}</p>
@@ -1019,7 +1015,7 @@ const workPageHtml = lang => {
     const sizes = phonePic ? "(max-width: 720px) 30vw, 16vw" : big ? "(max-width: 720px) 90vw, 66vw" : "(max-width: 720px) 45vw, 28vw";
     const srcset = existsSync(join(ROOT, small)) ? ` srcset="${small} ${w}w, ${im.src} ${im.w}w" sizes="${sizes}"` : "";
     const pic = `<img src="${im.src}"${srcset} width="${im.w}" height="${im.h}" alt=""${n === 0 ? ` fetchpriority="high"` : ` loading="lazy"`} decoding="async">`;
-    return `<li class="wt wt--${x.size}${phonePic ? " wt--phone" : ""}${p.window ? " wt--window" : ""}"${p.tint ? ` style="--tint:${p.tint}"` : ""}${cursorTo(p)}>
+    return `<li class="wt wt--${x.size}${phonePic ? " wt--phone" : ""}${p.window ? " wt--window" : ""}"${p.tint ? ` style="--tint:${p.tint}"` : ""}>
         <a href="${casePath(lang, p.slug)}"><h2>${p[lang].name}</h2><p>${x[lang]}</p><span class="wt-pic">${pic}</span></a>
       </li>`;
   }).join("\n      ");

@@ -387,4 +387,8 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 
 ## The article
 
-`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. One column of 720px, a wide picture under the title, text at 18 to 20px, short paragraphs, headings of up to two lines, sources linked inside the sentences. No figures as large type, no bars: those belong to the home.
+`.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. Title, text and picture share one width, 1080px (user decision, 2026-12-23: a narrow column makes the text look longer), with text at 18 to 24px, short paragraphs, headings of up to two lines, sources linked inside the sentences. No figures as large type, no bars: those belong to the home.
+
+## Pointer
+
+The system cursor everywhere (user decision, 2026-12-23). No custom cursor.

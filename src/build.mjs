@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { studies } from "./studies.mjs";
-import { contact, ui, home, moved, webPages, projects, founderPhoto, chat, quote, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides, agentPrices } from "./content.mjs";
+import { contact, ui, home, moved, webPages, projects, founderPhoto, booking, quote, quoteText, sections, privacy, aiPage, servicePages, consultoriaPage, workPage, costPage, partnerPage, aiGuides, agentPrices } from "./content.mjs";
 // Public origin, e.g. "https://adscendo.pro". When set, pages get canonical, hreflang, og:url and
 // og:image, and the build also writes sitemap.xml (robots.txt and llms.txt are written either way).
 const SITE = "https://adscendo.pro";
@@ -33,7 +33,7 @@ const sectionPath = (lang, id) => `${base(lang)}/${sections[id][lang]}`;
 // What links use: the section as an anchor on the home page (/#contact, /pt#contato), so crawlers see one
 // home page instead of a copy of it at every section address. site.js scrolls there and shows sectionPath.
 const sectionHref = (lang, id) => `${base(lang) || "/"}#${id}`;
-// The contact chat with the website quote instead of the AI conversation, for the website and app pages.
+// The website and app pages link to the same booking form; ?site=1 only tells Jean where the person came from.
 const siteContactHref = lang => `${base(lang) || "/"}?site=1#contact`;
 const privacyPath = lang => `${base(lang)}/${privacy[lang].slug}`;
 const aiPath = lang => `${base(lang)}/${aiPage[lang].slug}`;
@@ -63,7 +63,7 @@ const ogImage = im => {
   return existsSync(join(ROOT, jpg)) ? { src: jpg, w: 1200, h: Math.round(1200 * im.h / im.w) } : im;
 };
 // Prices in copy: {new}, {newRegular}, {newOff} and the same for redo and complex, from `quote`. Same format
-// as the chat (assets/chat.js): US dollars in both languages. A no-break space keeps "US$" with its number.
+// everywhere: US dollars in both languages. A no-break space keeps "US$" with its number.
 const money = (lang, n) => (lang === "pt" ? "US$ " : "$") + n.toLocaleString(lang === "en" ? "en-US" : "pt-BR");
 const price = q => Math.round(q.regular * (100 - q.off) / 100);
 const fill = (lang, s) => s.replace(/\{(\w+?)(Regular|Off)?\}/g, (m, tier, kind) => {
@@ -230,7 +230,7 @@ const founderStub = () => ({ "@type": "Person", "@id": abs("/#jean"), name: "Jea
 const GITHUB = "https://github.com/jeanmenezesmagalhaes";
 // The website prices as offers: the launch price, with the regular price beside it.
 const priceOffers = (lang, path) => Object.entries(quote).map(([k, q]) => ({
-  "@type": "Offer", name: chat[lang].tiers[k], url: abs(path), price: price(q), priceCurrency: "USD", availability: "https://schema.org/InStock",
+  "@type": "Offer", name: quoteText[lang].tiers[k], url: abs(path), price: price(q), priceCurrency: "USD", availability: "https://schema.org/InStock",
   priceSpecification: [
     { "@type": "UnitPriceSpecification", price: price(q), priceCurrency: "USD", priceType: "https://schema.org/SalePrice" },
     { "@type": "UnitPriceSpecification", price: q.regular, priceCurrency: "USD", priceType: "https://schema.org/ListPrice" },
@@ -257,11 +257,11 @@ const duo = (p, lang, eager) => {
 };
 
 // The Meta Pixel, for the pages that receive Meta ads traffic: the Portuguese AI consulting page and the
-// Portuguese home (where /pt/contato lands, with the contact chat). It waits for consent (LGPD): nothing
+// Portuguese home (where /pt/contato lands, with the booking form). It waits for consent (LGPD): nothing
 // loads from Meta until the visitor taps "Aceitar" on the cookie banner, and the choice is remembered in
 // localStorage. Without JavaScript nothing loads at all. Events: PageView; Contact on a tap on any wa.me
-// link; Lead when the chat sends its summary or books a call (window.track's generate_lead and book_call,
-// fired by assets/chat.js), plus Schedule for a booked call. Goes in <head> after window.track is defined.
+// link; Lead when the booking form books a meeting or sends a name and email (window.track's generate_lead and book_call,
+// fired by assets/book.js), plus Schedule for a booked call. Goes in <head> after window.track is defined.
 const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=document.documentElement,c,t=window.track;function load(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init","${META_PIXEL}");fbq("track","PageView")}window.track=function(n,p){t&&t(n,p);if(!window.fbq)return;if(n==="generate_lead"||n==="book_call"||n==="partner_signup")fbq("track","Lead");if(n==="book_call")fbq("track","Schedule")};try{c=localStorage.getItem(K)}catch(e){}if(c==="granted")load();else if(c!=="denied")d.classList.add("cc-ask");document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-consent]");if(a){var v=a.dataset.consent;try{localStorage.setItem(K,v)}catch(x){}d.classList.remove("cc-ask");if(v==="granted")load();return}if(window.fbq&&e.target.closest&&e.target.closest('a[href*="wa.me/"]'))fbq("track","Contact")},true)})()</script>
 ` : "";
 // The cookie banner that goes with the pixel, right after the nav. Copy in content.mjs (consultoriaPage.pt.cookies).
@@ -280,6 +280,20 @@ const gain = (st, lang) => `<div class="gain" data-gain>
           </div>`).join("")}
         </div>
       </div>`;
+
+// The booking form (assets/book.js fills in the days and times). The empty shapes hold its height until they arrive.
+const bookForm = lang => {
+  const b = booking[lang];
+  return `<form class="book is-loading" data-book novalidate>
+        <fieldset class="book-when"><legend>${b.day}</legend><div class="book-days">${"<i></i>".repeat(5)}</div></fieldset>
+        <fieldset class="book-when"><legend>${b.time}</legend><div class="book-times"></div></fieldset>
+        <label>${b.name}<input name="name" type="text" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" required></label>
+        <label>${b.email}<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" enterkeyhint="done" required></label>
+        <p class="book-status" role="status"></p>
+        <button class="btn" type="submit">${b.confirm}</button>
+        <script type="application/json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>
+      </form>`;
+};
 
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
@@ -337,7 +351,7 @@ const homePage = lang => {
           <p class="twice-say" aria-hidden="true" data-start="${f.start}" data-one="${k.screen} ${k.per} ${f.unit}" data-many="${k.screens} ${k.per} ${f.unit}" data-steps="${esc(JSON.stringify(f.states.map(x => x.say)))}" data-end="${f.end}">${f.end}</p>
           <p class="sr">${k.today}: ${f.screens.length} ${k.screens} ${k.per} ${f.unit}. ${k.agent}: ${f.p}</p>
         </div>`;
-  // Only the Portuguese home carries the pixel: /pt/contato (the contact chat) is the form our Meta ads send to.
+  // Only the Portuguese home carries the pixel: /pt/contato (the booking form) is where our Meta ads land.
   const ads = lang === "pt";
   const st = studies[lang], sh = st.home;
   return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
@@ -365,7 +379,7 @@ const homePage = lang => {
   </section>
 
   <section class="band contact-light" ${sectionAttrs(lang, "contact")}>
-    <div class="wrap talk" data-rise=".h2, .lede, .channels, .lead, .chat">
+    <div class="wrap talk">
       <div class="talk-text">
         <h2 class="h2">${c.contactTitle}</h2>
         <p class="lede">${c.contactLede}</p>
@@ -375,14 +389,13 @@ const homePage = lang => {
         </div>
         <div class="lead" ${sectionAttrs(lang, "about")}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${c.founderRole.replace(/^F/, "f")}.</b> ${c.founder}</p></div>
       </div>
-      <div class="chat" data-chat data-ui><noscript><p class="chat-noscript">${contact.email}</p></noscript></div>
-      <script type="application/json" id="chat-data">${JSON.stringify({ copy: chat[lang], quote, locale: lang === "en" ? "en-US" : "pt-BR" }).replace(/</g, "\\u003c")}</script>
+      ${bookForm(lang)}
     </div>
   </section>
 </main>
 <script src="/assets/city.js" defer></script>
 <script src="/assets/home.js" defer></script>
-<script src="/assets/chat.js" defer></script>
+<script src="/assets/book.js" defer></script>
 ` + footer(lang, altPath, { cta: meet });
 };
 
@@ -476,7 +489,7 @@ const aiPageHtml = lang => {
   const check = cls => `<a class="${cls}" data-wa data-wa-text="${esc(d.waText)}" href="mailto:${contact.email}?subject=${encodeURIComponent(d.ctaCheck)}">${d.ctaCheck}</a>`;
   const card = (x, cls = "") => `<article class="tile${cls}">${x.eyebrow ? `<p class="eyebrow">${x.eyebrow}</p>` : ""}<h3>${x.h}</h3><p>${x.p}</p>${x.chips ? `<ul>${x.chips.map(ch => `<li>${ch}</li>`).join("")}</ul>` : ""}</article>`;
   const prices = Object.entries(quote).map(([k, q]) => card({
-    eyebrow: chat[lang].tiers[k], h: money(lang, price(q)),
+    eyebrow: quoteText[lang].tiers[k], h: money(lang, price(q)),
     p: d.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off), chips: [d.included],
   }, " tile--price")).join("\n        ");
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
@@ -534,7 +547,7 @@ const aiPageHtml = lang => {
       <div class="tiles">
         ${prices}
       </div>
-      <p class="find-note">${chat[lang].fine} ${d.honest}</p>
+      <p class="find-note">${quoteText[lang].fine} ${d.honest}</p>
       <p class="section-cta"><a class="btn" href="${siteContactHref(lang)}">${d.ctaProject}</a></p>
     </div>
   </section>
@@ -591,11 +604,11 @@ const servicePageHtml = (lang, key) => {
   const steps = c.steps.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n          ");
   const prices = sp.prices ? `<div class="tiles">
         ${Object.entries(quote).map(([k, q]) => card({
-          eyebrow: chat[lang].tiers[k], h: money(lang, price(q)),
+          eyebrow: quoteText[lang].tiers[k], h: money(lang, price(q)),
           p: d.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off), chips: d.priceChips,
         }, " tile--price")).join("\n        ")}
       </div>
-      <p class="find-note">${chat[lang].fine}</p>` : "";
+      <p class="find-note">${quoteText[lang].fine}</p>` : "";
   const questions = faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
   const contactHref = siteContactHref(lang);
   return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath, { offer: true }) + `
@@ -698,7 +711,7 @@ const costPageHtml = lang => {
     ],
   };
   const body = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${fill(lang, li)}</li>`).join("")}</ul>` : `<p>${fill(lang, x)}</p>`;
-  const tiles = Object.entries(quote).map(([k, q]) => `<article class="tile tile--price"><p class="eyebrow">${chat[lang].tiers[k]}</p><h3>${money(lang, price(q))}</h3><p>${w.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off)}</p><ul>${w.priceChips.map(ch => `<li>${ch}</li>`).join("")}</ul></article>`).join("\n        ");
+  const tiles = Object.entries(quote).map(([k, q]) => `<article class="tile tile--price"><p class="eyebrow">${quoteText[lang].tiers[k]}</p><h3>${money(lang, price(q))}</h3><p>${w.regular.replace("{price}", money(lang, q.regular)).replace("{off}", q.off)}</p><ul>${w.priceChips.map(ch => `<li>${ch}</li>`).join("")}</ul></article>`).join("\n        ");
   const questions = faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
   const contactHref = siteContactHref(lang);
   return head({ lang, title: d.title, description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath, { offer: true }) + `
@@ -724,7 +737,7 @@ const costPageHtml = lang => {
       <div class="tiles">
         ${tiles}
       </div>
-      <p class="find-note">${chat[lang].fine}</p>
+      <p class="find-note">${quoteText[lang].fine}</p>
       <p class="section-cta"><a class="btn" href="${contactHref}">${d.ctaMain}</a></p>
     </div>
   </section>
@@ -888,7 +901,7 @@ const studiesPageHtml = lang => {
 
 // The AI consulting landing page: problem, what the consulting does, how it works, real projects, who runs
 // it, questions and a closing call to action. With `waText` (Portuguese, for Meta ads) every main button
-// opens WhatsApp; without it (English) they go to the contact chat, plus email. Only `pixel: true` loads
+// opens WhatsApp; without it (English) they go to the booking form, plus email. Only `pixel: true` loads
 // the Meta Pixel and its cookie banner.
 const consultoriaPageHtml = lang => {
   const d = consultoriaPage[lang], t = ui[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
@@ -911,9 +924,9 @@ const consultoriaPageHtml = lang => {
       ] },
     ],
   };
-  // Every WhatsApp button carries the same message, so the chat shows where the visitor came from. The
+  // Every WhatsApp button carries the same message, so the conversation shows where the visitor came from. The
   // href works without JavaScript; the Meta Pixel counts a tap on any wa.me link as Contact. Without
-  // `waText` the main button is the site's contact chat, and the nav and footer keep their usual buttons.
+  // `waText` the main button is the site's booking form, and the nav and footer keep their usual buttons.
   const wa = d.waText && waHref(d.waText), out = ` target="_blank" rel="noopener"`;
   const waAd = d.waAdText ? ` data-wa-ad="${esc(d.waAdText)}"` : "";
   const main = wa ? { href: wa, label: d.ctaWa, attrs: out } : { href: sectionHref(lang, "contact"), label: d.ctaMain, attrs: "" };
@@ -1285,12 +1298,12 @@ ${costPage.en.sections[0].p[1].map(x => `- ${strip(fill("en", x))}`).join("\n")}
 
 ## Website prices (USD)
 
-${Object.entries(quote).map(([k, q]) => `- ${chat.en.tiers[k]}: ${money("en", q.regular)}, or ${money("en", price(q))} with the ${q.off}% launch discount`).join("\n")}
-- ${chat.en.fine}
+${Object.entries(quote).map(([k, q]) => `- ${quoteText.en.tiers[k]}: ${money("en", q.regular)}, or ${money("en", price(q))} with the ${q.off}% launch discount`).join("\n")}
+- ${quoteText.en.fine}
 
 ## Contact
 
-- Start a project (chat, or book a call): ${SITE}${sectionHref("en", "contact")}
+- Book a meeting: ${SITE}${sectionHref("en", "contact")}
 - Email: ${contact.email}
 - WhatsApp: ${contact.whatsappLabel}
 - LinkedIn: ${contact.linkedin}

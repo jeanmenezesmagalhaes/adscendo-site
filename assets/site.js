@@ -1,9 +1,9 @@
 const CONFIG = {
-  // Where the contact chat sends its summary: api/lead.mjs, which emails it through Resend (needs
-  // RESEND_API_KEY on Vercel). Empty = WhatsApp/email buttons.
+  // Where the booking form (book.js) sends its summary: api/lead.mjs, which emails it through Resend (needs
+  // RESEND_API_KEY on Vercel).
   formEndpoint: "/api/lead",
-  // Free times on Jean's Google Calendar, and where the chat books a call: api/meeting.mjs (needs the
-  // GOOGLE_* variables on Vercel). Empty, or no free times, = the chat doesn't offer a call.
+  // Free times on Jean's Google Calendar, and where the form books a meeting: api/meeting.mjs (needs the
+  // GOOGLE_* variables on Vercel). No free times = the form asks only for a name and an email.
   meetingEndpoint: "/api/meeting",
   // WhatsApp number in international format, digits only, e.g. "5511999999999". Empty = hidden.
   whatsapp: "5551993271160",
@@ -220,8 +220,7 @@ if (/[?&](fbclid|utm_\w+)=/.test(location.search)) document.querySelectorAll("[d
 });
 
 // Footer: once it comes into view the wordmark grows on its own to span the screen and the rest fades
-// in (CSS transitions on .in). A little scroll into it is enough: when scrolling down stops with the
-// footer partly on screen, the page glides the rest of the way so the whole footer shows.
+// in (CSS transitions on .in). The page never scrolls by itself: it did, and on phones that fought the keyboard.
 const outro = document.querySelector(".outro");
 if (outro) {
   const sign = outro.querySelector(".outro-sign");
@@ -235,20 +234,6 @@ if (outro) {
     new IntersectionObserver(([e], io) => {
       if (e.isIntersecting) { outro.classList.add("in"); io.disconnect(); }
     }, { threshold: .2 }).observe(outro);
-    let lastY = scrollY, down = false, rest = 0, glided = false;
-    addEventListener("scroll", () => {
-      down = scrollY > lastY;
-      lastY = scrollY;
-      const top = outro.getBoundingClientRect().top;
-      if (top > innerHeight) glided = false;
-      clearTimeout(rest);
-      rest = setTimeout(() => {
-        const t = outro.getBoundingClientRect().top;
-        if (!down || glided || t <= 1 || t > innerHeight * .8) return;
-        glided = true;
-        scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
-      }, 140);
-    }, { passive: true });
   }
 }
 
@@ -285,27 +270,31 @@ if (floatCta) {
 const sections = new Map([...document.querySelectorAll("main [data-path]")].map(s => [s.dataset.path, s]));
 const langLink = document.querySelector(".outro .lang"), altHome = langLink?.getAttribute("href");
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
-// "Get in touch" lands on the project chat itself, centered on screen, not on the contact heading.
+// "Schedule a meeting" lands on the section's own title, with the form right under it.
 const goTo = (path, behavior) => {
-  const s = sections.get(path), chatBox = s?.querySelector("[data-chat]");
+  const s = sections.get(path);
   if (langLink) langLink.href = s ? s.dataset.alt : altHome;
-  if (chatBox) chatBox.scrollIntoView({ behavior, block: "center" });
-  else if (s) s.scrollIntoView({ behavior });
+  if (s) (s.querySelector(".talk") || s).scrollIntoView({ behavior, block: "start" });
   else scrollTo({ top: 0, behavior });
+};
+// Arriving at a section: straight there, and once more when everything has loaded, unless the visitor already moved.
+const arrive = path => {
+  let moved = false;
+  goTo(path, "instant");
+  for (const ev of ["touchstart", "wheel", "keydown", "pointerdown"]) addEventListener(ev, () => { moved = true; }, { once: true, passive: true });
+  addEventListener("load", () => setTimeout(() => moved || goTo(path, "instant"), 50), { once: true });
 };
 const here = path => path.replace(/\/$/, "") || "/";
 // This page's own path, also when the home page is showing at a section's address.
 const page = () => sections.has(location.pathname) ? here(new URL(document.querySelector(".brand").href).pathname) : here(location.pathname);
 if (sections.has(location.pathname)) {
-  goTo(location.pathname, "instant");
-  addEventListener("load", () => setTimeout(() => goTo(location.pathname, "instant"), 50), { once: true });
+  arrive(location.pathname);
 } else if (location.hash) {
   // Links such as /#contact (every link to a section is written this way): same section, clean address.
   const s = document.getElementById(location.hash.slice(1));
   if (s?.dataset.path) {
     history.replaceState(null, "", s.dataset.path);
-    goTo(s.dataset.path, "instant");
-    addEventListener("load", () => setTimeout(() => goTo(s.dataset.path, "instant"), 50), { once: true });
+    arrive(s.dataset.path);
   }
 }
 // Back and Forward between sections scroll to the section of the address shown.

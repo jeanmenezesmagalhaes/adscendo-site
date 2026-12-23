@@ -163,7 +163,7 @@ export const home = {
       ["Who owns the agent?", "Your company does. The code, the accounts and the phone number stay in your name."],
     ],
     contactTitle: "Schedule a meeting.",
-    contactLede: "Tell us where your team loses time. The first meeting is free.",
+    contactLede: "15 minutes by video, free of charge.",
   },
   pt: {
     title: "Agência de Implementação de IA para Empresas | Adscendo",
@@ -200,7 +200,7 @@ export const home = {
       ["De quem é o agente?", "Da sua empresa. O código, as contas e o número de telefone ficam no seu nome."],
     ],
     contactTitle: "Agende uma reunião.",
-    contactLede: "Conte onde sua equipe perde tempo. A primeira reunião é gratuita.",
+    contactLede: "15 minutos por vídeo, sem custo.",
   },
 };
 
@@ -228,119 +228,50 @@ export const webPages = {
   },
 };
 
-// The contact chat: a short scripted conversation (no AI) that ends with a first estimate and a message
-// ready to send on WhatsApp or by email. Prices in US dollars: regular price and launch discount (%).
+// The websites' prices, in US dollars: regular price and launch discount (%), with their names and the note under them.
 export const quote = {
   new: { regular: 800, off: 50 },      // no website yet: built from scratch
   redo: { regular: 1200, off: 30 },    // has a website, no integrations: we already have most of the content
   complex: { regular: 2000, off: 5 },  // has a website that connects to other tools
 };
-export const chat = {
+export const quoteText = {
   en: {
-    title: "Project chat", status: "Takes less than a minute",
-    greet: "Hi! Let's see what we can build for you.",
-    askName: "What's your name?", namePh: "Your name",
-    askSite: "Nice to meet you, {name}. Do you already have a website?",
-    yes: "Yes", no: "No", notSure: "Not sure", skip: "Skip",
-    askLink: "Great. What's the address?", linkPh: "yourbusiness.com",
-    askTools: "Does it connect to other tools, like online booking, payments or a CRM?",
-    estimate: "Here's a first estimate. It's only a starting point: we look at your project more carefully before giving you a final price.",
     tiers: { new: "A new website, from scratch", redo: "A new version of your website", complex: "A new website, with your integrations" },
-    off: "{p}% off", launch: "launch discount",
     fine: "Estimate only. Final price after a closer look at your project.",
-    maybeMore: "If it connects to other tools, it starts at {price}.",
-    askEmail: "What's your email? We'll send the details there.", emailPh: "you@yourbusiness.com", emailDomains: ["gmail.com", "icloud.com", "outlook.com"],
-    askPhone: "And a WhatsApp number, if you'd rather chat there?", phonePh: "+1 555 123 4567",
-    askMore: "Anything else we should know? A goal, a deadline, an idea.", morePh: "Optional",
-    askMeet: "Want to talk this week? Grab 15 minutes on a video call with Jean.", meetYes: "Pick a time", meetNo: "Not now",
-    pickDay: "Which day works for you?", pickTime: "And what time?", otherDay: "Another day", today: "Today", tomorrow: "Tomorrow",
-    booked: "Booked for {when}. The invite with the Google Meet link is on its way to {email}.",
-    bookedBye: "See you then! If anything changes, reply to the invite or message us on WhatsApp.",
-    already: "You already have a call with us on {when}. See you then!",
-    taken: "Someone just took that time. Here's what's still open.",
-    bookFailed: "We couldn't book it right now. We'll email you a few times instead.",
-    meetTitle: "Adscendo + {name}", subjectMeet: "Call booked: {name}",
-    ready: "All set, {name}. Hit send and you'll hear from us within 6 hours.",
-    sent: "Sent! Thanks, {name}. You'll hear from us within 6 hours.",
-    sending: "Sending…",
-    hurry: "In a hurry? Skip the wait and message us on WhatsApp.",
-    failed: "That didn't go through. Message us on WhatsApp and we'll take it from there.",
-    failedMail: "That didn't go through. Send it by email and we'll take it from there.",
-    sendWa: "Message us on WhatsApp", sendEmail: "Send by email", restart: "Start over", close: "Close chat", send: "Send",
-    bad: { name: "Just your name, please.", link: "That address doesn't look right.", email: "That email doesn't look right.", phone: "Use digits, with the country code." },
-    labels: { name: "Name", site: "Website", tools: "Integrations", estimate: "Estimate", email: "Email", phone: "WhatsApp", notes: "Notes", meeting: "Call", none: "None yet" },
-    subject: "New project: {name}",
-    // The AI conversation, the default on the home page: no price, it asks about the business and books a call
-    // with Jean. Keys here replace the ones above. Links from the website and app pages (?site=1) keep the
-    // website quote instead; assets/chat.js decides.
-    ia: {
-      title: "AI agents", status: "",
-      greet: "Hello! A few quick questions so we can prepare for your meeting.",
-      askBiz: "Thank you, {name}. What does your business do?", bizPh: "e.g. clinic, accounting, store, factory",
-      askTeam: "How many people work at the company today?",
-      team: [["1", "Just me"], ["2-10", "2 to 10"], ["11-50", "11 to 50"], ["50+", "More than 50"]],
-      askPain: "Which role or process would you like an agent to take over?", painPh: "Tell me in a sentence or two",
-      askEmail: "What's your email? We'll send the confirmation there.",
-      askPhone: "And your WhatsApp, in case we need to reach you before the meeting?",
-      askMeet: "Would you like to schedule the first meeting now? It's free, by video.",
-      ready: "All set, {name}. Hit send and we'll reply within 6 hours.",
-      sent: "Sent. Thank you, {name}. We'll reply within 6 hours.",
-      meetTitle: "AI: Adscendo + {name}", subjectMeet: "AI, call booked: {name}",
-      labels: { biz: "Business", team: "Team", pain: "Where it gets stuck", source: "Source" },
-      subject: "AI lead (site): {name}", subjectAds: "AI lead (ad): {name}",
-    },
   },
   pt: {
-    title: "Conversa sobre o projeto", status: "Leva menos de um minuto",
-    greet: "Oi! Vamos ver o que podemos construir para você.",
-    askName: "Qual é o seu nome?", namePh: "Seu nome",
-    askSite: "Prazer, {name}. Você já tem um site?",
-    yes: "Sim", no: "Não", notSure: "Não sei", skip: "Pular",
-    askLink: "Ótimo. Qual é o endereço?", linkPh: "seunegocio.com.br",
-    askTools: "Ele se conecta com outras ferramentas, como agendamento online, pagamentos ou um CRM?",
-    estimate: "Aqui vai uma primeira estimativa. É só um ponto de partida: avaliamos seu projeto com mais calma antes de passar o valor final.",
     tiers: { new: "Um site novo, do zero", redo: "Uma nova versão do seu site", complex: "Um site novo, com as suas integrações" },
-    off: "{p}% de desconto", launch: "lançamento",
     fine: "Apenas uma estimativa. O valor final sai depois de avaliarmos seu projeto com calma.",
-    maybeMore: "Se ele se conectar com outras ferramentas, começa em {price}.",
-    askEmail: "Qual é o seu email? Mandamos os detalhes por lá.", emailPh: "voce@seunegocio.com.br", emailDomains: ["gmail.com", "hotmail.com", "outlook.com"],
-    askPhone: "E um WhatsApp, se preferir conversar por lá?", phonePh: "+55 11 91234-5678",
-    askMore: "Mais alguma coisa que devemos saber? Um objetivo, um prazo, uma ideia.", morePh: "Opcional",
-    askMeet: "Quer conversar ainda esta semana? Marque 15 minutos por vídeo com o Jean.", meetYes: "Escolher horário", meetNo: "Agora não",
-    pickDay: "Qual dia fica melhor para você?", pickTime: "E qual horário?", otherDay: "Outro dia", today: "Hoje", tomorrow: "Amanhã",
-    booked: "Marcado para {when}. O convite com o link do Google Meet está a caminho de {email}.",
-    bookedBye: "Até lá! Se algo mudar, é só responder o convite ou chamar a gente no WhatsApp.",
-    already: "Você já tem uma conversa marcada para {when}. Até lá!",
-    taken: "Esse horário acabou de ser ocupado. Veja o que ainda está livre.",
-    bookFailed: "Não foi possível agendar agora. Enviaremos alguns horários por email.",
-    meetTitle: "Adscendo + {name}", subjectMeet: "Chamada marcada: {name}",
-    ready: "Tudo certo, {name}. Clique em enviar e você recebe uma resposta em até 6 horas.",
-    sent: "Enviado! Obrigado, {name}. Você recebe uma resposta em até 6 horas.",
-    sending: "Enviando…",
-    hurry: "Com pressa? Pule a espera e fale com a gente no WhatsApp.",
-    failed: "Não deu certo. Mande uma mensagem no WhatsApp e a gente segue por lá.",
-    failedMail: "Não deu certo. Envie por email e a gente segue por lá.",
-    sendWa: "Falar no WhatsApp", sendEmail: "Enviar por email", restart: "Recomeçar", close: "Fechar chat", send: "Enviar",
-    bad: { name: "Só o seu nome, por favor.", link: "Esse endereço não parece certo.", email: "Esse email não parece certo.", phone: "Use números, com o código do país." },
-    labels: { name: "Nome", site: "Site", tools: "Integrações", estimate: "Estimativa", email: "Email", phone: "WhatsApp", notes: "Observações", meeting: "Chamada", none: "Ainda não tem" },
-    subject: "Novo projeto: {name}",
-    // The AI conversation (see `en` above).
-    ia: {
-      title: "Agentes de IA", status: "",
-      greet: "Olá! Algumas perguntas rápidas para prepararmos a sua reunião.",
-      askBiz: "Obrigado, {name}. Qual é o ramo da sua empresa?", bizPh: "Ex.: clínica, contabilidade, loja, indústria",
-      askTeam: "Quantas pessoas trabalham na empresa hoje?",
-      team: [["1", "Só eu"], ["2-10", "2 a 10"], ["11-50", "11 a 50"], ["50+", "Mais de 50"]],
-      askPain: "Qual função ou processo você quer passar para um agente?", painPh: "Conte em uma ou duas frases",
-      askEmail: "Qual é o seu email? Enviamos a confirmação por lá.",
-      askPhone: "E o seu WhatsApp, caso precisemos falar antes da reunião?",
-      askMeet: "Quer agendar agora a primeira reunião? É gratuita e por vídeo.",
-      ready: "Tudo certo, {name}. Clique em enviar e respondemos em até 6 horas.",
-      sent: "Enviado. Obrigado, {name}. Respondemos em até 6 horas.",
-      meetTitle: "Consultoria de IA: Adscendo + {name}", subjectMeet: "IA, chamada marcada: {name}",
-      labels: { biz: "Ramo", team: "Equipe", pain: "Onde trava", source: "Origem" },
-      subject: "Lead IA (site): {name}", subjectAds: "Lead IA (anúncio): {name}",
-    },
+  },
+};
+// Booking a meeting, on the home page (assets/book.js): a day, a time, a name, an email. Nothing else is asked,
+// so it takes a few seconds (user decision, 2026-12-23: it replaced a chat with seven questions).
+export const booking = {
+  en: {
+    locale: "en-US", day: "Day", time: "Time", name: "Your name", email: "Your email",
+    confirm: "Confirm meeting", confirmAt: "Confirm {when}", send: "Send", sending: "One moment…",
+    badTime: "Pick a time.", badName: "Enter your name.", badEmail: "Check your email.",
+    taken: "Someone just took that time. Pick another one.",
+    noTimes: "Leave your name and email. We'll reply with times within 6 hours.",
+    booked: "Meeting booked.", bookedText: "{when}. The invite with the Google Meet link is on its way to {email}.",
+    exists: "You already have a meeting with us.",
+    sent: "Got it.", sentText: "We'll write to {email} within 6 hours to set the time.",
+    failed: "That didn't go through. Message us on WhatsApp.",
+    title: "Adscendo + {name}", subject: "Meeting booked: {name}", subjectOpen: "Wants a meeting: {name}",
+    labels: { name: "Name", email: "Email", meeting: "Meeting", wanted: "Time wanted (not booked)", source: "Source", siteSource: "Website pages" },
+  },
+  pt: {
+    locale: "pt-BR", day: "Dia", time: "Horário", name: "Seu nome", email: "Seu email",
+    confirm: "Confirmar reunião", confirmAt: "Confirmar {when}", send: "Enviar", sending: "Um momento…",
+    badTime: "Escolha um horário.", badName: "Digite seu nome.", badEmail: "Confira seu email.",
+    taken: "Esse horário acabou de ser ocupado. Escolha outro.",
+    noTimes: "Deixe seu nome e email. Respondemos com os horários em até 6 horas.",
+    booked: "Reunião marcada.", bookedText: "{when}. O convite com o link do Google Meet está a caminho de {email}.",
+    exists: "Você já tem uma reunião conosco.",
+    sent: "Recebemos.", sentText: "Escrevemos para {email} em até 6 horas para combinar o horário.",
+    failed: "Não deu certo. Fale conosco pelo WhatsApp.",
+    title: "Adscendo + {name}", subject: "Reunião marcada: {name}", subjectOpen: "Quer uma reunião: {name}",
+    labels: { name: "Nome", email: "Email", meeting: "Reunião", wanted: "Horário escolhido (não marcado)", source: "Origem", siteSource: "Páginas de sites" },
   },
 };
 
@@ -1101,7 +1032,7 @@ export const costPage = {
       ["Do I pay once or every month?", "For our websites, once: one price for the whole project. The domain and hosting are separate yearly costs, usually small. Ask us and we'll tell you what they would be for your site."],
     ],
     ctaTitle: "Get your own estimate.",
-    ctaText: "Tell us about your business. In less than a minute you get a first estimate, and we reply within 6 hours.",
+    ctaText: "Pick a time. In 15 minutes by video we look at your business and tell you what the site would cost.",
   },
   pt: {
     slug: "quanto-custa-um-site",
@@ -1182,7 +1113,7 @@ export const costPage = {
       ["Eu pago uma vez ou todo mês?", "Pelos nossos sites, uma vez: um preço para o projeto inteiro. Domínio e hospedagem são custos anuais à parte, normalmente pequenos. Pergunte e a gente diz quanto seriam para o seu site."],
     ],
     ctaTitle: "Receba a sua estimativa.",
-    ctaText: "Conte sobre seu negócio. Em menos de um minuto você recebe uma primeira estimativa, e a gente responde em até 6 horas.",
+    ctaText: "Escolha um horário. Em 15 minutos por vídeo, vemos seu negócio e dizemos quanto o site custaria.",
   },
 };
 
@@ -1235,7 +1166,7 @@ export const servicePages = {
         "He answers your messages, designs your site and builds it. We work remotely from Brazil, in English or Portuguese, and reply within 6 hours.",
       ],
       ctaTitle: "Let's build yours.",
-      ctaText: "Tell us about your business. In less than a minute you get a first estimate, and we reply within 6 hours.",
+      ctaText: "Pick a time. In 15 minutes by video we look at your business and tell you what the site would cost.",
     },
     pt: {
       slug: "sites",
@@ -1280,7 +1211,7 @@ export const servicePages = {
         "É ele quem responde suas mensagens, desenha e constrói o seu site. Trabalhamos de forma remota, do Brasil, em português ou inglês, e respondemos em até 6 horas.",
       ],
       ctaTitle: "Vamos construir o seu.",
-      ctaText: "Conte sobre seu negócio. Em menos de um minuto você recebe uma primeira estimativa, e a gente responde em até 6 horas.",
+      ctaText: "Escolha um horário. Em 15 minutos por vídeo, vemos seu negócio e dizemos quanto o site custaria.",
     },
   },
   apps: {
@@ -1487,20 +1418,20 @@ export const partnerPage = {
 // screen that lets the contact chat book calls on Jean's calendar). Keep it true to what the site does.
 export const privacy = {
   en: {
-    slug: "privacy", title: "Privacy policy", updated: "Last updated December 22, 2026",
+    slug: "privacy", title: "Privacy policy", updated: "Last updated December 23, 2026",
     lede: "What this site collects, why, and what you can ask us to do with it.",
     sections: [
       { h: "Who we are", p: ["Adscendo is the AI implementation company of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "What we collect", p: [
-        "Only what you choose to tell us in the project chat: your name, what your business does, how many people work in it and where the work gets stuck (or, when you ask about a website, whether you have one and its address), your email, and, if you give them, a WhatsApp number and notes. Nothing leaves the page until you send the chat or book a call.",
-        "If you book a call, we also keep the time you picked.",
-        "To learn which pages people read and how they found us, we count visits with <b>Google Analytics</b> and <b>Vercel Web Analytics</b>: pages viewed, how you arrived (a search, a link, a post), your approximate country and city, and your kind of device. We also count when someone starts the chat, sends it, books a call or taps WhatsApp or email, never what was typed. Apart from the ad landing pages described below, we use no advertising cookies.",
+        "Only what you type when you book a meeting: your name and your email. Nothing leaves the page until you confirm.",
+        "We also keep the time you picked.",
+        "To learn which pages people read and how they found us, we count visits with <b>Google Analytics</b> and <b>Vercel Web Analytics</b>: pages viewed, how you arrived (a search, a link, a post), your approximate country and city, and your kind of device. We also count when someone starts booking, books a meeting or taps WhatsApp or email, never what was typed. Apart from the ad landing pages described below, we use no advertising cookies.",
       ] },
       { h: "How we use it", p: [
         "To reply to you about your project, and to hold the call you booked. We don't sell your data, share what you write with advertisers, or add you to a mailing list.",
       ] },
       { h: "Who handles it for us", p: [
-        "<b>Resend</b> delivers the chat's summary to our inbox. <b>Google Calendar</b> holds the call you book: the event goes on Jean's calendar with you as a guest, and Google emails you the invite with a Google Meet link. <b>Vercel</b> hosts the site and keeps short-lived technical logs. If you message us on WhatsApp, that conversation follows WhatsApp's own terms.",
+        "<b>Resend</b> delivers your name, email and chosen time to our inbox. <b>Google Calendar</b> holds the call you book: the event goes on Jean's calendar with you as a guest, and Google emails you the invite with a Google Meet link. <b>Vercel</b> hosts the site and keeps short-lived technical logs. If you message us on WhatsApp, that conversation follows WhatsApp's own terms.",
         "Fonts and pictures come from our own site, so no other service sees your visit because of them.",
       ] },
       { h: "Google user data", p: [
@@ -1509,7 +1440,7 @@ export const privacy = {
       { h: "On your device", p: [
         "The site remembers two small preferences in your browser: light or dark mode, and whether you closed the offer banner. They stay on your device and are never sent to us.",
         "Google Analytics sets cookies (named <code>_ga</code>) to tell a returning visit from a new one; outside Europe they last up to 14 months, and in the European Economic Area, the UK and Switzerland they are not set at all. Vercel Web Analytics uses no cookies. To opt out of Google Analytics on every site, use Google's <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">opt-out add-on</a>.",
-        "Pages that receive visits from our ads on Facebook and Instagram (for now, our Portuguese AI consulting page, the Portuguese home page, where the contact chat is, and the Portuguese partner program page) also load the <b>Meta Pixel</b>, so we can see how many people arrive from an ad and how many then tap WhatsApp, send the chat, book a call or sign up as a partner (only that it happened, never what was typed). It sets cookies (such as <code>_fbp</code>, which lasts up to 90 days) and sends Meta the page you visited, your browser and your IP address, which Meta may link to your Facebook or Instagram account under the <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Meta Privacy Policy</a>. You can change which ads you see in your Meta account's ad preferences. It loads only after you tap <b>Aceitar</b> (Accept) on the cookie notice; if you decline, nothing is sent to Meta. To change your choice, clear this site's data in your browser. No other page of the site loads it.",
+        "Pages that receive visits from our ads on Facebook and Instagram (for now, our Portuguese AI consulting page, the Portuguese home page, where meetings are booked, and the Portuguese partner program page) also load the <b>Meta Pixel</b>, so we can see how many people arrive from an ad and how many then tap WhatsApp, book a meeting or sign up as a partner (only that it happened, never what was typed). It sets cookies (such as <code>_fbp</code>, which lasts up to 90 days) and sends Meta the page you visited, your browser and your IP address, which Meta may link to your Facebook or Instagram account under the <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Meta Privacy Policy</a>. You can change which ads you see in your Meta account's ad preferences. It loads only after you tap <b>Aceitar</b> (Accept) on the cookie notice; if you decline, nothing is sent to Meta. To change your choice, clear this site's data in your browser. No other page of the site loads it.",
       ] },
       { h: "How long we keep it", p: [
         "As long as we're talking about your project, and after that only as long as the law requires for work we did together. You can ask us to delete it at any time.",
@@ -1521,20 +1452,20 @@ export const privacy = {
     ],
   },
   pt: {
-    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 22 de dezembro de 2026",
+    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 23 de dezembro de 2026",
     lede: "O que este site coleta, por quê, e o que você pode pedir que a gente faça com isso.",
     sections: [
       { h: "Quem somos", p: ["A Adscendo é a empresa de implantação de IA de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "O que coletamos", p: [
-        "Só o que você escolhe contar na conversa sobre o projeto: seu nome, o que sua empresa faz, quantas pessoas trabalham nela e onde o trabalho trava (ou, quando o assunto é um site, se você tem um e o endereço dele), seu email e, se quiser, um WhatsApp e observações. Nada sai da página até você enviar a conversa ou marcar uma chamada.",
-        "Se você marcar uma chamada, guardamos também o horário escolhido.",
-        "Para saber quais páginas as pessoas leem e como nos encontraram, contamos as visitas com o <b>Google Analytics</b> e o <b>Vercel Web Analytics</b>: páginas vistas, como você chegou (uma busca, um link, um post), país e cidade aproximados e o tipo de aparelho. Também contamos quando alguém começa a conversa, envia, marca uma chamada ou toca no WhatsApp ou no email, nunca o que foi digitado. Fora das páginas de anúncio descritas abaixo, não usamos cookies de publicidade.",
+        "Só o que você digita ao agendar uma reunião: seu nome e seu email. Nada sai da página até você confirmar.",
+        "Guardamos também o horário escolhido.",
+        "Para saber quais páginas as pessoas leem e como nos encontraram, contamos as visitas com o <b>Google Analytics</b> e o <b>Vercel Web Analytics</b>: páginas vistas, como você chegou (uma busca, um link, um post), país e cidade aproximados e o tipo de aparelho. Também contamos quando alguém começa a agendar, marca uma reunião ou toca no WhatsApp ou no email, nunca o que foi digitado. Fora das páginas de anúncio descritas abaixo, não usamos cookies de publicidade.",
       ] },
       { h: "Como usamos", p: [
         "Para responder sobre o seu projeto e para fazer a chamada que você marcou. Não vendemos seus dados, não compartilhamos o que você escreve com anunciantes e não colocamos você em lista de email.",
       ] },
       { h: "Quem cuida disso com a gente", p: [
-        "A <b>Resend</b> entrega o resumo da conversa no nosso email. O <b>Google Agenda</b> guarda a chamada que você marca: o evento vai para a agenda do Jean com você como convidado, e o Google te manda o convite com o link do Google Meet. A <b>Vercel</b> hospeda o site e guarda registros técnicos por pouco tempo. Se você falar com a gente no WhatsApp, essa conversa segue os termos do próprio WhatsApp.",
+        "A <b>Resend</b> entrega seu nome, email e horário escolhido no nosso email. O <b>Google Agenda</b> guarda a chamada que você marca: o evento vai para a agenda do Jean com você como convidado, e o Google te manda o convite com o link do Google Meet. A <b>Vercel</b> hospeda o site e guarda registros técnicos por pouco tempo. Se você falar com a gente no WhatsApp, essa conversa segue os termos do próprio WhatsApp.",
         "As fontes e as imagens vêm do nosso próprio site, então nenhum outro serviço fica sabendo da sua visita por causa delas.",
       ] },
       { h: "Dados de usuário do Google", p: [
@@ -1543,7 +1474,7 @@ export const privacy = {
       { h: "No seu aparelho", p: [
         "O site lembra duas pequenas preferências no seu navegador: modo claro ou escuro, e se você fechou a faixa de oferta. Elas ficam no seu aparelho e nunca são enviadas para a gente.",
         "O Google Analytics grava cookies (chamados <code>_ga</code>) para distinguir uma visita de volta de uma nova; fora da Europa eles duram até 14 meses, e no Espaço Econômico Europeu, no Reino Unido e na Suíça nem são gravados. O Vercel Web Analytics não usa cookies. Para não ser contado pelo Google Analytics em nenhum site, use o <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">complemento de desativação</a> do Google.",
-        "As páginas que recebem visitas dos nossos anúncios no Facebook e no Instagram (por enquanto, a de <a href=\"/pt/consultoria-ia\">consultoria de IA</a>, a página inicial em português, onde fica a conversa de contato, e a do <a href=\"/pt/parceiros\">programa de parceiros</a>) também carregam o <b>Pixel da Meta</b>, para sabermos quantas pessoas chegaram por um anúncio e quantas tocaram no WhatsApp, enviaram a conversa, marcaram uma chamada ou se cadastraram como parceiros (só que aconteceu, nunca o que foi digitado). Ele grava cookies (como o <code>_fbp</code>, que dura até 90 dias) e envia à Meta a página visitada, o seu navegador e o seu endereço IP, que a Meta pode associar à sua conta do Facebook ou do Instagram, conforme a <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Política de Privacidade da Meta</a>. Você pode mudar os anúncios que vê nas preferências de anúncios da sua conta Meta. O pixel só é carregado depois que você toca em <b>Aceitar</b> no aviso de cookies; se você recusar, nada é enviado à Meta. Para mudar a escolha, limpe os dados do site no seu navegador. Nenhuma outra página do site carrega o pixel.",
+        "As páginas que recebem visitas dos nossos anúncios no Facebook e no Instagram (por enquanto, a de <a href=\"/pt/consultoria-ia\">consultoria de IA</a>, a página inicial em português, onde as reuniões são agendadas, e a do <a href=\"/pt/parceiros\">programa de parceiros</a>) também carregam o <b>Pixel da Meta</b>, para sabermos quantas pessoas chegaram por um anúncio e quantas tocaram no WhatsApp, marcaram uma reunião ou se cadastraram como parceiros (só que aconteceu, nunca o que foi digitado). Ele grava cookies (como o <code>_fbp</code>, que dura até 90 dias) e envia à Meta a página visitada, o seu navegador e o seu endereço IP, que a Meta pode associar à sua conta do Facebook ou do Instagram, conforme a <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Política de Privacidade da Meta</a>. Você pode mudar os anúncios que vê nas preferências de anúncios da sua conta Meta. O pixel só é carregado depois que você toca em <b>Aceitar</b> no aviso de cookies; se você recusar, nada é enviado à Meta. Para mudar a escolha, limpe os dados do site no seu navegador. Nenhuma outra página do site carrega o pixel.",
       ] },
       { h: "Por quanto tempo guardamos", p: [
         "Enquanto estivermos conversando sobre o seu projeto e, depois disso, só pelo tempo que a lei exigir para trabalhos que fizemos juntos. Você pode pedir a exclusão a qualquer momento.",

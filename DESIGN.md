@@ -250,6 +250,8 @@ The page follows the system's light or dark setting until the visitor picks one 
 
 **One size per role (user decision, 2026-12-23).** Titles, subtitles and text were all large and about 25 sizes were in use. The scale now lives in `assets/site.css` as tokens and this list wins over any size named elsewhere in this file: title 32-64px (`--t-title`), section 26-40px (`--t-section`), block 20-24px (`--t-block`), lede 18-20px (`--t-lede`), text 17px (`--t-body`), menu, captions and labels 14px (`--t-small`), the one big number 44-88px (`--t-figure`). Buttons and form fields are 16px. Never set a new size; pick a role.
 
+**Phone rhythm (user decision, 2026-12-23).** One side margin, 20px, on every page and in the menu. 56px above and below a section, 24-28px from its title to its content, 6-8px between buttons of the same group. The footer is as tall as its content. The booking form, title to button, fits one iPhone screen above Safari's bar. The page never scrolls by itself, and nothing floats over the form (the cookie notice waits).
+
 **One page width.** 1080px on every page, home included, and the menu keeps the same place, links and button on all of them. Article and case study: 840px for title, picture and text together, so text is as wide as the picture.
 
 

@@ -128,7 +128,12 @@
   }
 
   // The times load as the form comes near. While it is on screen the cookie notice stays out of its way (site.css).
+  // It starts only once every deferred script has run: site.js, which holds CONFIG, comes after this file, and on a
+  // slow connection the form can be on screen before it arrives.
   let asked = false;
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !asked) { asked = true; load(); } }, { rootMargin: "1200px 0px" }).observe(form);
-  new IntersectionObserver(([e]) => document.body.classList.toggle("booking", e.isIntersecting)).observe(form);
+  const watch = () => {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !asked) { asked = true; load(); } }, { rootMargin: "1200px 0px" }).observe(form);
+    new IntersectionObserver(([e]) => document.body.classList.toggle("booking", e.isIntersecting)).observe(form);
+  };
+  if (typeof CONFIG === "undefined") document.addEventListener("DOMContentLoaded", watch, { once: true }); else watch();
 })();

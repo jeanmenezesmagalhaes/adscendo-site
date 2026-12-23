@@ -122,12 +122,9 @@ export const workPage = {
 // Optional founder photo, e.g. "/assets/jean.webp". Empty = the cloud mark.
 export const founderPhoto = "/assets/jean.webp";
 
-// The home page: Adscendo sells custom AI agents and implements them inside companies. Six sections, in this order: the city (hero), where
-// agents work (`areas`), the method, what we have built with the founder's record, questions, and contact.
-// The company speaks ("we"), to whoever decides the investment. Concrete before abstract: every claim shows the
-// message that arrives, the system it goes to and who approves; a line a competitor could sign gets rewritten.
-// Nothing invented: each area is a scene with made-up data, labelled as an example, and the only figure is the one
-// the visitor works out with their own numbers (`calc`). The big names are the founder's record and the page says so.
+// The home page, three sections: the city with the demo (`order`), how much AI multiplies (src/studies.mjs) and the meeting.
+// The company speaks ("we"), in very few words. The demo is an invented scene without an "example" label (user decision,
+// 2026-12-23), so it never shows a real company's name or a result. The big names are the founder's record.
 
 // Prices of the agents: starting points at the level the competitors publish (user decision, 2026-12-23; read on
 // their pages that day: Otto and Pixelize in Brazil, God Digital Marketing, Layer3Labs and Main & Machine in the US).
@@ -148,7 +145,7 @@ export const home = {
     sub: "We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.",
     ctaMain: "Schedule a meeting", ctaNote: "The first meeting is free.",
     cityAlt: "São Paulo, Brazil, seen from above",
-    demo: { note: "Example", today: "Today", agent: "With the agent", screen: "screen", screens: "screens", per: "for", pause: "Pause the animation", play: "Resume the animation" },
+    demo: { today: "Today", agent: "With the agent", screen: "screen", screens: "screens", per: "for", pause: "Pause the animation", play: "Resume the animation" },
     // One animation explains the product, so the page needs almost no text (home.js, .twice). The same message is lived twice.
     // "Today": `screens` pile up over it and the caption counts them. "With the agent": they leave, and the message itself
     // turns into each of the `states`, one shape that is never cut: `doc` a record, `label` a box label, `out` a reply,
@@ -191,7 +188,7 @@ export const home = {
     sub: "Somos uma agência de implementação de&nbsp;IA. Entendemos seus processos e desenvolvemos a IA que aumenta a produtividade da sua empresa.",
     ctaMain: "Agendar uma reunião", ctaNote: "A primeira reunião é gratuita.",
     cityAlt: "São Paulo vista do alto",
-    demo: { note: "Exemplo", today: "Hoje", agent: "Com o agente", screen: "tela", screens: "telas", per: "para", pause: "Pausar a animação", play: "Continuar a animação" },
+    demo: { today: "Hoje", agent: "Com o agente", screen: "tela", screens: "telas", per: "para", pause: "Pausar a animação", play: "Continuar a animação" },
     order: { id: "pedidos", name: "Pedidos", unit: "1 pedido", p: "Lê o pedido, registra, avisa o depósito e responde o cliente.",
       in: { from: "Mercado Ponto Bom", at: "18:42", text: "40 caixas de café até sexta?" }, start: "Chega um pedido.",
       screens: [
@@ -495,7 +492,7 @@ export const consultoriaPage = {
     h1: "AI consulting that builds.",
     lede: "We talk to the people who do the work, count the hours it takes and build the agent that takes it over. If AI isn't worth it for that job, we tell you.",
     ctaHow: "How it works",
-    heroNote: "Prospector, our AI prospecting tool, on a computer and a phone. Sample data.",
+    heroNote: "Prospector, our AI prospecting tool, on a computer and a phone.",
     problemTitle: "AI arrived. The typing stayed.",
     problemLede: "Someone on your team writes emails with ChatGPT. Meanwhile, the orders from WhatsApp are still copied into the ERP, one item at a time.",
     problems: [
@@ -573,7 +570,7 @@ export const consultoriaPage = {
     h1: "Consultoria de IA que faz.",
     lede: "Conversamos com quem faz o trabalho, contamos as horas que ele toma e criamos o agente que assume a tarefa. Se a IA não valer a pena naquele caso, dizemos.",
     ctaHow: "Como funciona",
-    heroNote: "O Prospector, nosso sistema de prospecção com IA, no computador e no celular. Dados de exemplo.",
+    heroNote: "O Prospector, nosso sistema de prospecção com IA, no computador e no celular.",
     problemTitle: "A IA chegou. A digitação ficou.",
     problemLede: "Alguém da equipe já escreve email com o ChatGPT. Enquanto isso, o pedido do WhatsApp ainda é copiado para o ERP, item por item.",
     problems: [
@@ -648,7 +645,6 @@ export const aiGuides = {
       sectionsId: "example",
       sections: [
         { h: "One order, from start to finish", p: [
-          "An example with made-up data, to show each step.",
           { rows: [
             ["The customer writes", "“Hi, I need 40 boxes of the 5 mm screw and 10 of the large washer, same as last time. Can it get here by Friday?”"],
             ["The agent understands", "Finds the customer and the last order, and matches each item to the product code."],
@@ -703,7 +699,6 @@ export const aiGuides = {
       sectionsId: "exemplo",
       sections: [
         { h: "Um pedido, do começo ao fim", p: [
-          "Um exemplo com dados fictícios, para mostrar cada etapa.",
           { rows: [
             ["O cliente escreve", "“Oi, preciso de 40 caixas do parafuso de 5 mm e 10 da arruela grande, igual da última vez. Chega até sexta?”"],
             ["O agente entende", "Encontra o cliente e o último pedido, e liga cada item ao código do produto."],
@@ -1611,14 +1606,14 @@ export const projects = [
           p: [
             "Pick a city, a type of business and a distance. A radar sweeps the area and the businesses appear, with rating, website and phone.",
           ],
-          fig: { kind: "browser", img: img("prospector/map.webp", 1600, 1000), cap: "Searching for dentists within 10 km of downtown Austin. Sample data." },
+          fig: { kind: "browser", img: img("prospector/map.webp", 1600, 1000), cap: "Searching for dentists within 10 km of downtown Austin." },
         },
         {
           h: "Every lead, analyzed.",
           p: [
             "Prospector visits each website, finds the emails and notes what could be better: no HTTPS, slow on a phone, outdated. What it looks for depends on what you sell.",
           ],
-          fig: { kind: "browser", img: img("prospector/lead.webp", 1600, 1000), cap: "A lead in the CRM, with what the analysis found. Sample data." },
+          fig: { kind: "browser", img: img("prospector/lead.webp", 1600, 1000), cap: "A lead in the CRM, with what the analysis found." },
         },
         {
           h: "An email that sounds like you.",
@@ -1626,14 +1621,14 @@ export const projects = [
             "The AI writes a short, personal email about what it found, in the lead's language, and follows up.",
             "Review each email before it goes, or turn on <strong>autopilot</strong> and it sends on its own, within the limits you set.",
           ],
-          fig: { kind: "browser", img: img("prospector/email.webp", 1600, 1000), cap: "A first email, written from the analysis and ready for review. Sample data." },
+          fig: { kind: "browser", img: img("prospector/email.webp", 1600, 1000), cap: "A first email, written from the analysis and ready for review." },
         },
         {
           h: "From our Mac to anyone.",
           p: [
             "It started on Jean's Mac. Two days later it was online for anyone: connect your email, with permission to send only, and start a 7-day free trial.",
           ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.webp", 780, 1688), bar: "#fff" }], cap: "The CRM on a computer and on a phone. Sample data." },
+          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.webp", 780, 1688), bar: "#fff" }], cap: "The CRM on a computer and on a phone." },
         },
       ],
     },
@@ -1657,14 +1652,14 @@ export const projects = [
           p: [
             "Escolha uma cidade, um tipo de negócio e a distância. Um radar varre a área e as empresas aparecem, com nota, site e telefone.",
           ],
-          fig: { kind: "browser", img: img("prospector/map.pt.webp", 1600, 1000), cap: "Buscando dentistas num raio de 10 km do centro de Austin. Dados de exemplo." },
+          fig: { kind: "browser", img: img("prospector/map.pt.webp", 1600, 1000), cap: "Buscando dentistas num raio de 10 km do centro de Austin." },
         },
         {
           h: "Cada lead, analisado.",
           p: [
             "O Prospector visita cada site, acha os emails e anota o que pode melhorar: sem HTTPS, lento no celular, desatualizado. O que ele procura depende do que você vende.",
           ],
-          fig: { kind: "browser", img: img("prospector/lead.pt.webp", 1600, 1000), cap: "Um lead no CRM, com o que a análise encontrou. Dados de exemplo." },
+          fig: { kind: "browser", img: img("prospector/lead.pt.webp", 1600, 1000), cap: "Um lead no CRM, com o que a análise encontrou." },
         },
         {
           h: "Um email com a sua cara.",
@@ -1672,14 +1667,14 @@ export const projects = [
             "A IA escreve um email curto e pessoal sobre o que encontrou, na língua de cada empresa, e faz o acompanhamento.",
             "Revise cada email antes de sair, ou ligue o <strong>piloto automático</strong> e ele envia sozinho, dentro dos limites que você define.",
           ],
-          fig: { kind: "browser", img: img("prospector/email.pt.webp", 1600, 1000), cap: "Um primeiro email, escrito a partir da análise e pronto para revisão. Dados de exemplo." },
+          fig: { kind: "browser", img: img("prospector/email.pt.webp", 1600, 1000), cap: "Um primeiro email, escrito a partir da análise e pronto para revisão." },
         },
         {
           h: "Do nosso Mac para qualquer pessoa.",
           p: [
             "Começou no Mac do Jean. Dois dias depois estava online para qualquer pessoa: conecte seu email, com permissão só para enviar, e comece com 7 dias grátis.",
           ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.pt.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.pt.webp", 780, 1688), bar: "#fff" }], cap: "O CRM no computador e no celular. Dados de exemplo." },
+          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.pt.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.pt.webp", 780, 1688), bar: "#fff" }], cap: "O CRM no computador e no celular." },
         },
       ],
     },
@@ -1717,7 +1712,7 @@ export const projects = [
             "No form. Tom, an AI agent, asks where you're going and who's going with you, then shows the options side by side. Before you pay, it lists what's covered and, just as clearly, what isn't.",
             "You pay in the app with Pix, a card in up to 10 interest-free installments, Apple Pay or NuPay. Partner insurers issue the policy.",
           ],
-          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Three options for 15 days in Italy, then a last check before paying. Sample data." },
+          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Three options for 15 days in Italy, then a last check before paying." },
         },
         {
           h: "A name with a tune.",
@@ -1732,7 +1727,7 @@ export const projects = [
           p: [
             "Get sick abroad and the app shows the doctor a health summary in English or Spanish, with allergies first, shared only with your permission.",
           ],
-          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "The summary a doctor abroad reads, and the site on a phone. Sample data." },
+          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "The summary a doctor abroad reads, and the site on a phone." },
         },
         {
           h: "It grows by invitation.",
@@ -1770,7 +1765,7 @@ export const projects = [
             "Sem formulário. O Tom, um agente de IA, pergunta para onde você vai e quem vai junto, e mostra as opções lado a lado. Antes de pagar, ele lista o que cobre e, com a mesma clareza, o que não cobre.",
             "O pagamento é no app, com Pix, cartão em até 10x sem juros, Apple Pay ou NuPay. Seguradoras parceiras emitem o seguro.",
           ],
-          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Três opções para 15 dias na Itália, e a conferência antes de pagar. Dados de exemplo." },
+          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Três opções para 15 dias na Itália, e a conferência antes de pagar." },
         },
         {
           h: "Um nome com música.",
@@ -1785,7 +1780,7 @@ export const projects = [
           p: [
             "Passou mal lá fora? O app mostra ao médico um resumo de saúde em inglês ou espanhol, com as alergias primeiro, compartilhado só com a sua autorização.",
           ],
-          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "O resumo que o médico lá fora lê, e o site no celular. Dados de exemplo." },
+          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "O resumo que o médico lá fora lê, e o site no celular." },
         },
         {
           h: "Cresce por convite.",
@@ -2068,7 +2063,7 @@ export const projects = [
         {
           h: "New, and we say so.",
           p: [
-            "Adscendo opened in October 2026. The examples on this site use made-up data and are labeled as examples. When we have client results, they will appear here with the client's name and permission.",
+            "Adscendo opened in October 2026. The scenes and screens on this site are illustrative. When we have client results, they will appear here with the client's name and permission.",
           ],
         },
       ],
@@ -2115,7 +2110,7 @@ export const projects = [
         {
           h: "Somos novos, e dizemos isso.",
           p: [
-            "A Adscendo abriu em outubro de 2026. Os exemplos deste site usam dados fictícios e estão marcados como exemplo. Quando tivermos resultados de clientes, eles aparecem aqui com o nome e a autorização de cada um.",
+            "A Adscendo abriu em outubro de 2026. As cenas e telas deste site são ilustrativas. Quando tivermos resultados de clientes, eles aparecem aqui com o nome e a autorização de cada um.",
           ],
         },
       ],
@@ -2154,7 +2149,7 @@ export const projects = [
             "Blip searches dozens of sources at once: LinkedIn without logging in, company pages on Greenhouse, Lever and Ashby, remote job boards and Hacker News. Only what fits gets in: remote, with a visa, or in your country.",
             "Each job lands on a board, from found to offer.",
           ],
-          fig: { kind: "browser", img: img("blip/board.webp", 1600, 1000), cap: "The board, from found to interview, with match scores and visa tags. Sample data." },
+          fig: { kind: "browser", img: img("blip/board.webp", 1600, 1000), cap: "The board, from found to interview, with match scores and visa tags." },
         },
         {
           h: "From 12% to 94%, without inventing anything.",
@@ -2162,7 +2157,7 @@ export const projects = [
             "Blip reads the job the way an ATS does and weighs each keyword. Then it edits your own resume file, changing as little as it can, until the job's keywords are there.",
             "It never touches names, employers, dates or numbers. Below 85%, the resume doesn't leave Blip: it asks what you have and where you used it.",
           ],
-          fig: { kind: "browser", img: img("blip/job.webp", 1600, 1000), cap: "A tailored resume: 12% match with the job before, 94% after. Sample data." },
+          fig: { kind: "browser", img: img("blip/job.webp", 1600, 1000), cap: "A resume tailored to one job, with the match before and after." },
         },
         {
           h: "Everything ready. You click Send.",
@@ -2170,7 +2165,7 @@ export const projects = [
             "Blip writes the cover letter and the form answers, opens the form in Chrome, fills it in and attaches the files. You review and click <strong>Send</strong>. Nothing is automated on LinkedIn.",
             "After that, it reminds you to follow up and helps you practice for the interview for that job.",
           ],
-          fig: { kind: "browser", img: img("blip/interview.webp", 1600, 1000), cap: "Interview practice for one job, with a score and what to improve. Sample data." },
+          fig: { kind: "browser", img: img("blip/interview.webp", 1600, 1000), cap: "Interview practice for one job, with a score and what to improve." },
         },
         {
           h: "Ask in plain words.",
@@ -2178,7 +2173,7 @@ export const projects = [
             "Type or say what you want: “find jobs in Dublin with a visa and tailor the 5 best.” The same tools work from Claude Desktop and Claude Code through an MCP server.",
             "Everything runs on your Mac. Jobs, resumes and applications stay in a local folder; only the job searches and the calls to Claude go out.",
           ],
-          fig: { kind: "browser", img: img("blip/command.webp", 1600, 1000), cap: "Ask Blip: plain-language commands that act on the board. Sample data." },
+          fig: { kind: "browser", img: img("blip/command.webp", 1600, 1000), cap: "Ask Blip: plain-language commands that act on the board." },
         },
       ],
     },
@@ -2203,7 +2198,7 @@ export const projects = [
             "O Blip procura em dezenas de fontes ao mesmo tempo: LinkedIn sem login, páginas das empresas no Greenhouse, Lever e Ashby, sites de vagas remotas e o Hacker News. Só entra o que serve: remota, com visto ou no seu país.",
             "Cada vaga cai num quadro, de encontrada até proposta.",
           ],
-          fig: { kind: "browser", img: img("blip/board.pt.webp", 1600, 1000), cap: "O quadro, de vaga encontrada até entrevista, com match e selo de visto. Dados de exemplo." },
+          fig: { kind: "browser", img: img("blip/board.pt.webp", 1600, 1000), cap: "O quadro, de vaga encontrada até entrevista, com match e selo de visto." },
         },
         {
           h: "De 12% para 94%, sem inventar nada.",
@@ -2211,7 +2206,7 @@ export const projects = [
             "O Blip lê a vaga como um ATS lê e dá peso a cada palavra-chave. Depois edita o seu próprio arquivo de currículo, mudando o mínimo possível, até as palavras da vaga estarem lá.",
             "Nome, empresas, datas e números não mudam. Abaixo de 85%, o currículo não sai do Blip: ele pergunta o que você tem e onde usou.",
           ],
-          fig: { kind: "browser", img: img("blip/job.pt.webp", 1600, 1000), cap: "Um currículo adaptado: 12% de match com a vaga antes, 94% depois. Dados de exemplo." },
+          fig: { kind: "browser", img: img("blip/job.pt.webp", 1600, 1000), cap: "Um currículo adaptado a uma vaga, com o match antes e depois." },
         },
         {
           h: "Tudo pronto. Você clica em Enviar.",
@@ -2219,7 +2214,7 @@ export const projects = [
             "O Blip escreve a carta e as respostas do formulário, abre o formulário no Chrome, preenche e anexa os arquivos. Você revisa e clica em <strong>Enviar</strong>. Nada é automatizado no LinkedIn.",
             "Depois, ele avisa a hora do follow-up e treina você para a entrevista daquela vaga.",
           ],
-          fig: { kind: "browser", img: img("blip/interview.pt.webp", 1600, 1000), cap: "Treino de entrevista para uma vaga, com nota e o que melhorar. Dados de exemplo." },
+          fig: { kind: "browser", img: img("blip/interview.pt.webp", 1600, 1000), cap: "Treino de entrevista para uma vaga, com nota e o que melhorar." },
         },
         {
           h: "Peça com as suas palavras.",
@@ -2227,7 +2222,7 @@ export const projects = [
             "Escreva ou fale o que você quer: “procura vagas em Dublin com visto e adapta as 5 melhores.” As mesmas ferramentas funcionam no Claude Desktop e no Claude Code, por um servidor MCP.",
             "Tudo roda no seu Mac. Vagas, currículos e candidaturas ficam numa pasta local; só saem as buscas nos sites de vagas e as chamadas ao Claude.",
           ],
-          fig: { kind: "browser", img: img("blip/command.pt.webp", 1600, 1000), cap: "Pedir ao Blip: ordens em linguagem natural que mexem no quadro. Dados de exemplo." },
+          fig: { kind: "browser", img: img("blip/command.pt.webp", 1600, 1000), cap: "Pedir ao Blip: ordens em linguagem natural que mexem no quadro." },
         },
       ],
     },
@@ -2263,7 +2258,7 @@ export const projects = [
             "Orbit opens on a grid of widgets: emails waiting for your reply, today's meetings, the next free hour and what's due. You choose the widgets, their order and their size.",
             "Which emails need a reply is decided by plain rules, not AI: sent to you, not automated, and not answered yet.",
           ],
-          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "The home screen, with replies, meetings, focus time and tasks. Sample data." },
+          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "The home screen, with replies, meetings, focus time and tasks." },
         },
         {
           h: "Type the event the way you'd say it.",
@@ -2271,7 +2266,7 @@ export const projects = [
             "Day, week and month views, with every calendar from every account. To add something, type it: “café com Júlia sexta 16h no Café Faro” (coffee with Júlia, Friday at 4 pm).",
             "Dates, times and repeats come from Orbit's own rules, written for Portuguese, because small AI models get the day of the week wrong. The AI only suggests the title and the place, and the New event window works with no AI at all. Nothing is created until you click.",
           ],
-          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Two events typed in plain Portuguese with ⌘K, one already created. Sample data." },
+          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Two events typed in plain Portuguese with ⌘K, one already created." },
         },
         {
           h: "Email that drafts, and waits for you.",
@@ -2279,7 +2274,7 @@ export const projects = [
             "One inbox for every account. Open an email and the AI proposes a reply after reading it and the conversation before it. It can also shorten, polish or make a draft more formal.",
             "It only fills in the editor. You read it, change it and send it, with 5 seconds to undo.",
           ],
-          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "A reply proposed by the AI, with the conversation on the side. Sample data." },
+          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "A reply proposed by the AI, with the conversation on the side." },
         },
         {
           h: "Tasks that remember the email.",
@@ -2288,7 +2283,7 @@ export const projects = [
             "Bring your own AI: Apple Intelligence or Ollama run free on the Mac, or use your own Claude or ChatGPT key, kept in the Keychain. An optional MCP server lets Claude or ChatGPT read your calendar and add events; deleting one always needs your click in Orbit.",
             "It's signed and notarized by Apple, and installs with one Homebrew command.",
           ],
-          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "The task board. Five of the open tasks came from emails. Sample data." },
+          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "The task board. Five of the open tasks came from emails." },
         },
       ],
     },
@@ -2314,7 +2309,7 @@ export const projects = [
             "O Orbit abre numa grade de widgets: emails esperando resposta, reuniões de hoje, o próximo horário livre e o que vence. Você escolhe os widgets, a ordem e o tamanho.",
             "Quais emails pedem resposta é decidido por regras simples, sem IA: enviado para você, não automático e ainda sem resposta.",
           ],
-          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "A tela de início, com respostas, reuniões, tempo de foco e tarefas. Dados de exemplo." },
+          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "A tela de início, com respostas, reuniões, tempo de foco e tarefas." },
         },
         {
           h: "Escreva o evento do jeito que você fala.",
@@ -2322,7 +2317,7 @@ export const projects = [
             "Visões de dia, semana e mês, com as agendas de todas as contas. Para marcar algo, é só escrever: “café com Júlia sexta 16h no Café Faro”.",
             "Data, hora e repetição saem de regras do próprio Orbit, em português, porque modelos de IA pequenos erram o dia da semana. A IA só sugere o título e o local, e a janela Novo evento funciona sem IA nenhuma. Nada é criado antes do seu clique.",
           ],
-          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Dois eventos escritos em português no ⌘K, um deles já criado. Dados de exemplo." },
+          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Dois eventos escritos em português no ⌘K, um deles já criado." },
         },
         {
           h: "Email que a IA rascunha, e espera por você.",
@@ -2330,7 +2325,7 @@ export const projects = [
             "Uma caixa de entrada para todas as contas. Abra um email e a IA propõe uma resposta depois de ler a mensagem e a conversa anterior. Ela também encurta, revisa ou deixa o texto mais formal.",
             "Ela só preenche o editor. Você lê, ajusta e envia, com 5 segundos para desfazer.",
           ],
-          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "Uma resposta proposta pela IA, com a conversa ao lado. Dados de exemplo." },
+          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "Uma resposta proposta pela IA, com a conversa ao lado." },
         },
         {
           h: "Tarefas que lembram do email.",
@@ -2339,7 +2334,7 @@ export const projects = [
             "Use a IA que preferir: Apple Intelligence ou Ollama rodam grátis no Mac, ou use sua própria chave do Claude ou do ChatGPT, guardada no Keychain. Um servidor MCP opcional deixa o Claude ou o ChatGPT ler sua agenda e criar eventos; apagar um evento sempre pede o seu clique no Orbit.",
             "O app é assinado e notarizado pela Apple, e instala com um comando do Homebrew.",
           ],
-          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "O quadro de tarefas. Cinco das tarefas abertas vieram de emails. Dados de exemplo." },
+          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "O quadro de tarefas. Cinco das tarefas abertas vieram de emails." },
         },
       ],
     },

@@ -342,7 +342,7 @@ const homePage = lang => {
     : x.ask ? `<div class="face face--ask"><p>${x.ask}</p><span class="yes">${x.yes}</span></div>`
     : `<div class="face face--in"><small>${f.in.from}</small><p>${f.in.text}</p><small>${f.in.at}</small></div>`;
   const demo = f => `<div class="twice" data-demo="${f.id}" data-ui>
-          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="${f.name}"><button type="button" data-half="today" aria-pressed="false">${k.today}</button><button type="button" data-half="agent" aria-pressed="true">${k.agent}</button></div><span class="twice-note">${k.note}</span><button type="button" class="twice-pause" data-pause="${k.pause}" data-play="${k.play}" aria-label="${k.pause}" hidden><i></i></button></div>
+          <div class="twice-bar"><div class="twice-seg" role="group" aria-label="${f.name}"><button type="button" data-half="today" aria-pressed="false">${k.today}</button><button type="button" data-half="agent" aria-pressed="true">${k.agent}</button></div><button type="button" class="twice-pause" data-pause="${k.pause}" data-play="${k.play}" aria-label="${k.pause}" hidden><i></i></button></div>
           <div class="twice-stage" aria-hidden="true">
             <div class="it">${f.states.map(x => face(x, f)).join("")}</div>
             ${f.screens.map((w, n) => `<div class="win${w.form ? " win--form" : ""}" style="--n:${n}"><b>${w.t}</b>${w.rows.map(line).join("")}</div>`).join("\n            ")}

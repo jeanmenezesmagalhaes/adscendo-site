@@ -30,7 +30,7 @@ AI implementation agency for business owners who want more productivity (user de
 
 **Simplicity test (user decision, 2026-12-23).** Anyone must understand in seconds what the product is and how it helps. Show it before writing it: the animated demo explains, the text only names. The whole home stays near 220 visible words (demo aside), no paragraph over two short sentences, no word a shop owner wouldn't use.
 
-**Example test (user decision, 2026-12-23).** Show an everyday task that starts with something arriving (an order, a payment, low stock, a cancellation) and that someone then repeats across several screens. The agent must finish it, not just write a text a chat assistant could write. No invented gains: figures about results come only from the studies. Scenes use made-up data and are labelled as an example. Tom is a Sidemed product, and the site says so wherever it appears.
+**Example test (user decision, 2026-12-23).** Show an everyday task that starts with something arriving (an order, a payment, low stock, a cancellation) and that someone then repeats across several screens. The agent must finish it, not just write a text a chat assistant could write. No invented gains: figures about results come only from the studies. Scenes use made-up data, with no "example" label anywhere (user decision, 2026-12-23): so never put a real company or a result in one. The Adscendo story page says once that the scenes are illustrative. Tom is a Sidemed product, and the site says so wherever it appears.
 
 Audience: small and mid-size B2B companies. The pitch: AI automates roles, repetitive work and whole processes, and the gain is told in operations, margin, revenue, speed and competitiveness. The look is sober: no illustration, no toy metaphors.
 

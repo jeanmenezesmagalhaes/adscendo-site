@@ -85,7 +85,6 @@
 .twice-seg { display: flex; gap: 2px; padding: 3px; border-radius: 99px; background: light-dark(#e3e3e8, #262932); }
 .twice-seg button { min-height: 38px; padding: 0 16px; border: 0; border-radius: 99px; background: none; color: var(--graphite); font: 500 16px/1 var(--sans); letter-spacing: -0.01em; cursor: pointer; transition: background-color .3s ease, color .3s ease; }
 .twice-seg [aria-pressed="true"] { background: light-dark(#fff, #4a5066); color: var(--ink); font-weight: 600; }
-.twice-note { margin-left: auto; font-size: 14px; color: var(--graphite); }
 .twice-pause { width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--graphite); cursor: pointer; display: grid; place-items: center; }
 .twice-pause[hidden] { display: none; }
 .twice-pause i { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; }
@@ -123,7 +122,7 @@
 .twice--cut * { transition: none !important; }
 @media (max-width: 860px) {
   .twice-stage { height: 280px; font-size: 12.5px; } .twice-say { font-size: 22px; padding: 0 12px 18px; }
-  .twice-bar { padding: 12px 8px 0 12px; } .twice-seg button { padding: 0 12px; font-size: 15px; } .twice-note { font-size: 13px; }
+  .twice-bar { padding: 12px 8px 0 12px; } .twice-seg button { padding: 0 12px; font-size: 15px; }
   .win { width: 60%; left: calc(4% + var(--n) * 8%); } .twice--live.is-today .it { left: 46%; }
 }
 @media (max-width: 350px) { .twice-stage { font-size: 11px; } .twice-say { font-size: 20px; } .city-hero h1 { font-size: 25px; } }

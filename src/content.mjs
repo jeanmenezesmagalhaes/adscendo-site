@@ -6,11 +6,13 @@
 // the section. Keyed by the section's id on the home page.
 export const sections = {
   build: { en: "services", pt: "servicos" },
-  work: { en: "portfolio", pt: "portfolio" },
-  process: { en: "how-we-work", pt: "como-trabalhamos" },
   about: { en: "about", pt: "sobre" },
-  faq: { en: "faq", pt: "perguntas" },
   contact: { en: "contact", pt: "contato" },
+};
+// Addresses of sections the home no longer has (three sections since 2026-12-23), and the page that took their place.
+export const moved = {
+  en: { portfolio: "work", "how-we-work": "consultoria", faq: "agents" },
+  pt: { portfolio: "work", "como-trabalhamos": "consultoria", perguntas: "agents" },
 };
 
 export const contact = {
@@ -25,7 +27,7 @@ export const contact = {
 
 export const ui = {
   en: {
-    nav: { services: "What we do", work: "Projects", process: "How it works", studies: "AI studies", about: "About", cta: "Schedule a meeting" },
+    nav: { services: "What we do", work: "Projects", studies: "AI studies", cta: "Schedule a meeting" },
     // Drop-down under "Services" in the nav, also the phone menu's list (`to`: a service page key,
     // "consultoria" for the AI consulting page, "ai" for the AI page or a home section id). The one under
     // "Portfolio" lists the projects, then `allWork`.
@@ -60,7 +62,7 @@ export const ui = {
     googleProfile: "Business Profile",
   },
   pt: {
-    nav: { services: "O que fazemos", work: "Projetos", process: "Como funciona", studies: "Estudos", about: "Sobre", cta: "Agendar uma reunião" },
+    nav: { services: "O que fazemos", work: "Projetos", studies: "Estudos", cta: "Agendar uma reunião" },
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
@@ -146,9 +148,6 @@ export const home = {
     sub: "We are an AI implementation agency. We learn your processes and build the AI that makes your company more productive.",
     ctaMain: "Schedule a meeting", ctaNote: "The first meeting is free.",
     cityAlt: "São Paulo, Brazil, seen from above",
-    areasTitle: "Where AI goes in.",
-    areasLabel: "Examples by area of the business",
-    areasMore: ["orders", "See an order, step by step"],
     demo: { note: "Example", today: "Today", agent: "With the agent", screen: "screen", screens: "screens", per: "for", pause: "Pause the animation", play: "Resume the animation" },
     // One animation explains the product, so the page needs almost no text (home.js, .twice). The same message is lived twice.
     // "Today": `screens` pile up over it and the caption counts them. "With the agent": they leave, and the message itself
@@ -170,71 +169,9 @@ export const home = {
         { say: "Tells the warehouse.", label: "40 cases", rows: [["Coffee, 1 lb", "Friday"], ["Corner Market", "4821"]] },
         { say: "Replies to the customer.", out: "All set! Your order arrives on Friday.", at: "6:43 pm" },
       ], end: "Done. Nobody typed it again." },
-    areas: [
-      { id: "payments", name: "Payments", h: ["The payment landed.", "Who marks it paid?"], unit: "1 payment", p: "Sees the payment, finds the invoice, marks it paid and sends the receipt.",
-        in: { from: "Bank", at: "10:07 am", text: "Payment received: $480.00" }, start: "A payment lands.",
-        screens: [
-          { t: "Bank statement", rows: [["Fee", "- $12"], ["Payment", "$480", 1], ["Transfer", "$910"]] },
-          { t: "Customers", rows: [["Avenue Bakery", "Active"], ["Central Bakery", "Active", 1], ["City Bakery", "Active"]] },
-          { t: "Open invoices", rows: [["317", "$910"], ["318", "$480", 1], ["319", "$150"]] },
-          { t: "System: mark as paid", form: 1, rows: [["Invoice", "318"], ["Amount", "$480.00"], ["Status", "Paid"]] },
-          { t: "Receipt", form: 1, rows: [["To", "Central Bakery"], ["Attached", "receipt-318.pdf"]] },
-        ],
-        states: [
-          { say: "The agent sees the payment." },
-          { say: "Finds the invoice.", doc: "Invoice 318", rows: [["Central Bakery", "$480.00"], ["Status", "Open"]] },
-          { say: "Marks it paid.", doc: "Invoice 318", rows: [["Central Bakery", "$480.00"], ["Status", "Paid", 1]] },
-          { say: "Sends the receipt.", out: "We got your payment. Here is your receipt.", at: "10:08 am" },
-        ], end: "Done. Nobody opened the statement." },
-      { id: "purchasing", name: "Purchasing", h: ["It's running out.", "Who noticed?"], unit: "1 purchase", p: "Sees what is running out, asks for prices, compares them and brings you the best purchase to approve.",
-        in: { from: "Stock", at: "8:15 am", text: "8 oz cups: 5 boxes left" }, start: "Stock runs low.",
-        screens: [
-          { t: "Stock", rows: [["Lids", "41"], ["8 oz cups", "5", 1], ["Napkins", "77"]] },
-          { t: "Chat: Supplier A", form: 1, rows: [["You", "What's the price?"], ["A", "Let me check"]] },
-          { t: "Chat: Supplier B", form: 1, rows: [["You", "What's the price?"], ["B", "$79, 4 days"]] },
-          { t: "Chat: Supplier C", form: 1, rows: [["You", "What's the price?"], ["You", "Hi, any news?"]] },
-          { t: "Price comparison", rows: [["A", "?"], ["B", "$79"], ["C", "?"]] },
-        ],
-        states: [
-          { say: "The agent sees it in time." },
-          { say: "Asks for three prices.", doc: "8 oz cups", rows: [["Supplier A", "Asked"], ["Supplier B", "Asked"], ["Supplier C", "Asked"]] },
-          { say: "Follows up and compares.", doc: "8 oz cups", rows: [["Supplier A", "$84"], ["Supplier B", "$79", 1], ["Supplier C", "$92"]] },
-          { say: "Asks for your yes.", ask: "Buy from B for $79?", yes: "Buy" },
-        ], end: "Done. All it needs is your yes." },
-      { id: "schedule", name: "Schedule", h: ["A customer canceled.", "Now what?"], unit: "1 opening", p: "Reads the cancellation, writes to whoever is waiting and fills the opening.",
-        in: { from: "Anna", at: "9:20 am", text: "I can't make it tomorrow at 3." }, start: "Someone cancels.",
-        screens: [
-          { t: "Calendar", rows: [["2 pm", "Paul"], ["3 pm", "Anna", 1], ["4 pm", "Rita"]] },
-          { t: "Waiting list", rows: [["Bruce", "Afternoon"], ["Carla", "Afternoon"], ["David", "Morning"]] },
-          { t: "Chat: Bruce", form: 1, rows: [["You", "Tomorrow at 3?"], ["Bruce", "I can't"]] },
-          { t: "Chat: Carla", form: 1, rows: [["You", "Tomorrow at 3?"], ["Carla", "Yes, please!"]] },
-          { t: "Calendar: edit", form: 1, rows: [["Time", "3 pm"], ["Customer", "Carla"]] },
-        ],
-        states: [
-          { say: "The agent reads it." },
-          { say: "Frees the time.", doc: "Tomorrow, 3 pm", rows: [["Anna", "Canceled"], ["Status", "Open"]] },
-          { say: "Writes to who is waiting.", out: "Hi Carla! Tomorrow at 3 opened up. Want it?", at: "9:21 am" },
-          { say: "Fills the opening.", doc: "Tomorrow, 3 pm", rows: [["Carla", "Confirmed", 1]] },
-        ], end: "Done. The hour didn't stay empty." },
-    ],
-    processTitle: "First, your process.",
-    steps: [
-      ["We learn your process", "We watch how your team works and find where the time goes."],
-      ["We build the AI", "It follows your rules and uses your systems."],
-      ["We compare before and after", "At first, nothing goes out without your yes."],
-    ],
-    workTitle: "What we have built.",
-    works: {
-      prospector: { area: "Sales", p: "Finds customers on the map and writes the first email." },
-      tom: { area: "Insurance", p: "Sells travel insurance in a chat. Made for Sidemed." },
-      orbit: { area: "Email", p: "Writes the reply and waits for your OK." },
-    },
-    worksNote: "Screens with sample data.",
     founderRole: "Founder of Adscendo",
     founder: "Has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.",
-    sigRole: "Founder of Adscendo",
-    // Also the FAQPage data and llms.txt.
-    faqTitle: "Quick questions.",
+    // For llms.txt only: the home has no questions section.
     faq: [
       ["What does an AI implementation agency do?", "It finds where AI saves time in your company, builds it, connects it to your systems and trains your team."],
       ["What is an AI agent?", "It is software that does one job in your company from start to finish, in your systems and by your rules."],
@@ -244,8 +181,8 @@ export const home = {
       ["How much does it cost?", `From ${AE.one} for a simple task, and from ${AE.system} when the agent uses your system. The final price depends on your case and comes in the proposal.`],
       ["Who owns the agent?", "Your company does. The code, the accounts and the phone number stay in your name."],
     ],
-    contactTitle: "Where does your team lose time?",
-    contactLede: "Tell us in one sentence. The first meeting is free.",
+    contactTitle: "Schedule a meeting.",
+    contactLede: "Tell us where your team loses time. The first meeting is free.",
   },
   pt: {
     title: "Agência de Implementação de IA para Empresas | Adscendo",
@@ -254,9 +191,6 @@ export const home = {
     sub: "Somos uma agência de implementação de&nbsp;IA. Entendemos seus processos e desenvolvemos a IA que aumenta a produtividade da sua empresa.",
     ctaMain: "Agendar uma reunião", ctaNote: "A primeira reunião é gratuita.",
     cityAlt: "São Paulo vista do alto",
-    areasTitle: "Onde a IA entra.",
-    areasLabel: "Exemplos por área da empresa",
-    areasMore: ["orders", "Ver um pedido, passo a passo"],
     demo: { note: "Exemplo", today: "Hoje", agent: "Com o agente", screen: "tela", screens: "telas", per: "para", pause: "Pausar a animação", play: "Continuar a animação" },
     order: { id: "pedidos", name: "Pedidos", unit: "1 pedido", p: "Lê o pedido, registra, avisa o depósito e responde o cliente.",
       in: { from: "Mercado Ponto Bom", at: "18:42", text: "40 caixas de café até sexta?" }, start: "Chega um pedido.",
@@ -273,70 +207,8 @@ export const home = {
         { say: "Avisa o depósito.", label: "40 caixas", rows: [["Café 500 g", "Sexta"], ["Mercado Ponto Bom", "4821"]] },
         { say: "Responde o cliente.", out: "Combinado! Seu pedido chega na sexta.", at: "18:43" },
       ], end: "Pronto. Ninguém digitou de novo." },
-    areas: [
-      { id: "cobranca", name: "Cobrança", h: ["O Pix caiu.", "Quem dá baixa?"], unit: "1 Pix", p: "Vê o Pix, acha a cobrança, dá baixa e manda o recibo.",
-        in: { from: "Banco", at: "10:07", text: "Pix recebido: R$ 480,00" }, start: "Cai um Pix.",
-        screens: [
-          { t: "Extrato do banco", rows: [["Tarifa", "- R$ 12"], ["Pix recebido", "R$ 480", 1], ["Boleto", "R$ 910"]] },
-          { t: "Clientes", rows: [["Padaria Avenida", "Ativo"], ["Padaria Central", "Ativo", 1], ["Padaria do Zé", "Ativo"]] },
-          { t: "Contas a receber", rows: [["317", "R$ 910"], ["318", "R$ 480", 1], ["319", "R$ 150"]] },
-          { t: "Sistema: dar baixa", form: 1, rows: [["Cobrança", "318"], ["Valor", "R$ 480,00"], ["Situação", "Paga"]] },
-          { t: "Recibo", form: 1, rows: [["Para", "Padaria Central"], ["Anexo", "recibo-318.pdf"]] },
-        ],
-        states: [
-          { say: "O agente vê o Pix." },
-          { say: "Acha a cobrança.", doc: "Cobrança 318", rows: [["Padaria Central", "R$ 480,00"], ["Situação", "Em aberto"]] },
-          { say: "Dá baixa.", doc: "Cobrança 318", rows: [["Padaria Central", "R$ 480,00"], ["Situação", "Paga", 1]] },
-          { say: "Manda o recibo.", out: "Recebemos o seu Pix. Aqui está o recibo.", at: "10:08" },
-        ], end: "Pronto. Ninguém abriu o extrato." },
-      { id: "compras", name: "Compras", h: ["Vai faltar.", "Quem percebeu?"], unit: "1 compra", p: "Vê o que vai faltar, pede preços, compara e traz a melhor compra para você aprovar.",
-        in: { from: "Estoque", at: "8:15", text: "Copo 200 ml: restam 5 caixas" }, start: "O estoque baixa.",
-        screens: [
-          { t: "Estoque", rows: [["Tampa", "41"], ["Copo 200 ml", "5", 1], ["Guardanapo", "77"]] },
-          { t: "Conversa: Fornecedor A", form: 1, rows: [["Você", "Qual o preço?"], ["A", "Já te respondo"]] },
-          { t: "Conversa: Fornecedor B", form: 1, rows: [["Você", "Qual o preço?"], ["B", "R$ 198, 4 dias"]] },
-          { t: "Conversa: Fornecedor C", form: 1, rows: [["Você", "Qual o preço?"], ["Você", "Oi, conseguiu ver?"]] },
-          { t: "Comparação de preços", rows: [["A", "?"], ["B", "R$ 198"], ["C", "?"]] },
-        ],
-        states: [
-          { say: "O agente vê antes de faltar." },
-          { say: "Pede três preços.", doc: "Copo 200 ml", rows: [["Fornecedor A", "Perguntado"], ["Fornecedor B", "Perguntado"], ["Fornecedor C", "Perguntado"]] },
-          { say: "Cobra e compara.", doc: "Copo 200 ml", rows: [["Fornecedor A", "R$ 210"], ["Fornecedor B", "R$ 198", 1], ["Fornecedor C", "R$ 235"]] },
-          { say: "Pede o seu sim.", ask: "Comprar do B por R$ 198?", yes: "Comprar" },
-        ], end: "Pronto. Só falta o seu sim." },
-      { id: "agenda", name: "Agenda", h: ["O cliente desmarcou.", "E agora?"], unit: "1 horário", p: "Lê o cancelamento, chama quem está esperando e preenche o horário.",
-        in: { from: "Ana", at: "9:20", text: "Não consigo ir amanhã às 15h." }, start: "Alguém desmarca.",
-        screens: [
-          { t: "Agenda", rows: [["14h", "Paulo"], ["15h", "Ana", 1], ["16h", "Rita"]] },
-          { t: "Lista de espera", rows: [["Bruno", "Tarde"], ["Carla", "Tarde"], ["Davi", "Manhã"]] },
-          { t: "Conversa: Bruno", form: 1, rows: [["Você", "Quer amanhã às 15h?"], ["Bruno", "Não consigo"]] },
-          { t: "Conversa: Carla", form: 1, rows: [["Você", "Quer amanhã às 15h?"], ["Carla", "Quero!"]] },
-          { t: "Agenda: editar", form: 1, rows: [["Horário", "15h"], ["Cliente", "Carla"]] },
-        ],
-        states: [
-          { say: "O agente lê." },
-          { say: "Libera o horário.", doc: "Amanhã, 15h", rows: [["Ana", "Desmarcou"], ["Situação", "Livre"]] },
-          { say: "Chama quem está esperando.", out: "Oi, Carla! Abriu amanhã às 15h. Quer?", at: "9:21" },
-          { say: "Preenche o horário.", doc: "Amanhã, 15h", rows: [["Carla", "Confirmada", 1]] },
-        ], end: "Pronto. O horário não ficou vazio." },
-    ],
-    processTitle: "Primeiro, o seu processo.",
-    steps: [
-      ["Entendemos o seu processo", "Vemos como sua equipe trabalha e onde o tempo se perde."],
-      ["Desenvolvemos a IA", "Ela segue as suas regras e usa os seus sistemas."],
-      ["Comparamos antes e depois", "No começo, nada sai sem o seu sim."],
-    ],
-    workTitle: "O que já construímos.",
-    works: {
-      prospector: { area: "Vendas", p: "Acha clientes no mapa e escreve o primeiro email." },
-      tom: { area: "Seguros", p: "Vende seguro viagem numa conversa. É da Sidemed." },
-      orbit: { area: "Email", p: "Escreve a resposta e espera o seu OK." },
-    },
-    worksNote: "Telas com dados de exemplo.",
     founderRole: "Fundador da Adscendo",
     founder: "Já desenvolveu projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, app de saúde usado em 17 países.",
-    sigRole: "Fundador da Adscendo",
-    faqTitle: "Perguntas rápidas.",
     faq: [
       ["O que faz uma agência de implementação de IA?", "Descobre onde a IA economiza tempo na sua empresa, desenvolve, liga aos seus sistemas e treina a sua equipe."],
       ["O que é um agente de IA?", "É um programa que faz uma tarefa da sua empresa do começo ao fim, nos seus sistemas e com as suas regras."],
@@ -346,8 +218,8 @@ export const home = {
       ["Quanto custa?", `A partir de ${AP.one} para uma tarefa simples e de ${AP.system} quando o agente usa o seu sistema. O valor final depende do seu caso e vem na proposta.`],
       ["De quem é o agente?", "Da sua empresa. O código, as contas e o número de telefone ficam no seu nome."],
     ],
-    contactTitle: "Onde sua equipe perde tempo?",
-    contactLede: "Conte em uma frase. A primeira reunião é gratuita.",
+    contactTitle: "Agende uma reunião.",
+    contactLede: "Conte onde sua equipe perde tempo. A primeira reunião é gratuita.",
   },
 };
 

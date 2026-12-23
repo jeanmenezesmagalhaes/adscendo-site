@@ -54,11 +54,11 @@
   ],
   "rewrites": [
     {
-      "source": "/(services|portfolio|how-we-work|about|faq|contact)",
+      "source": "/(services|about|contact)",
       "destination": "/"
     },
     {
-      "source": "/pt/(servicos|portfolio|como-trabalhamos|sobre|perguntas|contato)",
+      "source": "/pt/(servicos|sobre|contato)",
       "destination": "/pt"
     }
   ],
@@ -72,6 +72,36 @@
       "source": "/pt/seo",
       "destination": "/pt/ia",
       "permanent": true
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/how-we-work",
+      "destination": "/ai-consulting",
+      "permanent": false
+    },
+    {
+      "source": "/faq",
+      "destination": "/ai-agents",
+      "permanent": false
+    },
+    {
+      "source": "/pt/portfolio",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/como-trabalhamos",
+      "destination": "/pt/consultoria-ia",
+      "permanent": false
+    },
+    {
+      "source": "/pt/perguntas",
+      "destination": "/pt/agentes-de-ia",
+      "permanent": false
     }
   ]
 }

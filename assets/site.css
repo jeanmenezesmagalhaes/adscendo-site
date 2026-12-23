@@ -899,22 +899,23 @@ html.chat-open, html.chat-open body { overflow: hidden; }
 .outro-partner svg { width: 14px; height: 14px; transition: transform .2s var(--ease); }
 .outro-partner:hover svg { transform: translateX(2px); }
 
-/* ---------- studies: with AI and without it (home and /ai-studies) ---------- */
+/* ---------- studies: 1x without AI, how many x with it (home and /ai-studies) ---------- */
 /* Gray is without AI, full ink is with AI; the words beside each bar say the same. */
-.vs { margin: 0; display: grid; gap: 14px; }
+.times { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 4fr) minmax(0, 4.6fr); gap: 24px clamp(28px, 3.6vw, 56px); align-items: center; margin-top: clamp(64px, 7vw, 96px); scroll-margin-top: 100px; }
+.times-x { font-size: clamp(84px, 9.4vw, 116px); font-weight: 600; line-height: .86; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.times h3 { font-size: clamp(26px, 2.5vw, 34px); line-height: 1.08; letter-spacing: -0.04em; }
+.times-text p { margin-top: 12px; max-width: 34ch; font-size: clamp(19px, 1.6vw, 21px); line-height: 1.42; letter-spacing: -0.018em; }
+.times-data { display: grid; gap: 12px; }
+.times-data > p { font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 52ch; }
+.times-data b { font-weight: 600; color: var(--ink); } .times-data a { color: var(--ink); text-underline-offset: 3px; }
+.times-data .times-by a { display: inline-block; padding: 4px 0; font-size: 15px; color: var(--graphite); }
+.vs { margin: 0 0 6px; display: grid; gap: 14px; }
 .vs dt { font-size: 16px; color: var(--graphite); }
-.vs dd { margin: 6px 0 0; display: flex; align-items: center; gap: 12px; font-size: clamp(18px, 1.5vw, 20px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.vs i { flex: none; width: calc(var(--w) * .58); height: 22px; min-width: 3px; border-radius: 0 4px 4px 0; background: light-dark(#8e8e93, #77777d); }
+.vs dd { margin: 6px 0 0; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.vs i { flex: none; width: calc(var(--w) * .7); height: 40px; border-radius: 0 6px 6px 0; background: light-dark(#a3a3a9, #6b6b71); }
 .vs .vs-ai dt { color: var(--ink); font-weight: 500; }
-.vs .vs-ai dd { font-weight: 600; }
 .vs .vs-ai i { background: var(--ink); }
 .studies-head h1 { font-size: clamp(32px, 9.6vw, 112px); }
 .studies-head .legal-date { max-width: 58ch; font-size: 16px; }
 .studies-head + .band { margin-top: clamp(48px, 7vw, 88px); }
-.study { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 28px clamp(32px, 6vw, 88px); margin-top: clamp(56px, 7vw, 88px); scroll-margin-top: 90px; }
-.study h3 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.06; letter-spacing: -0.04em; text-wrap: balance; }
-.study-text p { margin-top: 16px; max-width: 44ch; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
-.study-data { display: grid; gap: 14px; align-content: start; }
-.study-data p { font-size: 16px; line-height: 1.5; color: var(--graphite); max-width: 52ch; }
-.study-data .vs { margin-bottom: 12px; } .study-data b { font-weight: 600; color: var(--ink); } .study-data a { color: var(--ink); }
-@media (max-width: 760px) { .study { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) { .times { grid-template-columns: minmax(0, 1fr); gap: 18px; } .times-data { margin-top: 6px; } }

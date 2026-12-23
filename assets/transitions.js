@@ -1,4 +1,4 @@
-// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -13,8 +13,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};

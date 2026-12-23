@@ -69,7 +69,7 @@ if (nav && darks.length) {
 
 // Light or dark: follows the system until the visitor picks one. Picking the system's own scheme forgets
 // the choice, so the page goes back to following the system.
-// Two switches, same job: the round one in the nav and the labelled one in the phone menu. On the home the page changes color slowly (.theme-turn), in step with the city's sky.
+// The switch is in the footer. On the home the page changes color slowly (.theme-turn), in step with the city's sky.
 const themeBtns = [...document.querySelectorAll(".theme")];
 if (themeBtns.length) {
   const root = document.documentElement;
@@ -283,7 +283,7 @@ if (floatCta) {
 // On the home page, links to them scroll there without a reload and the address follows; arriving at
 // one scrolls to its section, and the language switch points at the same section in the other language.
 const sections = new Map([...document.querySelectorAll("main [data-path]")].map(s => [s.dataset.path, s]));
-const langLink = document.querySelector(".nav .lang"), altHome = langLink?.getAttribute("href");
+const langLink = document.querySelector(".outro .lang"), altHome = langLink?.getAttribute("href");
 const motion = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
 // "Get in touch" lands on the project chat itself, centered on screen, not on the contact heading.
 const goTo = (path, behavior) => {

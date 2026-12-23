@@ -1,6 +1,6 @@
 # Adscendo site
 
-Site of Adscendo, the custom AI agents company of Jean Menezes: the home page plus one story page per project (Prospector, Tom, Minha companhia, Sidemed, plus the studio's own story, Adscendo, linked from About). English at `/`, Portuguese at `/pt`. Static HTML, no framework.
+Site of Adscendo, the custom AI agents company of Jean Menezes: the home page plus three case studies (Tom, Prospector, Sidemed). English at `/`, Portuguese at `/pt`. Static HTML, no framework.
 
 Split from `adscendo-prospector` on 2026-10-29.
 
@@ -30,7 +30,7 @@ To add a project: add an entry to `projects` in `src/content.mjs`, put its scree
 index.html, work/<slug>/index.html         English pages (generated)
 pt/index.html, pt/work/<slug>/index.html   Portuguese pages (generated)
 ai/, pt/ia/                                AI optimization page: new website + GEO, prices, free AI check (generated from `aiPage` in src/content.mjs; linked from the home SEO section)
-websites/, apps/, pt/sites/, pt/apps/     Service pages: what's included, how we work, work, prices, questions (generated from `servicePages` in src/content.mjs; linked from the Services menu and the home tiles)
+websites/, apps/, pt/sites/, pt/apps/     Service pages: what's included, how we work, work, prices, questions (generated from `servicePages` in src/content.mjs; linked from the footer and the AI consulting page)
 ai-agent-for-orders/, pt/agente-de-ia-para-pedidos/   The order agent, step by step with sample data (generated from `aiGuides.orders`; linked from the home, the AI guides and consulting)
 partners/, pt/parceiros/                   AI partner program: 15% per closed contract (AI first; websites and apps count too), sign-up form to /api/lead (generated from `partnerPage` in src/content.mjs; linked in the footer only)
 privacy/, pt/privacidade/                  Privacy policy (generated from `privacy` in src/content.mjs; linked in the footer and on Google's sign-in screen)

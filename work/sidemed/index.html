@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sidemed: a health passport app across borders | Adscendo</title>
-<meta name="description" content="How Sidemed, a health passport app now used in 17 countries, was conceived, planned and built in-house.">
+<title>Sidemed case study: a digital health passport | Adscendo</title>
+<meta name="description" content="How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.">
 <meta property="og:site_name" content="Adscendo">
-<meta property="og:title" content="Sidemed: a health passport app across borders | Adscendo">
-<meta property="og:description" content="How Sidemed, a health passport app now used in 17 countries, was conceived, planned and built in-house.">
+<meta property="og:title" content="Sidemed case study: a digital health passport | Adscendo">
+<meta property="og:description" content="How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://adscendo.pro/assets/og/sidemed/home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="Sidemed: A health passport that carries your medical history across borders.">
+<meta property="og:image:alt" content="Sidemed: A passport for your health.">
 <link rel="canonical" href="https://adscendo.pro/work/sidemed">
 <link rel="alternate" hreflang="en" href="https://adscendo.pro/work/sidemed">
 <link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/work/sidemed">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -43,8 +43,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -70,7 +70,7 @@
     e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
   });
 })();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/sidemed#work","name":"Sidemed","headline":"A health passport that carries your medical history across borders.","description":"How Sidemed, a health passport app now used in 17 countries, was conceived, planned and built in-house.","inLanguage":"en","url":"https://adscendo.pro/work/sidemed","mainEntityOfPage":"https://adscendo.pro/work/sidemed","image":"https://adscendo.pro/assets/og/sidemed/home.jpg","creator":{"@id":"https://adscendo.pro/#jean"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://www.sidemed.com.br/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","alternateName":"Jean Menezes Magalhães","jobTitle":"Founder","url":"https://adscendo.pro/","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Sidemed","item":"https://adscendo.pro/work/sidemed"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/sidemed#work","name":"Sidemed","headline":"A passport for your health.","description":"How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.","inLanguage":"en","url":"https://adscendo.pro/work/sidemed","mainEntityOfPage":"https://adscendo.pro/work/sidemed","image":"https://adscendo.pro/assets/og/sidemed/home.jpg","creator":{"@id":"https://adscendo.pro/#jean"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://www.sidemed.com.br/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"Person","@id":"https://adscendo.pro/#jean","name":"Jean Menezes","alternateName":"Jean Menezes Magalhães","jobTitle":"Founder","url":"https://adscendo.pro/","worksFor":{"@id":"https://adscendo.pro/#org"},"sameAs":["https://www.linkedin.com/in/jean-magalhaes/","https://github.com/jeanmenezesmagalhaes"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Sidemed","item":"https://adscendo.pro/work/sidemed"}]}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -92,78 +92,48 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
-      <li class="has-menu"><a href="/work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/ai-studies">AI studies</a></li>
-    </ul>
-    <a class="lang" href="/pt/work/sidemed" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
     <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
-      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/ai-studies">AI studies</a></li></ul>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
       <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt/work/sidemed" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
-      </div>
     </nav>
   </div>
 <main id="main">
-  <section class="case-head wrap">
-    <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All work</a>
-    <h1>Sidemed</h1>
-    <p class="lede">A health passport that carries your medical history across borders.</p>
-    <div class="actions-row"><a class="btn" href="https://www.sidemed.com.br/" target="_blank" rel="noopener">Visit site<svg aria-hidden="true"><use href="#out"/></svg></a><a class="btn btn--ghost" href="https://apps.apple.com/app/apple-store/id6762412760" target="_blank" rel="noopener">App Store<svg aria-hidden="true"><use href="#out"/></svg></a><a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=br.com.sidemed" target="_blank" rel="noopener">Google Play<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-    <dl class="facts"><div><dt>What we did</dt><dd>Planned and built in-house</dd></div><div><dt>When</dt><dd>2026</dd></div><div><dt>Platform</dt><dd>iOS, Android, web</dd></div><div><dt>Status</dt><dd>Used in 17 countries</dd></div></dl>
-    <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/home.webp" width="1600" height="1000" alt="Sidemed, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status status--dark" style="background:#1957ff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/sidemed/home-m.webp" width="780" height="1688" alt="Sidemed, phone" decoding="async"></div></div></div></div>
-  </section>
-
-  <section class="band">
-    <div class="wrap chapters" data-rise=".chapter header, .chapter .text, .chapter figure">
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">01</p><h2>It started with one question.</h2></header>
-          <div class="text"><p>What happens to your medical history when you cross a border? Most of it stays behind: exams in a drawer back home, allergies only you remember, and a doctor who doesn't speak your language, often in an emergency.</p><p>Sidemed was created to close that gap.</p></div>
-        </div>
-        
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">02</p><h2>One passport for your health.</h2></header>
-          <div class="text"><p>The idea was to use something everyone already understands: a passport. One place for your medical history, allergies, medications, vaccines, blood type and emergency contacts, ready to show any doctor in seconds.</p><p>On the doctor's side, everything fits on one page, allergies first, in the doctor's own language.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/passport.webp" width="1600" height="1000" alt="Everything a doctor needs to know, on one page." loading="lazy" decoding="async"></div><figcaption>Everything a doctor needs to know, on one page.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">03</p><h2>Planned for the worst moment.</h2></header>
-          <div class="text"><p>Every decision was made for the moment Sidemed matters most: an emergency far from home, under stress, maybe with no signal.</p><ul><li><b>Seconds, not minutes</b>The essentials are one tap away.</li><li><b>Works with no signal</b>A QR code and an emergency PDF, available offline.</li><li><b>Private by design</b>End-to-end encryption, LGPD and GDPR compliance, and access you can revoke at any time.</li></ul></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/how.webp" width="1600" height="1000" alt="You choose what the doctor sees, and for how long." loading="lazy" decoding="async"></div><figcaption>You choose what the doctor sees, and for how long.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">04</p><h2>Used in 17 countries.</h2></header>
-          <div class="text"><p>We built Sidemed as an app for iPhone and Android, in English, Portuguese and Spanish, with a website that explains it in seconds.</p><p>Today, people in 17 countries carry their health history with them.</p></div>
-        </div>
-        <figure class="shot"><div class="canvas-band phones"><div class="phone"><div class="frame"><div class="screen"><div class="status status--dark" style="background:#1957ff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/sidemed/home-m.webp" width="780" height="1688" alt="sidemed.com.br on a phone." loading="lazy" decoding="async"></div></div></div></div><figcaption>sidemed.com.br on a phone.</figcaption></figure>
-      </article>
+  <article class="post">
+    <header class="post-head">
+      <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All case studies</a>
+      <h1>A passport <br>for your health.</h1>
+      <p class="lede">Allergies, medication and exams on your phone, in the doctor's language.</p>
+      <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/home.webp" width="1600" height="1000" alt="Sidemed, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status status--dark" style="background:#1957ff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/sidemed/home-m.webp" width="780" height="1688" alt="Sidemed, phone" decoding="async"></div></div></div></div>
+    </header>
+    <div class="post-text">
+      <p>You get sick on a trip. The exams are in a drawer at home, the allergies are in your head, and the doctor doesn't speak your language.</p>
+      <p>Sidemed puts all of it on your phone. It was created in 2026 by Adscendo's founder, and people in 17 countries use it.</p>
+      <h2>From the drawer to the phone</h2>
+      <table class="versus"><thead><tr><th scope="col">Step</th><th scope="col">Before</th><th scope="col">With Sidemed</th></tr></thead><tbody><tr><th scope="row">Keep</th><td data-h="Before">Exams in drawers and photo galleries</td><td data-h="With Sidemed">Allergies, medication, exams and vaccines in one place</td></tr><tr><th scope="row">Translate</th><td data-h="Before">Explaining from memory</td><td data-h="With Sidemed">The app shows everything in English, Spanish or Portuguese</td></tr><tr><th scope="row">Show</th><td data-h="Before">Papers and photos</td><td data-h="With Sidemed">A QR code the doctor opens without installing anything</td></tr><tr><th scope="row">Protect</th><td data-h="Before">A photo left on someone else's phone</td><td data-h="With Sidemed">You choose what the doctor sees and for how long</td></tr></tbody></table>
+      <h2>One page for the doctor</h2>
+      <p>The doctor gets everything on one page, with allergies first.</p>
+      <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/passport.webp" width="1600" height="1000" alt="What a doctor needs to know, on one page." loading="lazy" decoding="async"></div><figcaption>What a doctor needs to know, on one page.</figcaption></figure>
+      <h2>You decide who sees it</h2>
+      <p>Before showing it, you choose what the doctor sees and for how long. When the time is up, access ends on its own.</p>
+      <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/how.webp" width="1600" height="1000" alt="The choice comes before the QR code." loading="lazy" decoding="async"></div><figcaption>The choice comes before the QR code.</figcaption></figure>
+      <h2>And in your company?</h2>
+      <p>If important information in your company lives in paper, photos and people's memory, it can become software. We learn how it works today and build it.</p>
+      <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a><a class="btn btn--ghost" href="https://www.sidemed.com.br/" target="_blank" rel="noopener">Visit site<svg aria-hidden="true"><use href="#out"/></svg></a></div>
     </div>
-  </section>
+  </article>
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
-      <a class="next" href="/work/adscendo">
-        <p class="eyebrow">Next project</p>
-        <h2>Adscendo<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-        <p>Who we are, and how we put AI agents to work inside small and mid-size companies.</p>
+      <a class="next" href="/work/tom">
+        <p class="next-label">Next case study</p>
+        <h2>Tom<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+        <p>Travel insurance from quote to support, with no paper and no forms. A Sidemed product.</p>
       </a>
       <a class="btn btn--light" href="/#contact">Schedule a meeting</a>
     </div>
@@ -192,7 +162,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt/work/sidemed" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt/work/sidemed" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

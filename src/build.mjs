@@ -131,28 +131,19 @@ ${GA_ID ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_I
 <body>
 ${icons}`;
 
-// A nav item whose menu drops down on hover or keyboard focus (CSS only); the item itself still links to
-// its section. Items are [href, title, line].
-const chevron = `<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const dropdown = (href, label, items) => `<li class="has-menu"><a href="${href}">${label}${chevron}</a><div class="menu"><div class="menu-panel">${items.map(([h, b, line]) => `<a href="${h}"><b>${b}</b>${line ? `<span>${line}</span>` : ""}</a>`).join("")}</div></div></li>`;
 const bestOff = Math.max(...Object.values(quote).map(q => q.off));
-// Phones and small tablets: the links fold into a sheet behind the menu button, with the language and
-// dark mode at its foot (site.js opens it; without JavaScript the button stays hidden).
+// The menu: three plain links and the one action (user decision, 2026-12-23: clean and minimal). Language and dark mode are
+// in the footer. On phones the links fold into a sheet behind the menu button (site.js).
+const navLinks = (lang, altPath) => [[consultoriaPath, "consulting"], [workPath, "work"], [studiesPath, "studies"]]
+  .map(([to, key]) => `<li><a href="${to(lang)}"${to(other(lang)) === altPath ? ` aria-current="page"` : ""}>${ui[lang].nav[key]}</a></li>`).join("");
 // `cta` ({ href, label, attrs }) replaces "Get in touch" in the nav, the sheet and the floating button.
 const ctaLink = (lang, cta) => cta || { href: sectionHref(lang, "contact"), label: ui[lang].nav.cta, attrs: "" };
 const sheet = (lang, altPath, cta) => {
-  const t = ui[lang], c = ctaLink(lang, cta);
-  const group = (label, items) => `<p class="sheet-label">${label}</p><ul>${items.map(([h, b]) => `<li><a href="${h}">${b}</a></li>`).join("")}</ul>`;
+  const c = ctaLink(lang, cta);
   return `<div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      ${group(t.nav.services, t.menu.services.map(x => [toPath(lang, x.to), x.h]))}
-      ${group(t.nav.work, [...projects.filter(p => p.inWork !== false).map(p => [casePath(lang, p.slug), p[lang].name]), [workPath(lang), t.menu.allWork]])}
-      <ul class="sheet-more"><li><a href="${studiesPath(lang)}">${t.nav.studies}</a></li></ul>
+      <ul>${navLinks(lang, altPath)}</ul>
       <a class="btn sheet-cta" href="${c.href}"${c.attrs}>${c.label}</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}"><svg aria-hidden="true"><use href="#flag-${other(lang)}"/></svg>${t.other}</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden>${icon("moon")}${icon("sun")}${t.darkMode}</button>
-      </div>
     </nav>
   </div>`;
 };
@@ -169,16 +160,7 @@ ${offer ? `<div class="offer" role="region" aria-label="${t.offer.label}">
 ` : ""}<header class="nav${clear ? " nav--clear" : ""}" id="top">
   <div class="wrap">
     <a class="brand" href="${homePath(lang)}" aria-label="Adscendo">${icon("cloud")}<span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      ${dropdown(sectionHref(lang, "build"), t.nav.services, t.menu.services.map(x => [toPath(lang, x.to), x.h, x.p]))}
-      ${dropdown(workPath(lang), t.nav.work, [
-        ...projects.filter(p => p.inWork !== false).map(p => [casePath(lang, p.slug), p[lang].name, p[lang].kind]),
-        [workPath(lang), t.menu.allWork],
-      ])}
-      <li><a href="${studiesPath(lang)}">${t.nav.studies}</a></li>
-    </ul>
-    <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}" aria-label="${t.switchTo}" title="${t.switchTo}"><svg aria-hidden="true"><use href="#flag-${lang}"/></svg>${lang.toUpperCase()}</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="${t.darkMode}" title="${t.darkMode}" hidden>${icon("moon")}${icon("sun")}</button>
+    <ul>${navLinks(lang, altPath)}</ul>
     <a class="btn btn--sm" href="${c.href}"${c.attrs}>${c.label}</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="${t.menuOpen}" data-open="${t.menuOpen}" data-close="${t.menuClose}" hidden><i></i><i></i></button>
   </div>
@@ -216,7 +198,8 @@ const footer = (lang, altPath, { cta } = {}) => {
         <span>&copy; 2026 Adscendo</span>
         <a href="${servicePath(lang, "websites")}">${t.web}</a>
         <a href="${privacyPath(lang)}">${t.privacy}</a>
-        <a href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}">${t.other}</a>
+        <a class="lang" href="${altPath}" hreflang="${other(lang)}" lang="${other(lang)}" title="${t.switchTo}">${t.other}</a>
+        <button class="theme" type="button" aria-pressed="false" hidden>${icon("moon")}${icon("sun")}${t.darkMode}</button>
         <a class="to-top" href="#top">${t.backTop}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -263,7 +246,7 @@ const projCard = (p, lang, { cta = false } = {}) => {
   const d = p[lang], t = ui[lang];
   const btn = cta && p.cta ? `<a class="btn btn--sm cta" href="${p.ctaUrl || p.url}" target="_blank" rel="noopener">${t[p.cta]}${icon("out")}</a>` : "";
   return `<li class="proj"${p.tint ? ` style="--tint:${p.tint}"` : ""}>
-        <div class="text"><p class="eyebrow">${d.kind}</p><h3>${d.name}</h3><p>${d.summary}</p><div class="proj-actions"><a class="link stretch" href="${casePath(lang, p.slug)}">${t.readStory}${icon("arrow")}</a>${btn}</div></div>
+        <div class="text"><h3>${d.name}</h3><p>${d.summary}</p><div class="proj-actions"><a class="link stretch" href="${casePath(lang, p.slug)}">${t.readStory}${icon("arrow")}</a>${btn}</div></div>
         <div class="media">${p.cardDuo ? `<div class="duo duo--card">${shot(p, lang, `${d.name}, site`)}${phone(coverPhone(p, lang), `${d.name}, app`, false, p.phoneBar)}</div>` : shot(p, lang, d.name)}</div>
       </li>`;
 };
@@ -285,9 +268,18 @@ const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=docu
 const cookieBanner = k => META_PIXEL ? `<div class="cc" role="region" aria-label="${k.label}"><p>${k.text} <a href="${k.href}">${k.more}</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">${k.deny}</button><button type="button" class="btn btn--sm" data-consent="granted">${k.accept}</button></div></div>
 ` : "";
 
-// Two bars on one scale: a study's comparison, on the home. The value is written beside the bar,
-// so the bar itself is hidden from screen readers.
-const bars = rows => { const max = Math.max(...rows.map(r => r[1])); return `<dl class="vs">${rows.map(([h, n, text, ai]) => `<div${ai ? ` class="vs-ai"` : ""}><dt>${h}</dt><dd><i aria-hidden="true" style="--w:${+(n / max * 100).toFixed(1)}%"></i>${text}</dd></div>`).join("")}</dl>`; };
+// The home's chart: one study at a time, always on the same scale. Without AI is one unit (--n: 1), with AI is --n units, so the
+// gray bar never moves and the black one grows. home.js changes the topic; without JavaScript they all show, one under the other.
+const gain = (st, lang) => `<div class="gain" data-gain>
+        <div class="gain-tabs" role="tablist" aria-label="${esc(st.numbersTitle)}">${st.numbers.map((x, n) => `<button type="button" role="tab" id="tab-${x.id}" aria-controls="gain-${x.id}" aria-selected="${n === 0}">${x.h}</button>`).join("")}</div>
+        <div class="gain-stage">${st.numbers.map((x, n) => `
+          <div class="gain-panel${n ? "" : " is-on"}" role="tabpanel" id="gain-${x.id}" aria-labelledby="tab-${x.id}">
+            <h3>${x.h}</h3>
+            <dl>${x.bars.map(([label, v, text, ai]) => `<div${ai ? ` class="ai"` : ""}><dt>${label}</dt><dd><i aria-hidden="true" style="--n:${+(v / x.bars[0][1]).toFixed(3)}"></i>${text}</dd></div>`).join("")}</dl>
+            <p>${x.short} <a href="${studiesPath(lang)}#${x.id}">${x.by}</a></p>
+          </div>`).join("")}
+        </div>
+      </div>`;
 
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
@@ -365,11 +357,9 @@ const homePage = lang => {
   </section>
 
   <section class="band band--gray" id="${lang === "pt" ? "numeros" : "numbers"}">
-    <div class="wrap" data-rise=".h2, .gain li, .job">
+    <div class="wrap" data-rise=".h2, .gain, .job">
       <h2 class="h2">${st.numbersTitle}</h2>
-      <ul class="gain">
-        ${st.numbers.map(x => `<li><p class="gain-x">${x.x}</p><h3>${x.h}</h3><p>${x.short}</p>${bars(x.bars)}<a href="${studiesPath(lang)}#${x.id}">${x.by}</a></li>`).join("\n        ")}
-      </ul>
+      ${gain(st, lang)}
       <div class="job" ${sectionAttrs(lang, "build")}><h2>${sh.text}</h2><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
     </div>
   </section>
@@ -414,49 +404,37 @@ const casePage = (lang, i) => {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CreativeWork", "@id": abs(`${path}#work`), name: d.name, headline: d.tagline, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: abs(image.src), creator: { "@id": abs(p.slug === "sidemed" ? "/#jean" : "/#org") }, isPartOf: { "@id": abs(workPath(lang)) }, ...(p.url ? { sameAs: p.url } : {}) },
+      { "@type": "CreativeWork", "@id": abs(`${path}#work`), name: d.name, headline: d.h1.join(" "), description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: abs(image.src), creator: { "@id": abs(p.slug === "sidemed" ? "/#jean" : "/#org") }, isPartOf: { "@id": abs(workPath(lang)) }, ...(p.url ? { sameAs: p.url } : {}) },
       orgStub(), ...(p.slug === "sidemed" ? [founderStub()] : []), // Sidemed is Jean's, not Adscendo's
       ...(SITE ? [{ "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Adscendo", item: abs(homePath(lang)) },
-        { "@type": "ListItem", position: 2, name: workPage[lang].name || (lang === "en" ? "Work" : "Projetos"), item: abs(workPath(lang)) },
+        { "@type": "ListItem", position: 2, name: workPage[lang].name, item: abs(workPath(lang)) },
         { "@type": "ListItem", position: 3, name: d.name, item: abs(path) },
       ] }] : []),
     ],
   };
-  const actions = [
-    p.url ? `<a class="btn" href="${p.url}" target="_blank" rel="noopener">${p.cta === "trial" ? t.trial : t.visit}${icon("out")}</a>` : "",
-    ...(p.links || []).map(l => `<a class="btn btn--ghost" href="${l.href}" target="_blank" rel="noopener">${l[lang]}${icon("out")}</a>`),
-  ].filter(Boolean).join("");
-  // Title and text share a row of their own; the figure sits below it, so the sticky title can only
-  // travel alongside its own text and never across the image.
-  const chapters = d.chapters.map((ch, n) => `<article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">${String(n + 1).padStart(2, "0")}</p><h2>${ch.h}</h2></header>
-          <div class="text">${ch.p.map(x => `<p>${x}</p>`).join("")}${ch.list ? `<ul>${ch.list.map(([b, s]) => `<li><b>${b}</b>${s}</li>`).join("")}</ul>` : ""}</div>
-        </div>
-        ${ch.fig ? figure(ch.fig, p, lang) : ""}
-      </article>`).join("\n      ");
-  return head({ lang, title: d.seoTitle || `${d.name}. ${d.tagline} | Adscendo`, description: d.description, path, altPath, ld, image, imageAlt: `${d.name}: ${d.tagline}` }) + nav(lang, altPath) + `
+  const actions = p.url ? `<a class="btn btn--ghost" href="${p.url}" target="_blank" rel="noopener">${p.cta === "trial" ? t.trial : t.visit}${icon("out")}</a>` : "";
+  return head({ lang, title: d.seoTitle, description: d.description, path, altPath, ld, image, imageAlt: `${d.name}: ${d.h1.join(" ")}` }) + nav(lang, altPath) + `
 <main id="main">
-  <section class="case-head wrap">
-    <a class="back" href="${workPath(lang)}">${icon("arrow")}${t.back}</a>
-    <h1>${d.name}</h1>
-    <p class="lede">${d.tagline}</p>
-    ${actions ? `<div class="actions-row">${actions}</div>` : ""}
-    <dl class="facts">${d.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-    ${duo(p, lang, true)}
-  </section>
-
-  <section class="band">
-    <div class="wrap chapters" data-rise=".chapter header, .chapter .text, .chapter figure">
-      ${chapters}
+  <article class="post">
+    <header class="post-head">
+      <a class="back" href="${workPath(lang)}">${icon("arrow")}${t.back}</a>
+      <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
+      <p class="lede">${d.lede}</p>
+      ${duo(p, lang, true)}
+    </header>
+    <div class="post-text">
+      ${running(d, p, lang)}
+      <h2>${d.closing.h}</h2>
+      <p>${d.closing.p}</p>
+      <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${t.nav.cta}</a>${actions}</div>
     </div>
-  </section>
+  </article>
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
       <a class="next" href="${casePath(lang, next.slug)}">
-        <p class="eyebrow">${t.next}</p>
+        <p class="next-label">${t.next}</p>
         <h2>${next[lang].name}${icon("arrow")}</h2>
         <p>${next[lang].summary}</p>
       </a>
@@ -673,7 +651,7 @@ ${d.about ? `  <section class="band band--gray">
     <div class="wrap founder" data-rise=".portrait, .h2, .body">
       ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${home[lang].founderRole}</span></figcaption></figure>` : ""}
       <h2 class="h2">${d.aboutTitle}</h2>
-      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row"><a class="btn" href="${contactHref}">${d.ctaMain}</a><a class="link" href="${casePath(lang, "adscendo")}">${ui[lang].studioStory}${icon("arrow")}</a></p></div>
+      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row"><a class="btn" href="${contactHref}">${d.ctaMain}</a></p></div>
     </div>
   </section>
 
@@ -831,6 +809,17 @@ const guidePageHtml = (lang, key) => {
 ` + footer(lang, altPath);
 };
 
+// A piece of running text (the article and the case studies): a paragraph, { id, t } one with an anchor, an array a list, { chart },
+// { steps, rows } a before-and-after table, { fig } a picture of the project `p`.
+const part = (d, p, lang) => x =>
+  x.chart ? chart(x, d)
+  : x.fig ? figure(x.fig, p, lang)
+  : x.steps ? `<table class="versus"><thead><tr>${x.steps.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${x.rows.map(([a, was, now]) => `<tr><th scope="row">${a}</th><td data-h="${x.steps[1]}">${was}</td><td data-h="${x.steps[2]}">${now}</td></tr>`).join("")}</tbody></table>`
+  : Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>`
+  : x.id ? `<p id="${x.id}">${x.t}</p>` : `<p>${x}</p>`;
+const running = (d, p, lang) => `${d.intro.map(part(d, p, lang)).join("\n      ")}
+      ${d.sections.map(x => `<h2>${x.h}</h2>\n      ${x.p.map(part(d, p, lang)).join("\n      ")}`).join("\n      ")}`;
+
 // A chart of the article, newspaper style: the finding as its title, what is counted, the drawing, the source. HTML and CSS
 // only, except the two lines of "lines". The drawing is hidden from screen readers, which get the same data as a sentence.
 const chart = (c, d) => {
@@ -868,7 +857,6 @@ const studiesPageHtml = lang => {
       ] },
     ],
   };
-  const part = x => x.chart ? chart(x, d) : Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : x.id ? `<p id="${x.id}">${x.t}</p>` : `<p>${x}</p>`;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath) + `
 <main id="main">
   <article class="post">
@@ -879,8 +867,7 @@ const studiesPageHtml = lang => {
     </header>
     <img class="post-cover" src="/assets/city/night.webp" alt="${d.coverAlt}" width="1920" height="1080">
     <div class="post-text">
-      ${d.intro.map(part).join("\n      ")}
-      ${d.sections.map(x => `<h2>${x.h}</h2>\n      ${x.p.map(part).join("\n      ")}`).join("\n      ")}
+      ${running(d)}
     </div>
     <footer class="post-end">
       <div class="post-by">${founderPhoto ? `<img src="${founderPhoto}" alt="" width="840" height="1050" loading="lazy">` : ""}<p><b>${d.by}</b> ${d.dated}</p></div>
@@ -995,7 +982,7 @@ const consultoriaPageHtml = lang => {
     <div class="wrap founder" data-rise=".portrait, .h2, .body">
       ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${home[lang].founderRole}</span></figcaption></figure>` : ""}
       <h2 class="h2">${d.aboutTitle}</h2>
-      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row">${mainBtn()}<a class="link" href="${casePath(lang, "adscendo")}">${t.studioStory}${icon("arrow")}</a></p></div>
+      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row">${mainBtn()}</p></div>
     </div>
   </section>
 
@@ -1018,9 +1005,7 @@ const consultoriaPageHtml = lang => {
 ` + footer(lang, altPath, { cta: wa ? main : undefined });
 };
 
-// Every project in one place, the "See all work" page: an asymmetric wall of tiles and no other text.
-// Each tile carries the project's name, a few words (`workPage.tiles`) and a screenshot bleeding off its
-// corner; its size and picture come from the same entry (site.css lays the sizes out on a 6-column grid).
+// The case studies page: the three projects as wide cards, Tom first and larger.
 const workPageHtml = lang => {
   const d = workPage[lang], path = workPath(lang), altPath = workPath(other(lang));
   const ld = {
@@ -1031,26 +1016,13 @@ const workPageHtml = lang => {
       orgStub(), siteStub(),
     ],
   };
-  const tiles = projects.map((p, n) => {
-    const x = workPage.tiles[p.slug] || { size: "sq", pic: "wide" };
-    const phonePic = x.pic === "phone" && coverPhone(p, lang);
-    const im = phonePic || cover(p, lang);
-    // Small tiles get a smaller copy of the screenshot (src/thumbs.mjs writes them), big ones the full size.
-    const w = phonePic ? 480 : 800, small = im.src.replace(/\.webp$/, `.${w}.webp`);
-    const big = x.size === "xl" || x.size === "full";
-    const sizes = phonePic ? "(max-width: 720px) 30vw, 16vw" : big ? "(max-width: 720px) 90vw, 66vw" : "(max-width: 720px) 45vw, 28vw";
-    const srcset = existsSync(join(ROOT, small)) ? ` srcset="${small} ${w}w, ${im.src} ${im.w}w" sizes="${sizes}"` : "";
-    const pic = `<img src="${im.src}"${srcset} width="${im.w}" height="${im.h}" alt=""${n === 0 ? ` fetchpriority="high"` : ` loading="lazy"`} decoding="async">`;
-    return `<li class="wt wt--${x.size}${phonePic ? " wt--phone" : ""}${p.window ? " wt--window" : ""}"${p.tint ? ` style="--tint:${p.tint}"` : ""}>
-        <a href="${casePath(lang, p.slug)}"><h2>${p[lang].name}</h2><p>${x[lang]}</p><span class="wt-pic">${pic}</span></a>
-      </li>`;
-  }).join("\n      ");
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image: ogImage(cover(projects[0], lang)), imageAlt: d.h1 }) + nav(lang, altPath) + `
 <main id="main">
-  <section class="wall wrap">
-    <h1 class="sr-only">${d.h1}</h1>
-    <ul class="wall-grid">
-      ${tiles}
+  <section class="cases wrap">
+    <h1>${d.h1}</h1>
+    <p class="lede">${d.lede}</p>
+    <ul class="projects">
+      ${projects.map(p => projCard(p, lang)).join("\n      ")}
     </ul>
   </section>
 </main>

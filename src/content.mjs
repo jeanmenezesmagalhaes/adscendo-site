@@ -11,8 +11,8 @@ export const sections = {
 };
 // Addresses of sections the home no longer has (three sections since 2026-12-23), and the page that took their place.
 export const moved = {
-  en: { portfolio: "work", "how-we-work": "consultoria", faq: "agents" },
-  pt: { portfolio: "work", "como-trabalhamos": "consultoria", perguntas: "agents" },
+  en: { portfolio: "work", "how-we-work": "consultoria", faq: "agents", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
+  pt: { portfolio: "work", "como-trabalhamos": "consultoria", perguntas: "agents", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
 };
 
 export const contact = {
@@ -27,10 +27,8 @@ export const contact = {
 
 export const ui = {
   en: {
-    nav: { services: "What we do", work: "Projects", studies: "AI studies", cta: "Schedule a meeting" },
-    // Drop-down under "Services" in the nav, also the phone menu's list (`to`: a service page key,
-    // "consultoria" for the AI consulting page, "ai" for the AI page or a home section id). The one under
-    // "Portfolio" lists the projects, then `allWork`.
+    nav: { consulting: "AI consulting", work: "Our work", studies: "AI studies", cta: "Schedule a meeting" },
+    // The services, for search engines (`to`: "consultoria" or an AI guide). The menu has one link: it is all AI consulting.
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
@@ -38,22 +36,19 @@ export const ui = {
         { h: "AI automation", p: "For what your team copies and pastes", to: "automation" },
         { h: "AI agents", p: "Orders, payments, purchasing and scheduling", to: "agents" },
       ],
-      allWork: "See all work",
     },
     other: "Português", otherShort: "PT", switchTo: "Mudar para português", darkMode: "Dark mode", web: "Websites and apps",
     menuOpen: "Open menu", menuClose: "Close menu",
     skip: "Skip to content",
     // Strip above the nav on the website and app pages (the prices are theirs); {p} is the largest launch discount in `quote`.
     offer: { label: "Last launch spots", text: "Our first projects are signed, and only a few spots are left at up to {p}% off.", cta: "Claim yours", close: "Close" },
-    readStory: "Read the full story",
+    readStory: "Read the case study",
     learnMore: "Learn more",
-    back: "All work",
+    back: "All case studies",
     visit: "Visit site",
     trial: "Try it free",
-    seeIt: "See it for yourself",
     download: "Download free now",
-    studioStory: "Read about Adscendo",
-    next: "Next project",
+    next: "Next case study",
     footer: "An AI implementation agency.",
     backTop: "Back to top",
     privacy: "Privacy",
@@ -62,7 +57,7 @@ export const ui = {
     googleProfile: "Business Profile",
   },
   pt: {
-    nav: { services: "O que fazemos", work: "Projetos", studies: "Estudos", cta: "Agendar uma reunião" },
+    nav: { consulting: "Consultoria de IA", work: "Cases", studies: "Estudos", cta: "Agendar uma reunião" },
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
@@ -70,21 +65,18 @@ export const ui = {
         { h: "Automação com IA", p: "Para o que sua equipe copia e cola", to: "automation" },
         { h: "Agentes de IA", p: "Pedidos, cobrança, compras e agenda", to: "agents" },
       ],
-      allWork: "Ver todos os trabalhos",
     },
     other: "English", otherShort: "EN", switchTo: "Switch to English", darkMode: "Modo escuro", web: "Sites e apps",
     menuOpen: "Abrir menu", menuClose: "Fechar menu",
     skip: "Pular para o conteúdo",
     offer: { label: "Últimas vagas de lançamento", text: "Já fechamos os primeiros projetos e restam poucas vagas com até {p}% de desconto.", cta: "Garanta a sua", close: "Fechar" },
-    readStory: "Ler a história completa",
+    readStory: "Ler o case",
     learnMore: "Saiba mais",
-    back: "Todos os trabalhos",
+    back: "Todos os cases",
     visit: "Ver site",
     trial: "Teste grátis",
-    seeIt: "Acesse e veja você mesmo",
     download: "Baixe grátis agora",
-    studioStory: "Conhecer a Adscendo",
-    next: "Próximo projeto",
+    next: "Próximo case",
     footer: "Agência de implementação de IA.",
     backTop: "Voltar ao topo",
     privacy: "Privacidade",
@@ -93,29 +85,21 @@ export const ui = {
   },
 };
 
-// The "See all work" page (/work, /pt/work): a wall of tiles, one per project in `projects`, in that order.
-// h1 is for screen readers and search only; the page shows no text besides the tiles.
+// The case studies page (/work, /pt/work): the three projects (user decision, 2026-12-23), Tom first.
 export const workPage = {
   en: {
-    title: "Our work: products, apps and websites | Adscendo",
-    description: "Every product, app and website Adscendo has designed and built, from a health passport used in 17 countries to AI tools for sales, job search and email.",
-    h1: "Our work.",
+    name: "Case studies",
+    title: "AI case studies: Tom, Prospector and Sidemed | Adscendo",
+    description: "Three operations built by Adscendo and its founder: travel insurance sold in a conversation, customers found by AI and a digital health passport.",
+    h1: "Case studies.",
+    lede: "Three operations built to run without paper or spreadsheets.",
   },
   pt: {
-    title: "Nosso trabalho: produtos, apps e sites | Adscendo",
-    description: "Produtos, apps e sites que a Adscendo desenhou e construiu, de um passaporte de saúde usado em 17 países a ferramentas de IA para vendas, vagas e email.",
-    h1: "Nosso trabalho.",
-  },
-  // One tile per project. size: xl 4×3, tall 2×3, sq 2×2, full 6×3 (columns × rows on a computer).
-  // pic: "phone" uses the project's phone screenshot (tall tiles), "wide" its computer one.
-  tiles: {
-    prospector: { size: "xl", pic: "wide", en: "Finds customers with AI", pt: "Encontra clientes com IA" },
-    tom: { size: "tall", pic: "phone", en: "Travel insurance by chat", pt: "Seguro viagem por conversa" },
-    "minha-companhia": { size: "tall", pic: "phone", en: "Care for older parents", pt: "Cuidado para os pais" },
-    sidemed: { size: "tall", pic: "phone", en: "Global health passport", pt: "Passaporte de saúde global" },
-    adscendo: { size: "full", pic: "wide", en: "The studio", pt: "O estúdio" },
-    blip: { size: "tall", pic: "phone", en: "AI job search", pt: "Busca de vagas com IA" },
-    orbit: { size: "full", pic: "wide", en: "AI productivity app", pt: "App de produtividade com IA" },
+    name: "Cases",
+    title: "Cases de IA: Tom, Prospector e Sidemed | Adscendo",
+    description: "Três operações construídas pela Adscendo e por seu fundador: seguro viagem vendido numa conversa, clientes encontrados por IA e um passaporte de saúde digital.",
+    h1: "Cases.",
+    lede: "Três operações feitas para funcionar sem papel e sem planilha.",
   },
 };
 
@@ -478,7 +462,7 @@ export const aiPage = {
 // anchors of "How it works" and the projects (the home's consulting block links to the latter). `work`
 // lists the projects shown as proof. Keep every claim true to the rest of the site.
 export const consultoriaPage = {
-  work: ["prospector", "blip", "orbit", "minha-companhia", "sidemed"],
+  work: ["tom", "prospector", "sidemed"],
   en: {
     slug: "ai-consulting",
     howId: "how-it-works",
@@ -520,7 +504,7 @@ export const consultoriaPage = {
     ],
     howCta: "Start with an assessment",
     workTitle: "Projects we've built.",
-    workLede: "With AI, Prospector finds new customers and writes the first email, Blip finds jobs and tailors resumes, and Orbit brings email, calendar and tasks together on the Mac.",
+    workLede: "Tom sells travel insurance in a conversation, Prospector finds customers and Sidemed takes a medical history to any doctor.",
     aboutTitle: "You talk to the person who builds it.",
     about: [
       "The consulting is led by <strong>Jean Menezes</strong>, founder of Adscendo. Before that, he spent years designing and building digital products for enterprise companies, with projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser.",
@@ -598,7 +582,7 @@ export const consultoriaPage = {
     ],
     howCta: "Começar pelo diagnóstico",
     workTitle: "Projetos que construímos.",
-    workLede: "Com IA, o Prospector encontra clientes e escreve emails, o Blip procura vagas e adapta currículos, e o Orbit junta email, agenda e tarefas no Mac.",
+    workLede: "O Tom vende seguro viagem numa conversa, o Prospector encontra clientes e a Sidemed leva o histórico de saúde a qualquer médico.",
     aboutTitle: "Você fala com quem constrói.",
     about: [
       "A consultoria é conduzida pelo <strong>Jean Menezes</strong>, fundador da Adscendo. Antes dela, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, e trabalhou em projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser.",
@@ -1204,8 +1188,8 @@ export const costPage = {
 
 export const servicePages = {
   websites: {
-    hero: "minha-companhia",
-    work: ["minha-companhia", "sidemed", "adscendo"],
+    hero: "tom",
+    work: ["tom", "sidemed", "prospector"],
     prices: true,
     serviceType: "Web design",
     en: {
@@ -1301,7 +1285,7 @@ export const servicePages = {
   },
   apps: {
     hero: "sidemed",
-    work: ["tom", "sidemed", "prospector", "orbit", "blip", "minha-companhia"],
+    work: ["tom", "sidemed", "prospector"],
     prices: false,
     serviceType: "Mobile and web app development",
     en: {
@@ -1322,7 +1306,7 @@ export const servicePages = {
         ["Connected to what you use", "Sign-in, payments, booking, maps and the services you already rely on, working together in one app."],
       ],
       workTitle: "Apps we've built.",
-      workLede: "A health passport used in 17 countries, our own sales tool and a marketplace for families.",
+      workLede: "Travel insurance sold in a conversation, a health passport used in 17 countries and our own sales tool.",
       pricesTitle: "How pricing works.",
       pricesLede: "Every app is different, so there's no price list. After a free first call, we send you a proposal with what's included and what it costs, before any work starts.",
       faqTitle: "Questions about apps.",
@@ -1352,7 +1336,7 @@ export const servicePages = {
         ["Conectado ao que você usa", "Login, pagamentos, agendamento, mapas e os serviços que você já usa, funcionando juntos num app só."],
       ],
       workTitle: "Apps que construímos.",
-      workLede: "Um passaporte de saúde usado em 17 países, nossa própria ferramenta de vendas e um marketplace para famílias.",
+      workLede: "Seguro viagem vendido numa conversa, um passaporte de saúde usado em 17 países e nossa própria ferramenta de vendas.",
       pricesTitle: "Como funciona o preço.",
       pricesLede: "Cada app é diferente, por isso não existe tabela de preços. Depois de uma primeira conversa gratuita, mandamos uma proposta com o que está incluído e quanto custa, antes de qualquer trabalho começar.",
       faqTitle: "Perguntas sobre apps.",
@@ -1576,8 +1560,104 @@ const img = (src, w, h) => ({ src: `/assets/work/${src}`, w, h });
 
 export const projects = [
   {
+    slug: "tom",
+    tint: "#f4e6ea", // card hover tone: a light rosé of Tom's wine #8e3b4f
+    cardDuo: true, // the card shows the site and the app together
+    cta: "visit",
+    url: "https://falacomotom.com.br/",
+    host: "falacomotom.com.br",
+    cover: img("tom/hero.webp", 1600, 1000),
+    coverPt: img("tom/hero.pt.webp", 1600, 1000),
+    coverPhone: img("tom/plan-m.webp", 780, 1595),
+    coverPhonePt: img("tom/plan-m.pt.webp", 780, 1595),
+    phoneBar: "#fff",
+    // Tom is not an insurer: its terms say the partner insurer guarantees the policy. Never write "seguradora" about it.
+    en: {
+      name: "Tom",
+      h1: ["Travel insurance,", "fully digital."],
+      lede: "Tom quotes, takes the payment and looks after the customer. No paper and no forms.",
+      summary: "Travel insurance from quote to support, with no paper and no forms. A Sidemed product.",
+      seoTitle: "Tom case study: travel insurance, fully digital | Adscendo",
+      description: "How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume.",
+      intro: [
+        "Buying travel insurance usually takes many hands. Someone prepares the quote, sends the proposal, checks the payment, emails the policy and helps the customer when something goes wrong. Every step takes time, and that cost ends up in the price.",
+        "Tom was born to take that weight away. It is a product of Sidemed, the company of Adscendo's founder, and we built the whole operation.",
+      ],
+      sections: [
+        { h: "Every step became software", p: [
+          { steps: ["Step", "The usual way", "With Tom"], rows: [
+            ["Quote", "A form, then waiting for a proposal", "A conversation with the AI agent"],
+            ["Payment", "Someone sends the bill and checks it", "Pix, card or NuPay, inside the app"],
+            ["Policy", "A file lost in the inbox", "Kept in the app"],
+            ["Support", "Office hours and a phone queue", "The agent answers 24 hours a day, in 3 languages"],
+            ["Cancellation", "Calls and emails", "Requested in the app, with a reference number"],
+            ["Agency sales", "Portal, spreadsheet and collecting payment", "The agency asks for the quote, the customer pays in the app"],
+          ] },
+          "Coverage and claims stay with the partner insurer. And when a customer wants to talk to a person, Tom calls someone from the team.",
+        ] },
+        { h: "The quote is a conversation", p: [
+          "Tom asks where you're going and when. Then it shows the plans with prices, and you pay in a few taps.",
+          { fig: { kind: "phones", imgs: [img("tom/ask-m.webp", 780, 1595), img("tom/plan-m.webp", 780, 1595), img("tom/pay-m.webp", 780, 1595)], cap: "Where to, which plan and the payment, in the same app." } },
+        ] },
+        { h: "The agency just asks for a quote", p: [
+          "A travel agency asks the AI agent it already uses for a quote. The insurance shows up in the customer's app, the customer pays, and the agency follows its commission in the portal.",
+          { fig: { kind: "browser", img: img("tom/agencies.webp", 1600, 1000), cap: "The page where agencies connect Tom to their own AI agent." } },
+        ] },
+        { h: "Lower cost, higher volume", p: [
+          "When software quotes, charges and answers, selling one more policy adds almost no work for the team. That is Tom's bet: spend less on each sale and sell travel insurance in volume.",
+          "Today Tom is in early access on iPhone. Android comes next.",
+        ] },
+        { h: "What we built", p: [
+          ["<b>The app</b>, with the conversation, the payment and the policy.", "<b>The AI agent</b>, which quotes and answers customers.", "<b>The systems behind it</b>, for quotes, payments and the support team.", "<b>The agency portal</b>, with sales and commissions.", "<b>The brand and the site</b>."],
+        ] },
+      ],
+      closing: { h: "And in your company?", p: "Almost every business has a quote, a payment and a support request that pass through many hands. We learn that path and build the AI that takes it over." },
+    },
+    pt: {
+      name: "Tom",
+      h1: ["Seguro viagem,", "100% digital."],
+      lede: "O Tom faz a cotação, recebe o pagamento e atende o cliente. Sem papel e sem formulário.",
+      summary: "Seguro viagem da cotação ao atendimento, sem papel e sem formulário. Um produto da Sidemed.",
+      seoTitle: "Case Tom: seguro viagem 100% digital | Adscendo",
+      description: "Como o Tom, um produto da Sidemed, transformou cotação, pagamento, atendimento e venda por agências em sistema, para gastar menos por venda e vender em volume.",
+      intro: [
+        "Contratar um seguro viagem costuma passar por muitas mãos. Alguém faz a cotação, manda a proposta, confere o pagamento, envia a apólice e atende o cliente quando algo dá errado. Cada etapa toma tempo, e esse custo entra no preço.",
+        "O Tom nasceu para tirar esse peso. É um produto da Sidemed, empresa do fundador da Adscendo, e nós construímos a operação inteira.",
+      ],
+      sections: [
+        { h: "Cada etapa virou sistema", p: [
+          { steps: ["Etapa", "O jeito comum", "Com o Tom"], rows: [
+            ["Cotação", "Formulário e espera pela proposta", "Uma conversa com o agente de IA"],
+            ["Pagamento", "Alguém manda a cobrança e confere", "Pix, cartão ou NuPay, dentro do app"],
+            ["Apólice", "Um arquivo perdido no email", "Guardada no app"],
+            ["Atendimento", "Horário comercial e fila no telefone", "O agente responde 24 horas, em 3 idiomas"],
+            ["Cancelamento", "Ligações e emails", "Pedido no app, com protocolo"],
+            ["Venda por agências", "Portal, planilha e cobrança", "A agência pede a cotação e o cliente paga no app"],
+          ] },
+          "A cobertura e a análise de sinistro continuam com a seguradora parceira. E, quando o cliente quer falar com uma pessoa, o Tom chama alguém do time.",
+        ] },
+        { h: "A cotação é uma conversa", p: [
+          "O Tom pergunta para onde você vai e quando. Depois mostra os planos com o preço, e você paga em poucos toques.",
+          { fig: { kind: "phones", imgs: [img("tom/ask-m.pt.webp", 780, 1595), img("tom/plan-m.pt.webp", 780, 1595), img("tom/pay-m.pt.webp", 780, 1595)], cap: "O destino, o plano e o pagamento, no mesmo app." } },
+        ] },
+        { h: "A agência só pede a cotação", p: [
+          "A agência de viagens pede a cotação ao agente de IA que ela já usa. O seguro aparece no app do cliente, ele paga, e a agência acompanha a comissão no portal.",
+          { fig: { kind: "browser", img: img("tom/agencies.pt.webp", 1600, 1000), cap: "A página em que a agência conecta o Tom ao próprio agente de IA." } },
+        ] },
+        { h: "Menos custo, mais volume", p: [
+          "Quando o sistema cota, cobra e atende, vender mais um seguro quase não dá mais trabalho à equipe. Essa é a aposta do Tom: gastar menos em cada venda e vender seguro viagem em volume.",
+          "Hoje o Tom está em versão antecipada para iPhone. O próximo passo é o Android.",
+        ] },
+        { h: "O que construímos", p: [
+          ["<b>O app</b>, com a conversa, o pagamento e o seguro.", "<b>O agente de IA</b>, que faz a cotação e atende o cliente.", "<b>Os sistemas por trás</b>, para cotações, pagamentos e a equipe de atendimento.", "<b>O portal das agências</b>, com vendas e comissões.", "<b>A marca e o site</b>."],
+        ] },
+      ],
+      closing: { h: "E na sua empresa?", p: "Quase toda empresa tem uma cotação, uma cobrança e um atendimento que passam por muitas mãos. Nós entendemos esse caminho e desenvolvemos a IA que assume ele." },
+    },
+  },
+  {
     slug: "prospector",
-    tint: "#e8edf4", // card hover tone on the home page
+    tint: "#e8edf4",
     url: "https://prospector.adscendo.pro/",
     cta: "trial",
     host: "prospector.adscendo.pro",
@@ -1588,323 +1668,78 @@ export const projects = [
     phoneBar: "#f5f5f7",
     en: {
       name: "Prospector",
-      kind: "Sales",
-      tagline: "Find the businesses that need you, and start the conversation.",
-      seoTitle: "Prospector: AI prospecting on a map, with a CRM | Adscendo",
-      summary: "Finds businesses on the map, analyzes each one, writes a personal email and tracks every lead in a CRM.",
-      description: "How Adscendo Prospector, an AI prospecting system with a map, lead analysis, personal emails and a CRM, was built in October 2026.",
-      facts: [["What we did", "Planned and built in-house"], ["When", "October 2026"], ["Platform", "Web"], ["Status", "Live, 7-day free trial"]],
-      chapters: [
-        {
-          h: "Finding clients was a second job.",
-          p: [
-            "Hours on Google Maps, opening sites one by one, hunting for emails, writing to each business by hand. Prospector does that groundwork for you. It was the first thing Adscendo built.",
-          ],
-        },
-        {
-          h: "Start with a map.",
-          p: [
-            "Pick a city, a type of business and a distance. A radar sweeps the area and the businesses appear, with rating, website and phone.",
-          ],
-          fig: { kind: "browser", img: img("prospector/map.webp", 1600, 1000), cap: "Searching for dentists within 10 km of downtown Austin." },
-        },
-        {
-          h: "Every lead, analyzed.",
-          p: [
-            "Prospector visits each website, finds the emails and notes what could be better: no HTTPS, slow on a phone, outdated. What it looks for depends on what you sell.",
-          ],
-          fig: { kind: "browser", img: img("prospector/lead.webp", 1600, 1000), cap: "A lead in the CRM, with what the analysis found." },
-        },
-        {
-          h: "An email that sounds like you.",
-          p: [
-            "The AI writes a short, personal email about what it found, in the lead's language, and follows up.",
-            "Review each email before it goes, or turn on <strong>autopilot</strong> and it sends on its own, within the limits you set.",
-          ],
-          fig: { kind: "browser", img: img("prospector/email.webp", 1600, 1000), cap: "A first email, written from the analysis and ready for review." },
-        },
-        {
-          h: "From our Mac to anyone.",
-          p: [
-            "It started on Jean's Mac. Two days later it was online for anyone: connect your email, with permission to send only, and start a 7-day free trial.",
-          ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.webp", 780, 1688), bar: "#fff" }], cap: "The CRM on a computer and on a phone." },
-        },
+      h1: ["AI finds", "the customers."],
+      lede: "You say who you sell to. Prospector finds the companies and writes to each one.",
+      summary: "Finds companies on the map, writes to each one and calls you when someone wants to talk.",
+      seoTitle: "Prospector case study: finding customers with AI | Adscendo",
+      description: "How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.",
+      intro: [
+        "Finding customers was a second job. Hours on Google Maps, opening websites one by one, hunting for emails and writing to each company by hand.",
+        "Prospector does that work. It was the first thing Adscendo built.",
       ],
+      sections: [
+        { h: "What AI took over", p: [
+          { steps: ["Step", "By hand", "With Prospector"], rows: [
+            ["Find companies", "Google Maps, one by one", "Pick a city and a type of business, and they appear on the map"],
+            ["Study each one", "Open every website", "The AI visits the site and notes what could be better"],
+            ["Write", "The same text for everyone", "A personal email, in each company's language"],
+            ["Follow up", "A spreadsheet and memory", "Every contact in one place, and the AI follows up"],
+          ] },
+        ] },
+        { h: "It starts on the map", p: [
+          "Pick a city, a type of business and a distance. The companies appear with rating, website and phone.",
+          { fig: { kind: "browser", img: img("prospector/map.webp", 1600, 1000), cap: "Looking for dentists within 10 km of downtown Austin." } },
+        ] },
+        { h: "The email writes itself", p: [
+          "The AI writes a short email about what it found on that company's site. You review each one before it goes out, or turn on autopilot and it sends them within the limits you set.",
+          { fig: { kind: "browser", img: img("prospector/email.webp", 1600, 1000), cap: "A first email, ready for review." } },
+        ] },
+        { h: "You join when it matters", p: [
+          "The search, the writing and the follow-up stay with the AI. You come in when someone wants to talk.",
+          { fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.webp", 780, 1688), bar: "#fff" }], cap: "Every contact, on a computer and a phone." } },
+        ] },
+      ],
+      closing: { h: "And in your company?", p: "If your team loses hours looking for customers, that work can be handed over. We learn how you sell and build the AI for it." },
     },
     pt: {
       name: "Prospector",
-      kind: "Vendas",
-      tagline: "Encontre as empresas que precisam de você, e comece a conversa.",
-      seoTitle: "Prospector: prospecção com IA no mapa e CRM | Adscendo",
-      summary: "Acha empresas no mapa, analisa cada uma, escreve um email pessoal e acompanha cada lead num CRM.",
-      description: "Como o Adscendo Prospector, um sistema de prospecção com IA, com mapa, análise de leads, emails pessoais e CRM, foi construído em outubro de 2026.",
-      facts: [["O que fizemos", "Planejado e construído por nós"], ["Quando", "Outubro de 2026"], ["Plataforma", "Web"], ["Status", "No ar, 7 dias grátis"]],
-      chapters: [
-        {
-          h: "Achar cliente era um segundo emprego.",
-          p: [
-            "Horas no Google Maps, abrindo sites um por um, caçando emails, escrevendo para cada empresa na mão. O Prospector faz esse trabalho por você. Foi a primeira coisa que a Adscendo construiu.",
-          ],
-        },
-        {
-          h: "Comece pelo mapa.",
-          p: [
-            "Escolha uma cidade, um tipo de negócio e a distância. Um radar varre a área e as empresas aparecem, com nota, site e telefone.",
-          ],
-          fig: { kind: "browser", img: img("prospector/map.pt.webp", 1600, 1000), cap: "Buscando dentistas num raio de 10 km do centro de Austin." },
-        },
-        {
-          h: "Cada lead, analisado.",
-          p: [
-            "O Prospector visita cada site, acha os emails e anota o que pode melhorar: sem HTTPS, lento no celular, desatualizado. O que ele procura depende do que você vende.",
-          ],
-          fig: { kind: "browser", img: img("prospector/lead.pt.webp", 1600, 1000), cap: "Um lead no CRM, com o que a análise encontrou." },
-        },
-        {
-          h: "Um email com a sua cara.",
-          p: [
-            "A IA escreve um email curto e pessoal sobre o que encontrou, na língua de cada empresa, e faz o acompanhamento.",
-            "Revise cada email antes de sair, ou ligue o <strong>piloto automático</strong> e ele envia sozinho, dentro dos limites que você define.",
-          ],
-          fig: { kind: "browser", img: img("prospector/email.pt.webp", 1600, 1000), cap: "Um primeiro email, escrito a partir da análise e pronto para revisão." },
-        },
-        {
-          h: "Do nosso Mac para qualquer pessoa.",
-          p: [
-            "Começou no Mac do Jean. Dois dias depois estava online para qualquer pessoa: conecte seu email, com permissão só para enviar, e comece com 7 dias grátis.",
-          ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.pt.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.pt.webp", 780, 1688), bar: "#fff" }], cap: "O CRM no computador e no celular." },
-        },
+      h1: ["A IA procura", "os clientes."],
+      lede: "Você diz para quem vende. O Prospector acha as empresas e escreve para cada uma.",
+      summary: "Acha empresas no mapa, escreve para cada uma e chama você quando alguém quer conversar.",
+      seoTitle: "Case Prospector: achar clientes com IA | Adscendo",
+      description: "Como o Prospector, produto da Adscendo, passou a busca por clientes para a IA: ele acha as empresas, estuda cada uma, escreve o email e acompanha.",
+      intro: [
+        "Achar cliente era um segundo emprego. Horas no Google Maps, abrindo sites um por um, caçando emails e escrevendo para cada empresa na mão.",
+        "O Prospector faz esse trabalho. Foi a primeira coisa que a Adscendo construiu.",
       ],
-    },
-  },
-  {
-    slug: "tom",
-    tint: "#f4e6ea", // card hover tone on the home page: a light rosé of Tom's wine #8e3b4f
-    cardDuo: true, // the home card shows the site and the app together
-    cta: "seeIt",
-    url: "https://falacomotom.com.br/",
-    host: "falacomotom.com.br",
-    cover: img("tom/home.webp", 1600, 1000),
-    coverPhone: img("tom/app-m.webp", 780, 1599),
-    phoneBar: "#fff",
-    en: {
-      name: "Tom",
-      kind: "Insurance",
-      tagline: "A Brazilian travel insurance app that talks like a person.",
-      seoTitle: "Tom: travel insurance you buy in a conversation | Adscendo",
-      summary: "Travel insurance you buy by chatting: what it covers, what it doesn't and the price, all on one screen.",
-      description: "How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026.",
-      facts: [["What we did", "Brand, app, site and systems"], ["When", "November 2026"], ["Platform", "iPhone and web"], ["Status", "Waitlist open, App Store soon"]],
-      chapters: [
-        {
-          h: "Insurance spoke like a contract.",
-          p: [
-            "Fine print, legal jargon and a little fear of reading to the end. Tom is a Brazilian app where you buy travel insurance in a conversation, and everything stays in the app. It is a product of Sidemed, the company of Adscendo's founder.",
-          ],
-          fig: { kind: "browser", img: img("tom/como-funciona.webp", 1600, 1000), cap: "What it covers, what it doesn't and what it costs, on one screen." },
-        },
-        {
-          h: "A quote is a chat.",
-          p: [
-            "No form. Tom, an AI agent, asks where you're going and who's going with you, then shows the options side by side. Before you pay, it lists what's covered and, just as clearly, what isn't.",
-            "You pay in the app with Pix, a card in up to 10 interest-free installments, Apple Pay or NuPay. Partner insurers issue the policy.",
-          ],
-          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Three options for 15 days in Italy, then a last check before paying." },
-        },
-        {
-          h: "A name with a tune.",
-          p: [
-            "The name comes from Tom Jobim, who made Brazilian music sound simple without losing its sophistication. <em>Tom</em> also means tone in Portuguese: the idea was to change the tone of travel insurance.",
-            "One color, a wine rosé, with no gradients or shadows. The “o” in the wordmark is a speech bubble.",
-          ],
-          fig: { kind: "browser", img: img("tom/menos-burocracia.webp", 1600, 1000), cap: "Traditional insurance next to how Tom says it." },
-        },
-        {
-          h: "Help on the other side.",
-          p: [
-            "Get sick abroad and the app shows the doctor a health summary in English or Spanish, with allergies first, shared only with your permission.",
-          ],
-          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "The summary a doctor abroad reads, and the site on a phone." },
-        },
-        {
-          h: "It grows by invitation.",
-          p: ["Tom opens by invitation. Each person who joins through your link moves you up the waitlist, and travel agencies sell it with their own portal and commission. We built every piece:"],
-          list: [
-            ["iPhone app", "The conversation, payment and the policy, in one place."],
-            ["Server", "Quotes, payments and the waitlist."],
-            ["Agency portal", "Agencies quote and follow their sales."],
-            ["Back office", "The team's own tool, for support and partners."],
-            ["Site and brand", "falacomotom.com.br, the logo and the brand manual."],
-          ],
-          fig: { kind: "browser", img: img("tom/agencias.webp", 1600, 1000), cap: "The section for travel agencies, with its own sign-up." },
-        },
+      sections: [
+        { h: "O que a IA assumiu", p: [
+          { steps: ["Etapa", "Na mão", "Com o Prospector"], rows: [
+            ["Achar empresas", "Google Maps, uma por uma", "Escolha a cidade e o ramo, e elas aparecem no mapa"],
+            ["Estudar cada uma", "Abrir site por site", "A IA visita o site e anota o que pode melhorar"],
+            ["Escrever", "O mesmo texto para todos", "Um email pessoal, no idioma de cada empresa"],
+            ["Acompanhar", "Planilha e memória", "Todos os contatos num lugar só, e a IA acompanha"],
+          ] },
+        ] },
+        { h: "Tudo começa no mapa", p: [
+          "Escolha uma cidade, um ramo e a distância. As empresas aparecem com nota, site e telefone.",
+          { fig: { kind: "browser", img: img("prospector/map.pt.webp", 1600, 1000), cap: "Buscando dentistas num raio de 10 km do centro de Austin." } },
+        ] },
+        { h: "O email já vem escrito", p: [
+          "A IA escreve um email curto sobre o que encontrou no site daquela empresa. Você revisa cada um antes de sair, ou liga o piloto automático e ele envia dentro dos limites que você definir.",
+          { fig: { kind: "browser", img: img("prospector/email.pt.webp", 1600, 1000), cap: "Um primeiro email, pronto para revisão." } },
+        ] },
+        { h: "Você entra na hora certa", p: [
+          "A busca, a escrita e o acompanhamento ficam com a IA. Você entra quando alguém quer conversar.",
+          { fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.pt.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.pt.webp", 780, 1688), bar: "#fff" }], cap: "Todos os contatos, no computador e no celular." } },
+        ] },
       ],
-    },
-    pt: {
-      name: "Tom",
-      kind: "Seguros",
-      tagline: "Um app brasileiro de seguro viagem que fala como gente.",
-      seoTitle: "Tom: seguro viagem que se compra conversando | Adscendo",
-      summary: "Seguro viagem que você compra conversando: o que cobre, o que não cobre e quanto custa, na mesma tela.",
-      description: "Como o Tom, um app brasileiro de seguro viagem com agente de IA, site, portal das agências e marca própria, foi desenhado e construído em novembro de 2026.",
-      facts: [["O que fizemos", "Marca, app, site e sistemas"], ["Quando", "Novembro de 2026"], ["Plataforma", "iPhone e web"], ["Status", "Lista de espera aberta, App Store em breve"]],
-      chapters: [
-        {
-          h: "Seguro sempre falou como contrato.",
-          p: [
-            "Letra miúda, juridiquês e um pouco de medo de ler até o fim. O Tom é um app brasileiro onde você compra seguro viagem numa conversa, e tudo fica no app. É um produto da Sidemed, empresa do fundador da Adscendo.",
-          ],
-          fig: { kind: "browser", img: img("tom/como-funciona.webp", 1600, 1000), cap: "O que cobre, o que não cobre e quanto custa, na mesma tela." },
-        },
-        {
-          h: "A cotação é uma conversa.",
-          p: [
-            "Sem formulário. O Tom, um agente de IA, pergunta para onde você vai e quem vai junto, e mostra as opções lado a lado. Antes de pagar, ele lista o que cobre e, com a mesma clareza, o que não cobre.",
-            "O pagamento é no app, com Pix, cartão em até 10x sem juros, Apple Pay ou NuPay. Seguradoras parceiras emitem o seguro.",
-          ],
-          fig: { kind: "phones", imgs: [img("tom/app-m.webp", 780, 1599), img("tom/review-m.webp", 780, 1599)], cap: "Três opções para 15 dias na Itália, e a conferência antes de pagar." },
-        },
-        {
-          h: "Um nome com música.",
-          p: [
-            "O nome vem de Tom Jobim, que fez a música brasileira soar simples sem deixar de ser sofisticada. E tom é o jeito de dizer as coisas: a ideia foi subir o tom do seguro viagem.",
-            "Uma cor só, um bordô rosado, sem gradiente nem sombra. O “o” do logo é um balão de conversa.",
-          ],
-          fig: { kind: "browser", img: img("tom/menos-burocracia.webp", 1600, 1000), cap: "O seguro tradicional ao lado do jeito do Tom de dizer." },
-        },
-        {
-          h: "Gente do outro lado.",
-          p: [
-            "Passou mal lá fora? O app mostra ao médico um resumo de saúde em inglês ou espanhol, com as alergias primeiro, compartilhado só com a sua autorização.",
-          ],
-          fig: { kind: "phones", imgs: [img("tom/doctor-m.webp", 780, 1599), img("tom/site-m.webp", 780, 1688)], cap: "O resumo que o médico lá fora lê, e o site no celular." },
-        },
-        {
-          h: "Cresce por convite.",
-          p: ["O Tom abre por convite. Cada pessoa que entra pelo seu link faz você subir na fila, e as agências de viagem vendem com portal e comissão próprios. Construímos cada parte:"],
-          list: [
-            ["App para iPhone", "A conversa, o pagamento e o seguro, num lugar só."],
-            ["Servidor", "Cotações, pagamentos e a fila."],
-            ["Portal das agências", "A agência cota e acompanha as vendas."],
-            ["Back-office", "A ferramenta do time, para atendimento e parceiros."],
-            ["Site e marca", "falacomotom.com.br, o logo e o manual da marca."],
-          ],
-          fig: { kind: "browser", img: img("tom/agencias.webp", 1600, 1000), cap: "A seção para agências de viagem, com cadastro próprio." },
-        },
-      ],
-    },
-  },
-  {
-    slug: "minha-companhia",
-    tint: "#e5efe8", // card hover tone on the home page
-    inWork: false, // on the work page, not on the home or the menu (Tom took its place on 2026-11-23)
-    cta: "seeIt",
-    url: "https://minhacompanhia.com.br/",
-    host: "minhacompanhia.com.br",
-    cover: img("minha-companhia/home.webp", 1440, 900),
-    coverPhone: img("minha-companhia/home-m.webp", 780, 1688),
-    en: {
-      name: "Minha companhia",
-      kind: "Marketplace",
-      tagline: "A marketplace where families book verified professionals to take their parents to the doctor, the bank or the market.",
-      seoTitle: "Minha companhia: verified help for older parents | Adscendo",
-      summary: "Families book a verified professional to take their older parents to the doctor, an exam or the bank, and bring them home.",
-      description: "How Minha companhia, a Brazilian marketplace for families of older adults, went from a screens-only brief to a live product in October 2026.",
-      facts: [["What we did", "Planned and built in-house"], ["When", "October 2026"], ["Platform", "Web, phone and desktop"], ["Status", "Live, in validation"]],
-      chapters: [
-        {
-          h: "A brief for screens only.",
-          p: [
-            "Families needed someone they could trust to take an older parent to the doctor, an exam, the bank or the market, and bring them home. The first job was screens only, to test the idea before building anything.",
-          ],
-        },
-        {
-          h: "Designed for the daughter.",
-          p: [
-            "The one who decides is usually the daughter: busy, often far away, on her phone. A user test on October 20 made it clear: the home page has to say at once that this is where she picks and hires a professional.",
-          ],
-          fig: { kind: "browser", img: img("minha-companhia/search.webp", 1440, 900), cap: "Search across Brazil: city, task, date, schedule and hourly rate." },
-        },
-        {
-          h: "A warm name.",
-          p: [
-            "The working name was <em>Filha de Aluguel</em>, “daughter for hire.” It became <strong>Minha companhia</strong>, “my company”: someone who keeps your parents company. Warm, respectful, and never talking down to them.",
-          ],
-          fig: { kind: "phones", imgs: [img("minha-companhia/home-m.webp", 780, 1688), img("minha-companhia/portfolio-m.webp", 780, 1688)], cap: "Home and a professional's public portfolio, on a phone." },
-        },
-        {
-          h: "Trust in every step.",
-          p: ["Someone new is going out with your mother, so trust has to be built into every step."],
-          list: [
-            ["Monthly checks", "Documents reviewed every month."],
-            ["Clear prices", "Hourly rate, and whether a car is included, before you book."],
-            ["Two-way reviews", "Family and professional rate each other."],
-            ["Paid after the visit", "The professional is paid once the family rates the visit."],
-          ],
-        },
-        {
-          h: "From prototype to product.",
-          p: [
-            "Within a week it had a real backend: accounts, bookings, reviews and social sign-in. It's live at minhacompanhia.com.br, across Brazil.",
-          ],
-          fig: { kind: "browser", img: img("minha-companhia/portfolio.webp", 1440, 900), cap: "A professional's public portfolio, made to be shared as a link." },
-        },
-      ],
-    },
-    pt: {
-      name: "Minha companhia",
-      kind: "Marketplace",
-      tagline: "Um marketplace onde a família contrata profissionais verificadas para levar os pais à consulta, ao banco ou ao mercado.",
-      seoTitle: "Minha companhia: profissionais para acompanhar seus pais | Adscendo",
-      summary: "A família contrata uma profissional verificada para levar os pais idosos à consulta, ao exame ou ao banco, e trazê-los de volta.",
-      description: "Como a Minha companhia, um marketplace para famílias de pessoas idosas, saiu de um briefing só de telas para um produto no ar em outubro de 2026.",
-      facts: [["O que fizemos", "Planejado e construído por nós"], ["Quando", "Outubro de 2026"], ["Plataforma", "Web, celular e computador"], ["Status", "No ar, em validação"]],
-      chapters: [
-        {
-          h: "Um briefing só de telas.",
-          p: [
-            "As famílias precisavam de alguém de confiança para levar o pai ou a mãe idosa a uma consulta, um exame, o banco ou o mercado, e trazer de volta. O primeiro trabalho foi só de telas, para testar a ideia antes de construir qualquer coisa.",
-          ],
-        },
-        {
-          h: "Desenhado para a filha.",
-          p: [
-            "Quem decide quase sempre é a filha: sem tempo, muitas vezes longe, pelo celular. Um teste com usuária em 20 de outubro deixou claro: a página inicial precisa dizer de cara que ali ela escolhe e contrata uma profissional.",
-          ],
-          fig: { kind: "browser", img: img("minha-companhia/search.webp", 1440, 900), cap: "Busca no Brasil todo: cidade, tarefa, data, horário e valor da hora." },
-        },
-        {
-          h: "Um nome acolhedor.",
-          p: [
-            "O nome provisório era <em>Filha de Aluguel</em>. Virou <strong>Minha companhia</strong>: alguém que faz companhia aos seus pais. Acolhedor, respeitoso, e sem nunca infantilizar a pessoa idosa.",
-          ],
-          fig: { kind: "phones", imgs: [img("minha-companhia/home-m.webp", 780, 1688), img("minha-companhia/portfolio-m.webp", 780, 1688)], cap: "A página inicial e o portfólio público de uma profissional, no celular." },
-        },
-        {
-          h: "Confiança em cada passo.",
-          p: ["Uma pessoa nova vai sair com a sua mãe, então a confiança precisa estar em cada passo."],
-          list: [
-            ["Verificação mensal", "Documentos revisados todo mês."],
-            ["Preço claro", "Valor da hora, e se o carro está incluso, antes de contratar."],
-            ["Avaliação nos dois sentidos", "Família e profissional se avaliam."],
-            ["Pagamento depois do atendimento", "A profissional recebe depois que a família avalia."],
-          ],
-        },
-        {
-          h: "Do protótipo ao produto.",
-          p: [
-            "Em uma semana ganhou um backend de verdade: contas, pedidos, avaliações e login social. Está no ar em minhacompanhia.com.br, para o Brasil todo.",
-          ],
-          fig: { kind: "browser", img: img("minha-companhia/portfolio.webp", 1440, 900), cap: "O portfólio público de uma profissional, feito para ser compartilhado como link." },
-        },
-      ],
+      closing: { h: "E na sua empresa?", p: "Se a sua equipe perde horas procurando clientes, esse trabalho pode mudar de mãos. Nós entendemos como você vende e desenvolvemos a IA para isso." },
     },
   },
   {
     slug: "sidemed",
-    tint: "#e4ebff", // card hover tone on the home page: the light blue band of the new sidemed.com.br
+    tint: "#e4ebff",
     cta: "download",
     ctaUrl: "https://www.sidemed.com.br/app",
     url: "https://www.sidemed.com.br/",
@@ -1914,426 +1749,67 @@ export const projects = [
     phoneBar: "#1957ff",
     coverPhone: img("sidemed/home-m.webp", 780, 1688),
     coverPhonePt: img("sidemed/home-m.pt.webp", 780, 1688),
-    links: [
-      { href: "https://apps.apple.com/app/apple-store/id6762412760", en: "App Store", pt: "App Store" },
-      { href: "https://play.google.com/store/apps/details?id=br.com.sidemed", en: "Google Play", pt: "Google Play" },
-    ],
     en: {
       name: "Sidemed",
-      kind: "Health",
-      tagline: "A health passport that carries your medical history across borders.",
-      seoTitle: "Sidemed: a health passport app across borders | Adscendo",
-      summary: "Your medical history, organized, translated into your doctor's language and shared in seconds. Used in 17 countries.",
-      description: "How Sidemed, a health passport app now used in 17 countries, was conceived, planned and built in-house.",
-      facts: [["What we did", "Planned and built in-house"], ["When", "2026"], ["Platform", "iOS, Android, web"], ["Status", "Used in 17 countries"]],
-      chapters: [
-        {
-          h: "It started with one question.",
-          p: [
-            "What happens to your medical history when you cross a border? Most of it stays behind: exams in a drawer back home, allergies only you remember, and a doctor who doesn't speak your language, often in an emergency.",
-            "Sidemed was created to close that gap.",
-          ],
-        },
-        {
-          h: "One passport for your health.",
-          p: [
-            "The idea was to use something everyone already understands: a passport. One place for your medical history, allergies, medications, vaccines, blood type and emergency contacts, ready to show any doctor in seconds.",
-            "On the doctor's side, everything fits on one page, allergies first, in the doctor's own language.",
-          ],
-          fig: { kind: "browser", img: img("sidemed/passport.webp", 1600, 1000), cap: "Everything a doctor needs to know, on one page." },
-        },
-        {
-          h: "Planned for the worst moment.",
-          p: ["Every decision was made for the moment Sidemed matters most: an emergency far from home, under stress, maybe with no signal."],
-          list: [
-            ["Seconds, not minutes", "The essentials are one tap away."],
-            ["Works with no signal", "A QR code and an emergency PDF, available offline."],
-            ["Private by design", "End-to-end encryption, LGPD and GDPR compliance, and access you can revoke at any time."],
-          ],
-          fig: { kind: "browser", img: img("sidemed/how.webp", 1600, 1000), cap: "You choose what the doctor sees, and for how long." },
-        },
-        {
-          h: "Used in 17 countries.",
-          p: [
-            "We built Sidemed as an app for iPhone and Android, in English, Portuguese and Spanish, with a website that explains it in seconds.",
-            "Today, people in 17 countries carry their health history with them.",
-          ],
-          fig: { kind: "phones", imgs: [img("sidemed/home-m.webp", 780, 1688)], cap: "sidemed.com.br on a phone." },
-        },
+      h1: ["A passport", "for your health."],
+      lede: "Allergies, medication and exams on your phone, in the doctor's language.",
+      summary: "Your medical history on your phone, in the doctor's language. Used in 17 countries.",
+      seoTitle: "Sidemed case study: a digital health passport | Adscendo",
+      description: "How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.",
+      intro: [
+        "You get sick on a trip. The exams are in a drawer at home, the allergies are in your head, and the doctor doesn't speak your language.",
+        "Sidemed puts all of it on your phone. It was created in 2026 by Adscendo's founder, and people in 17 countries use it.",
       ],
+      sections: [
+        { h: "From the drawer to the phone", p: [
+          { steps: ["Step", "Before", "With Sidemed"], rows: [
+            ["Keep", "Exams in drawers and photo galleries", "Allergies, medication, exams and vaccines in one place"],
+            ["Translate", "Explaining from memory", "The app shows everything in English, Spanish or Portuguese"],
+            ["Show", "Papers and photos", "A QR code the doctor opens without installing anything"],
+            ["Protect", "A photo left on someone else's phone", "You choose what the doctor sees and for how long"],
+          ] },
+        ] },
+        { h: "One page for the doctor", p: [
+          "The doctor gets everything on one page, with allergies first.",
+          { fig: { kind: "browser", img: img("sidemed/passport.webp", 1600, 1000), cap: "What a doctor needs to know, on one page." } },
+        ] },
+        { h: "You decide who sees it", p: [
+          "Before showing it, you choose what the doctor sees and for how long. When the time is up, access ends on its own.",
+          { fig: { kind: "browser", img: img("sidemed/how.webp", 1600, 1000), cap: "The choice comes before the QR code." } },
+        ] },
+      ],
+      closing: { h: "And in your company?", p: "If important information in your company lives in paper, photos and people's memory, it can become software. We learn how it works today and build it." },
     },
     pt: {
       name: "Sidemed",
-      kind: "Saúde",
-      tagline: "Um passaporte de saúde que leva seu histórico médico através das fronteiras.",
-      seoTitle: "Sidemed: app de passaporte de saúde | Adscendo",
-      summary: "Seu histórico médico organizado, traduzido para o idioma do médico e compartilhado em segundos. Usada em 17 países.",
-      description: "Como a Sidemed, um app de passaporte de saúde hoje usado em 17 países, foi concebida, planejada e construída por nós.",
-      facts: [["O que fizemos", "Planejado e construído por nós"], ["Quando", "2026"], ["Plataforma", "iOS, Android, web"], ["Status", "Usada em 17 países"]],
-      chapters: [
-        {
-          h: "Começou com uma pergunta.",
-          p: [
-            "O que acontece com o seu histórico médico quando você cruza uma fronteira? Quase tudo fica para trás: exames numa gaveta em casa, alergias que só você lembra e um médico que não fala sua língua, muitas vezes numa emergência.",
-            "A Sidemed nasceu para fechar essa lacuna.",
-          ],
-        },
-        {
-          h: "Um passaporte para a sua saúde.",
-          p: [
-            "A ideia foi usar algo que todo mundo já entende: um passaporte. Um só lugar para histórico médico, alergias, medicamentos, vacinas, tipo sanguíneo e contatos de emergência, pronto para mostrar a qualquer médico em segundos.",
-            "Do lado do médico, tudo cabe numa página, com as alergias em primeiro lugar, no idioma dele.",
-          ],
-          fig: { kind: "browser", img: img("sidemed/passport.pt.webp", 1600, 1000), cap: "Tudo o que um médico precisa saber, numa página." },
-        },
-        {
-          h: "Pensado para o pior momento.",
-          p: ["Cada decisão foi tomada para o momento em que a Sidemed mais importa: uma emergência longe de casa, sob estresse, talvez sem sinal."],
-          list: [
-            ["Segundos, não minutos", "O essencial fica a um toque."],
-            ["Funciona sem sinal", "QR code e PDF de emergência, disponíveis offline."],
-            ["Privacidade desde o início", "Criptografia de ponta a ponta, conformidade com LGPD e GDPR, e acessos que você revoga quando quiser."],
-          ],
-          fig: { kind: "browser", img: img("sidemed/how.pt.webp", 1600, 1000), cap: "Você escolhe o que o médico vê, e por quanto tempo." },
-        },
-        {
-          h: "Usada em 17 países.",
-          p: [
-            "Construímos a Sidemed como app para iPhone e Android, em português, inglês e espanhol, com um site que explica tudo em segundos.",
-            "Hoje, pessoas em 17 países levam o próprio histórico de saúde com elas.",
-          ],
-          fig: { kind: "phones", imgs: [img("sidemed/home-m.pt.webp", 780, 1688)], cap: "sidemed.com.br no celular." },
-        },
+      h1: ["Um passaporte", "para a sua saúde."],
+      lede: "Alergias, remédios e exames no celular, no idioma do médico.",
+      summary: "Seu histórico de saúde no celular, no idioma do médico. Usada em 17 países.",
+      seoTitle: "Case Sidemed: um passaporte de saúde digital | Adscendo",
+      description: "Como a Sidemed, um app grátis usado em 17 países, transformou papéis e exames guardados na gaveta em um passaporte de saúde que qualquer médico lê.",
+      intro: [
+        "Você passa mal numa viagem. Os exames estão numa gaveta em casa, as alergias estão na sua cabeça, e o médico não fala a sua língua.",
+        "A Sidemed põe tudo isso no celular. Ela foi criada em 2026 pelo fundador da Adscendo e é usada por pessoas em 17 países.",
       ],
-    },
-  },
-  {
-    slug: "adscendo",
-    tint: "#ececf0", // card hover tone on the home page
-    inWork: false,
-    url: null,
-    host: "adscendo.pro",
-    cover: img("adscendo/home.webp", 1440, 900),
-    coverPt: img("adscendo/home.pt.webp", 1440, 900),
-    coverPhone: img("adscendo/home-m.webp", 780, 1688),
-    coverPhonePt: img("adscendo/home-m.pt.webp", 780, 1688),
-    phoneBar: "#000",
-    en: {
-      name: "Adscendo",
-      kind: "The company",
-      tagline: "Adscendo is Latin for “I rise.” We build AI agents that type, check and chase, so your team can sell.",
-      seoTitle: "About Adscendo: custom AI agents for business",
-      summary: "Who we are, and how we put AI agents to work inside small and mid-size companies.",
-      description: "Adscendo implements custom AI agents for small and mid-size companies in Brazil and the US. Founded by Jean Menezes in October 2026.",
-      facts: [["What we do", "Custom AI agents"], ["For", "Small and mid-size companies"], ["Founded by", "Jean Menezes"], ["Since", "October 2026"]],
-      chapters: [
-        {
-          h: "The work between systems.",
-          p: [
-            "In most companies, someone still reads a message, looks something up, copies it to a spreadsheet and types it into the system. It happens hundreds of times a month, and it takes time from selling and serving customers.",
-          ],
-        },
-        {
-          h: "What Adscendo does.",
-          p: [
-            "We build and implement AI agents that run these processes from start to finish: orders and quotes, purchasing, sales and customer service. They work inside the systems the company already uses. See our guide to <a href='/ai-agents'>AI agents for business</a>.",
-            "Adscendo was founded by Jean Menezes, who has worked on digital projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.",
-          ],
-        },
-        {
-          h: "How we work.",
-          p: [
-            "We start with one process and measure what it costs today. Only then do we propose an agent.",
-          ],
-          list: [
-            ["Made for your case.", " There is no package. The proposal says what the agent will do, what it costs and the goal it has to meet."],
-            ["Your team in charge.", " The agent starts with people approving each step, and gains autonomy as it gets things right."],
-            ["Everything in your name.", " The code, the accounts and the phone number belong to your company."],
-          ],
-        },
-        {
-          h: "What we have already built.",
-          p: [
-            "<a href='/work/prospector'><strong>Prospector</strong></a> finds potential customers on the map and prepares the first email. <a href='/work/tom'><strong>Tom</strong></a>, a Sidemed product, sells travel insurance in a conversation. <a href='/work/orbit'><strong>Orbit</strong></a> prepares email replies for a person to approve.",
-          ],
-        },
-        {
-          h: "New, and we say so.",
-          p: [
-            "Adscendo opened in October 2026. The scenes and screens on this site are illustrative. When we have client results, they will appear here with the client's name and permission.",
-          ],
-        },
+      sections: [
+        { h: "Da gaveta para o celular", p: [
+          { steps: ["Etapa", "Antes", "Com a Sidemed"], rows: [
+            ["Guardar", "Exames na gaveta e na galeria de fotos", "Alergias, remédios, exames e vacinas num lugar só"],
+            ["Traduzir", "Explicar de memória", "O app mostra tudo em inglês, espanhol ou português"],
+            ["Mostrar", "Papéis e fotos", "Um QR code que o médico abre sem instalar nada"],
+            ["Proteger", "Uma foto que fica no celular de outra pessoa", "Você escolhe o que o médico vê e por quanto tempo"],
+          ] },
+        ] },
+        { h: "Uma página para o médico", p: [
+          "O médico recebe tudo em uma página, com as alergias em primeiro lugar.",
+          { fig: { kind: "browser", img: img("sidemed/passport.pt.webp", 1600, 1000), cap: "O que um médico precisa saber, em uma página." } },
+        ] },
+        { h: "Você decide quem vê", p: [
+          "Antes de mostrar, você escolhe o que o médico vê e por quanto tempo. Quando o prazo acaba, o acesso some sozinho.",
+          { fig: { kind: "browser", img: img("sidemed/how.pt.webp", 1600, 1000), cap: "A escolha vem antes do QR code." } },
+        ] },
       ],
-    },
-    pt: {
-      name: "Adscendo",
-      kind: "A empresa",
-      tagline: "Adscendo é latim para “eu subo”. Criamos agentes de IA que digitam, conferem e cobram, para sua equipe vender.",
-      seoTitle: "Sobre a Adscendo: agentes de IA para empresas",
-      summary: "Quem somos, e como colocamos agentes de IA para trabalhar em pequenas e médias empresas.",
-      description: "A Adscendo implanta agentes de IA sob medida em pequenas e médias empresas do Brasil e dos EUA. Fundada por Jean Menezes em outubro de 2026.",
-      facts: [["O que fazemos", "Agentes de IA sob medida"], ["Para", "Pequenas e médias empresas"], ["Fundada por", "Jean Menezes"], ["Desde", "Outubro de 2026"]],
-      chapters: [
-        {
-          h: "O trabalho entre um sistema e outro.",
-          p: [
-            "Na maioria das empresas, alguém ainda lê uma mensagem, consulta uma informação, copia para a planilha e digita no sistema. Isso se repete centenas de vezes por mês e toma o tempo de vender e atender.",
-          ],
-        },
-        {
-          h: "O que a Adscendo faz.",
-          p: [
-            "Criamos e implantamos agentes de IA que executam esses processos do começo ao fim: pedidos e orçamentos, compras, vendas e atendimento. Eles trabalham nos sistemas que a empresa já usa. Veja o guia de <a href='/pt/agentes-de-ia'>agentes de IA para empresas</a>.",
-            "A Adscendo foi fundada por Jean Menezes, que trabalhou em projetos digitais para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, um app de saúde usado em 17 países.",
-          ],
-        },
-        {
-          h: "Como trabalhamos.",
-          p: [
-            "Começamos por um processo e medimos quanto ele custa hoje. Só depois propomos um agente.",
-          ],
-          list: [
-            ["Montado para o seu caso.", " Não existe pacote. A proposta diz o que o agente vai fazer, quanto custa e a meta que ele precisa cumprir."],
-            ["Sua equipe no controle.", " O agente começa com pessoas aprovando cada etapa e ganha autonomia conforme acerta."],
-            ["Tudo no seu nome.", " Código, contas e número de telefone são da sua empresa."],
-          ],
-        },
-        {
-          h: "O que já construímos.",
-          p: [
-            "O <a href='/pt/work/prospector'><strong>Prospector</strong></a> encontra potenciais clientes no mapa e prepara o primeiro email. O <a href='/pt/work/tom'><strong>Tom</strong></a>, um produto da Sidemed, vende seguro viagem em uma conversa. O <a href='/pt/work/orbit'><strong>Orbit</strong></a> prepara respostas de email para uma pessoa aprovar.",
-          ],
-        },
-        {
-          h: "Somos novos, e dizemos isso.",
-          p: [
-            "A Adscendo abriu em outubro de 2026. As cenas e telas deste site são ilustrativas. Quando tivermos resultados de clientes, eles aparecem aqui com o nome e a autorização de cada um.",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    slug: "blip",
-    tint: "#efeaf4", // card hover tone on the home page
-    inWork: false, // on the work page, not on the home or the menu
-    url: null,
-    links: [{ href: "https://github.com/jeanmenezesmagalhaes/blip", en: "View on GitHub", pt: "Ver no GitHub" }],
-    host: "Blip", // it runs on the person's own Mac, so there is no public address
-    cover: img("blip/board.webp", 1600, 1000),
-    coverPt: img("blip/board.pt.webp", 1600, 1000),
-    coverPhone: img("blip/job-m.webp", 780, 1688),
-    coverPhonePt: img("blip/job-m.pt.webp", 780, 1688),
-    phoneBar: "#fff",
-    en: {
-      name: "Blip",
-      kind: "Career",
-      tagline: "Finds the jobs, tailors the resume, prepares the application. You click Send.",
-      seoTitle: "Blip: AI job search with ATS-ready resumes | Adscendo",
-      summary: "Finds jobs across dozens of sites, tailors your resume for each ATS, prepares the application and tracks it all on a board.",
-      description: "How Blip, an open-source AI job search app that finds jobs, tailors resumes for the ATS and tracks every application, was built in November 2026.",
-      facts: [["What we did", "Planned and built in-house"], ["When", "November 2026"], ["Platform", "Mac app, runs locally"], ["Status", "Open source on GitHub"]],
-      chapters: [
-        {
-          h: "Job hunting became a second job.",
-          p: [
-            "Ten sites a day, reading post after post, rewriting the resume so each one gets past the ATS filter, filling in the same form again, remembering who never replied. Blip does that work for you, with AI as the engine.",
-          ],
-        },
-        {
-          h: "Every source, one board.",
-          p: [
-            "Blip searches dozens of sources at once: LinkedIn without logging in, company pages on Greenhouse, Lever and Ashby, remote job boards and Hacker News. Only what fits gets in: remote, with a visa, or in your country.",
-            "Each job lands on a board, from found to offer.",
-          ],
-          fig: { kind: "browser", img: img("blip/board.webp", 1600, 1000), cap: "The board, from found to interview, with match scores and visa tags." },
-        },
-        {
-          h: "From 12% to 94%, without inventing anything.",
-          p: [
-            "Blip reads the job the way an ATS does and weighs each keyword. Then it edits your own resume file, changing as little as it can, until the job's keywords are there.",
-            "It never touches names, employers, dates or numbers. Below 85%, the resume doesn't leave Blip: it asks what you have and where you used it.",
-          ],
-          fig: { kind: "browser", img: img("blip/job.webp", 1600, 1000), cap: "A resume tailored to one job, with the match before and after." },
-        },
-        {
-          h: "Everything ready. You click Send.",
-          p: [
-            "Blip writes the cover letter and the form answers, opens the form in Chrome, fills it in and attaches the files. You review and click <strong>Send</strong>. Nothing is automated on LinkedIn.",
-            "After that, it reminds you to follow up and helps you practice for the interview for that job.",
-          ],
-          fig: { kind: "browser", img: img("blip/interview.webp", 1600, 1000), cap: "Interview practice for one job, with a score and what to improve." },
-        },
-        {
-          h: "Ask in plain words.",
-          p: [
-            "Type or say what you want: “find jobs in Dublin with a visa and tailor the 5 best.” The same tools work from Claude Desktop and Claude Code through an MCP server.",
-            "Everything runs on your Mac. Jobs, resumes and applications stay in a local folder; only the job searches and the calls to Claude go out.",
-          ],
-          fig: { kind: "browser", img: img("blip/command.webp", 1600, 1000), cap: "Ask Blip: plain-language commands that act on the board." },
-        },
-      ],
-    },
-    pt: {
-      name: "Blip",
-      kind: "Carreira",
-      tagline: "Acha as vagas, adapta o currículo, prepara a candidatura. Você clica em Enviar.",
-      seoTitle: "Blip: busca de vagas com IA e currículo para ATS | Adscendo",
-      summary: "Acha vagas em dezenas de sites, adapta o currículo para o ATS de cada uma, prepara a candidatura e acompanha tudo num quadro.",
-      description: "Como o Blip, app de código aberto que usa IA para achar vagas, adaptar o currículo ao ATS e acompanhar candidaturas, foi construído em novembro de 2026.",
-      facts: [["O que fizemos", "Planejado e construído por nós"], ["Quando", "Novembro de 2026"], ["Plataforma", "App para Mac, roda local"], ["Status", "Código aberto no GitHub"]],
-      chapters: [
-        {
-          h: "Procurar emprego virou um segundo emprego.",
-          p: [
-            "Abrir dez sites por dia, ler vaga por vaga, reescrever o currículo para cada uma passar no filtro do ATS, preencher o mesmo formulário de novo, lembrar quem não respondeu. O Blip faz esse trabalho por você, com IA como motor.",
-          ],
-        },
-        {
-          h: "Todas as fontes, um quadro.",
-          p: [
-            "O Blip procura em dezenas de fontes ao mesmo tempo: LinkedIn sem login, páginas das empresas no Greenhouse, Lever e Ashby, sites de vagas remotas e o Hacker News. Só entra o que serve: remota, com visto ou no seu país.",
-            "Cada vaga cai num quadro, de encontrada até proposta.",
-          ],
-          fig: { kind: "browser", img: img("blip/board.pt.webp", 1600, 1000), cap: "O quadro, de vaga encontrada até entrevista, com match e selo de visto." },
-        },
-        {
-          h: "De 12% para 94%, sem inventar nada.",
-          p: [
-            "O Blip lê a vaga como um ATS lê e dá peso a cada palavra-chave. Depois edita o seu próprio arquivo de currículo, mudando o mínimo possível, até as palavras da vaga estarem lá.",
-            "Nome, empresas, datas e números não mudam. Abaixo de 85%, o currículo não sai do Blip: ele pergunta o que você tem e onde usou.",
-          ],
-          fig: { kind: "browser", img: img("blip/job.pt.webp", 1600, 1000), cap: "Um currículo adaptado a uma vaga, com o match antes e depois." },
-        },
-        {
-          h: "Tudo pronto. Você clica em Enviar.",
-          p: [
-            "O Blip escreve a carta e as respostas do formulário, abre o formulário no Chrome, preenche e anexa os arquivos. Você revisa e clica em <strong>Enviar</strong>. Nada é automatizado no LinkedIn.",
-            "Depois, ele avisa a hora do follow-up e treina você para a entrevista daquela vaga.",
-          ],
-          fig: { kind: "browser", img: img("blip/interview.pt.webp", 1600, 1000), cap: "Treino de entrevista para uma vaga, com nota e o que melhorar." },
-        },
-        {
-          h: "Peça com as suas palavras.",
-          p: [
-            "Escreva ou fale o que você quer: “procura vagas em Dublin com visto e adapta as 5 melhores.” As mesmas ferramentas funcionam no Claude Desktop e no Claude Code, por um servidor MCP.",
-            "Tudo roda no seu Mac. Vagas, currículos e candidaturas ficam numa pasta local; só saem as buscas nos sites de vagas e as chamadas ao Claude.",
-          ],
-          fig: { kind: "browser", img: img("blip/command.pt.webp", 1600, 1000), cap: "Pedir ao Blip: ordens em linguagem natural que mexem no quadro." },
-        },
-      ],
-    },
-  },
-  {
-    slug: "orbit",
-    tint: "#eceef1", // card hover tone on the home page
-    inWork: false, // on the work page, not on the home or the menu
-    window: true, // native Mac app: shown in its own window, no browser frame or phone
-    url: null,
-    links: [{ href: "https://github.com/jeanmenezesmagalhaes/homebrew-orbit", en: "Install with Homebrew", pt: "Instalar pelo Homebrew" }],
-    host: "Orbit",
-    cover: img("orbit/home.webp", 1600, 1000), // the app is in Portuguese only, so both languages share the shots
-    en: {
-      name: "Orbit",
-      kind: "Productivity",
-      tagline: "Email, calendar and tasks in one Mac app, with an AI that drafts and never sends on its own.",
-      seoTitle: "Orbit: email, calendar and AI in one Mac app | Adscendo",
-      summary: "One native Mac app for every email account and calendar, tasks linked to emails, and the AI you choose.",
-      description: "How Orbit, a native Mac app for email, calendar and tasks with a bring-your-own AI assistant, was planned and built in November 2026.",
-      facts: [["What we did", "Planned and built in-house"], ["When", "November 2026"], ["Platform", "macOS, native"], ["Status", "Free, installed with Homebrew"]],
-      chapters: [
-        {
-          h: "Three apps for one workday.",
-          p: [
-            "Email in one app, the calendar in another, tasks in a third and the AI in a browser tab. A date in an email had to be typed into the calendar by hand. A request in an email became a to-do only if you remembered it.",
-            "Orbit puts all of it in one Mac app, for every account you have: Google, Microsoft, iCloud or any IMAP server.",
-          ],
-        },
-        {
-          h: "One screen to start the day.",
-          p: [
-            "Orbit opens on a grid of widgets: emails waiting for your reply, today's meetings, the next free hour and what's due. You choose the widgets, their order and their size.",
-            "Which emails need a reply is decided by plain rules, not AI: sent to you, not automated, and not answered yet.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "The home screen, with replies, meetings, focus time and tasks." },
-        },
-        {
-          h: "Type the event the way you'd say it.",
-          p: [
-            "Day, week and month views, with every calendar from every account. To add something, type it: “café com Júlia sexta 16h no Café Faro” (coffee with Júlia, Friday at 4 pm).",
-            "Dates, times and repeats come from Orbit's own rules, written for Portuguese, because small AI models get the day of the week wrong. The AI only suggests the title and the place, and the New event window works with no AI at all. Nothing is created until you click.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Two events typed in plain Portuguese with ⌘K, one already created." },
-        },
-        {
-          h: "Email that drafts, and waits for you.",
-          p: [
-            "One inbox for every account. Open an email and the AI proposes a reply after reading it and the conversation before it. It can also shorten, polish or make a draft more formal.",
-            "It only fills in the editor. You read it, change it and send it, with 5 seconds to undo.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "A reply proposed by the AI, with the conversation on the side." },
-        },
-        {
-          h: "Tasks that remember the email.",
-          p: [
-            "Any email becomes a card on a kanban board, linked to the message it came from, even after the email is archived.",
-            "Bring your own AI: Apple Intelligence or Ollama run free on the Mac, or use your own Claude or ChatGPT key, kept in the Keychain. An optional MCP server lets Claude or ChatGPT read your calendar and add events; deleting one always needs your click in Orbit.",
-            "It's signed and notarized by Apple, and installs with one Homebrew command.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "The task board. Five of the open tasks came from emails." },
-        },
-      ],
-    },
-    pt: {
-      name: "Orbit",
-      kind: "Produtividade",
-      tagline: "Email, agenda e tarefas num app para Mac, com uma IA que escreve e nunca envia sozinha.",
-      seoTitle: "Orbit: email, agenda e IA num app para Mac | Adscendo",
-      summary: "Um app nativo para Mac com todas as contas de email e agendas, tarefas ligadas a emails e a IA que você escolher.",
-      description: "Como o Orbit, um app nativo para Mac de email, agenda e tarefas, com assistente de IA à sua escolha, foi planejado e construído em novembro de 2026.",
-      facts: [["O que fizemos", "Planejado e construído por nós"], ["Quando", "Novembro de 2026"], ["Plataforma", "macOS, nativo"], ["Status", "Grátis, instalado pelo Homebrew"]],
-      chapters: [
-        {
-          h: "Três apps para um dia de trabalho.",
-          p: [
-            "Email num app, agenda em outro, tarefas num terceiro e a IA numa aba do navegador. A data de um email tinha de ser digitada na agenda à mão. Um pedido num email só virava tarefa se alguém lembrasse.",
-            "O Orbit junta tudo num app para Mac, com todas as suas contas: Google, Microsoft, iCloud ou qualquer servidor IMAP.",
-          ],
-        },
-        {
-          h: "Uma tela para começar o dia.",
-          p: [
-            "O Orbit abre numa grade de widgets: emails esperando resposta, reuniões de hoje, o próximo horário livre e o que vence. Você escolhe os widgets, a ordem e o tamanho.",
-            "Quais emails pedem resposta é decidido por regras simples, sem IA: enviado para você, não automático e ainda sem resposta.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/home.webp", 1600, 1000), cap: "A tela de início, com respostas, reuniões, tempo de foco e tarefas." },
-        },
-        {
-          h: "Escreva o evento do jeito que você fala.",
-          p: [
-            "Visões de dia, semana e mês, com as agendas de todas as contas. Para marcar algo, é só escrever: “café com Júlia sexta 16h no Café Faro”.",
-            "Data, hora e repetição saem de regras do próprio Orbit, em português, porque modelos de IA pequenos erram o dia da semana. A IA só sugere o título e o local, e a janela Novo evento funciona sem IA nenhuma. Nada é criado antes do seu clique.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/ask.webp", 1600, 1000), cap: "Dois eventos escritos em português no ⌘K, um deles já criado." },
-        },
-        {
-          h: "Email que a IA rascunha, e espera por você.",
-          p: [
-            "Uma caixa de entrada para todas as contas. Abra um email e a IA propõe uma resposta depois de ler a mensagem e a conversa anterior. Ela também encurta, revisa ou deixa o texto mais formal.",
-            "Ela só preenche o editor. Você lê, ajusta e envia, com 5 segundos para desfazer.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/mail-reply.webp", 1600, 1000), cap: "Uma resposta proposta pela IA, com a conversa ao lado." },
-        },
-        {
-          h: "Tarefas que lembram do email.",
-          p: [
-            "Qualquer email vira um cartão num quadro kanban, ligado à mensagem de origem, mesmo depois que o email é arquivado.",
-            "Use a IA que preferir: Apple Intelligence ou Ollama rodam grátis no Mac, ou use sua própria chave do Claude ou do ChatGPT, guardada no Keychain. Um servidor MCP opcional deixa o Claude ou o ChatGPT ler sua agenda e criar eventos; apagar um evento sempre pede o seu clique no Orbit.",
-            "O app é assinado e notarizado pela Apple, e instala com um comando do Homebrew.",
-          ],
-          fig: { kind: "canvas", img: img("orbit/tasks.webp", 1600, 1000), cap: "O quadro de tarefas. Cinco das tarefas abertas vieram de emails." },
-        },
-      ],
+      closing: { h: "E na sua empresa?", p: "Se informações importantes da sua empresa vivem em papel, foto e memória, elas podem virar sistema. Nós entendemos como funciona hoje e desenvolvemos." },
     },
   },
 ];

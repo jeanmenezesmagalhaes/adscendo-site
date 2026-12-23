@@ -29,7 +29,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -44,8 +44,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -94,27 +94,15 @@
 <header class="nav nav--clear" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
-      <li class="has-menu"><a href="/work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/ai-studies">AI studies</a></li>
-    </ul>
-    <a class="lang" href="/pt" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
     <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
-      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/ai-studies">AI studies</a></li></ul>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
       <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
-      </div>
     </nav>
   </div>
 <main id="main">
@@ -143,14 +131,33 @@
   </section>
 
   <section class="band band--gray" id="numbers">
-    <div class="wrap" data-rise=".h2, .gain li, .job">
+    <div class="wrap" data-rise=".h2, .gain, .job">
       <h2 class="h2">How much AI multiplies.</h2>
-      <ul class="gain">
-        <li><p class="gain-x">1.7x</p><h3>Work done</h3><p>Almost 17 proposals in the time of 10.</p><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:59.9%"></i></dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>1.7x</dd></div></dl><a href="/ai-studies#output">MIT, 2023</a></li>
-        <li><p class="gain-x">1.5x</p><h3>Customers served</h3><p>One accountant serves 15 clients instead of 10.</p><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:64.5%"></i></dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>1.5x</dd></div></dl><a href="/ai-studies#clients">Stanford and MIT, 2025</a></li>
-        <li><p class="gain-x">1.6x</p><h3>Sales going up</h3><p>Sales rose at 19 in 100 companies. Without AI, 12.</p><dl class="vs"><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--w:61.4%"></i></dd></div><div class="vs-ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--w:100%"></i>1.6x</dd></div></dl><a href="/ai-studies#sales">US Census Bureau, 2026</a></li>
-        <li><p class="gain-x">1.9x</p><h3>Revenue</h3><p>$190,000 instead of $100,000.</p><dl class="vs"><div><dt>AI, without knowing where to use it</dt><dd><i aria-hidden="true" style="--w:52.6%"></i></dd></div><div class="vs-ai"><dt>AI in the right place</dt><dd><i aria-hidden="true" style="--w:100%"></i>1.9x</dd></div></dl><a href="/ai-studies#revenue">INSEAD and Harvard, 2026</a></li>
-      </ul>
+      <div class="gain" data-gain>
+        <div class="gain-tabs" role="tablist" aria-label="How much AI multiplies."><button type="button" role="tab" id="tab-output" aria-controls="gain-output" aria-selected="true">Work done</button><button type="button" role="tab" id="tab-clients" aria-controls="gain-clients" aria-selected="false">Customers served</button><button type="button" role="tab" id="tab-sales" aria-controls="gain-sales" aria-selected="false">Sales going up</button><button type="button" role="tab" id="tab-revenue" aria-controls="gain-revenue" aria-selected="false">Revenue</button></div>
+        <div class="gain-stage">
+          <div class="gain-panel is-on" role="tabpanel" id="gain-output" aria-labelledby="tab-output">
+            <h3>Work done</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.67"></i>1.7x</dd></div></dl>
+            <p>Almost 17 proposals in the time of 10. <a href="/ai-studies#output">MIT, 2023</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-clients" aria-labelledby="tab-clients">
+            <h3>Customers served</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.55"></i>1.5x</dd></div></dl>
+            <p>One accountant serves 15 clients instead of 10. <a href="/ai-studies#clients">Stanford and MIT, 2025</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-sales" aria-labelledby="tab-sales">
+            <h3>Sales going up</h3>
+            <dl><div><dt>Without AI</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>With AI</dt><dd><i aria-hidden="true" style="--n:1.629"></i>1.6x</dd></div></dl>
+            <p>Sales rose at 19 in 100 companies. Without AI, 12. <a href="/ai-studies#sales">US Census Bureau, 2026</a></p>
+          </div>
+          <div class="gain-panel" role="tabpanel" id="gain-revenue" aria-labelledby="tab-revenue">
+            <h3>Revenue</h3>
+            <dl><div><dt>AI, without knowing where to use it</dt><dd><i aria-hidden="true" style="--n:1"></i></dd></div><div class="ai"><dt>AI in the right place</dt><dd><i aria-hidden="true" style="--n:1.9"></i>1.9x</dd></div></dl>
+            <p>$190,000 instead of $100,000. <a href="/ai-studies#revenue">INSEAD and Harvard, 2026</a></p>
+          </div>
+        </div>
+      </div>
       <div class="job" id="build" data-path="/services" data-alt="/pt/servicos"><h2>We build AI for your company.</h2><a class="btn" href="/#contact">Schedule a meeting</a></div>
     </div>
   </section>
@@ -197,7 +204,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

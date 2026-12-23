@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -43,8 +43,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -96,27 +96,15 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
-      <li class="has-menu"><a href="/work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/ai-studies">AI studies</a></li>
-    </ul>
-    <a class="lang" href="/pt/apps" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
     <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
-      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/ai-studies">AI studies</a></li></ul>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
       <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt/apps" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
-      </div>
     </nav>
   </div>
 <main id="main">
@@ -155,31 +143,19 @@
   <section class="band" id="work">
     <div class="wrap" data-rise=".h2, .lede, .proj">
       <h2 class="h2">Apps we've built.</h2>
-      <p class="lede">A health passport used in 17 countries, our own sales tool and a marketplace for families.</p>
+      <p class="lede">Travel insurance sold in a conversation, a health passport used in 17 countries and our own sales tool.</p>
       <ul class="projects">
       <li class="proj" style="--tint:#f4e6ea">
-        <div class="text"><p class="eyebrow">Insurance</p><h3>Tom</h3><p>Travel insurance you buy by chatting: what it covers, what it doesn't and the price, all on one screen.</p><div class="proj-actions"><a class="link stretch" href="/work/tom">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="duo duo--card"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/home.webp" width="1600" height="1000" alt="Tom, site" loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/app-m.webp" width="780" height="1599" alt="Tom, app" loading="lazy" decoding="async"></div></div></div></div></div>
+        <div class="text"><h3>Tom</h3><p>Travel insurance from quote to support, with no paper and no forms. A Sidemed product.</p><div class="proj-actions"><a class="link stretch" href="/work/tom">Read the case study<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="media"><div class="duo duo--card"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/hero.webp" width="1600" height="1000" alt="Tom, site" loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/plan-m.webp" width="780" height="1595" alt="Tom, app" loading="lazy" decoding="async"></div></div></div></div></div>
       </li>
       <li class="proj" style="--tint:#e4ebff">
-        <div class="text"><p class="eyebrow">Health</p><h3>Sidemed</h3><p>Your medical history, organized, translated into your doctor's language and shared in seconds. Used in 17 countries.</p><div class="proj-actions"><a class="link stretch" href="/work/sidemed">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="text"><h3>Sidemed</h3><p>Your medical history on your phone, in the doctor's language. Used in 17 countries.</p><div class="proj-actions"><a class="link stretch" href="/work/sidemed">Read the case study<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
         <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/home.webp" width="1600" height="1000" alt="Sidemed" loading="lazy" decoding="async"></div></div>
       </li>
       <li class="proj" style="--tint:#e8edf4">
-        <div class="text"><p class="eyebrow">Sales</p><h3>Prospector</h3><p>Finds businesses on the map, analyzes each one, writes a personal email and tracks every lead in a CRM.</p><div class="proj-actions"><a class="link stretch" href="/work/prospector">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="text"><h3>Prospector</h3><p>Finds companies on the map, writes to each one and calls you when someone wants to talk.</p><div class="proj-actions"><a class="link stretch" href="/work/prospector">Read the case study<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
         <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/globe.webp" width="1600" height="1000" alt="Prospector" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#eceef1">
-        <div class="text"><p class="eyebrow">Productivity</p><h3>Orbit</h3><p>One native Mac app for every email account and calendar, tasks linked to emails, and the AI you choose.</p><div class="proj-actions"><a class="link stretch" href="/work/orbit">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="mac-window"><img src="/assets/work/orbit/home.webp" width="1600" height="1000" alt="Orbit" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#efeaf4">
-        <div class="text"><p class="eyebrow">Career</p><h3>Blip</h3><p>Finds jobs across dozens of sites, tailors your resume for each ATS, prepares the application and tracks it all on a board.</p><div class="proj-actions"><a class="link stretch" href="/work/blip">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Blip</span></div><img src="/assets/work/blip/board.webp" width="1600" height="1000" alt="Blip" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#e5efe8">
-        <div class="text"><p class="eyebrow">Marketplace</p><h3>Minha companhia</h3><p>Families book a verified professional to take their older parents to the doctor, an exam or the bank, and bring them home.</p><div class="proj-actions"><a class="link stretch" href="/work/minha-companhia">Read the full story<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>minhacompanhia.com.br</span></div><img src="/assets/work/minha-companhia/home.webp" width="1440" height="900" alt="Minha companhia" loading="lazy" decoding="async"></div></div>
       </li>
       </ul>
     </div>
@@ -235,7 +211,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt/apps" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt/apps" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

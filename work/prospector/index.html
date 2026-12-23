@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prospector: AI prospecting on a map, with a CRM | Adscendo</title>
-<meta name="description" content="How Adscendo Prospector, an AI prospecting system with a map, lead analysis, personal emails and a CRM, was built in October 2026.">
+<title>Prospector case study: finding customers with AI | Adscendo</title>
+<meta name="description" content="How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.">
 <meta property="og:site_name" content="Adscendo">
-<meta property="og:title" content="Prospector: AI prospecting on a map, with a CRM | Adscendo">
-<meta property="og:description" content="How Adscendo Prospector, an AI prospecting system with a map, lead analysis, personal emails and a CRM, was built in October 2026.">
+<meta property="og:title" content="Prospector case study: finding customers with AI | Adscendo">
+<meta property="og:description" content="How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://adscendo.pro/assets/og/prospector/globe.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="Prospector: Find the businesses that need you, and start the conversation.">
+<meta property="og:image:alt" content="Prospector: AI finds the customers.">
 <link rel="canonical" href="https://adscendo.pro/work/prospector">
 <link rel="alternate" hreflang="en" href="https://adscendo.pro/work/prospector">
 <link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/work/prospector">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -43,8 +43,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -70,7 +70,7 @@
     e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
   });
 })();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/prospector#work","name":"Prospector","headline":"Find the businesses that need you, and start the conversation.","description":"How Adscendo Prospector, an AI prospecting system with a map, lead analysis, personal emails and a CRM, was built in October 2026.","inLanguage":"en","url":"https://adscendo.pro/work/prospector","mainEntityOfPage":"https://adscendo.pro/work/prospector","image":"https://adscendo.pro/assets/og/prospector/globe.jpg","creator":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://prospector.adscendo.pro/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Prospector","item":"https://adscendo.pro/work/prospector"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/prospector#work","name":"Prospector","headline":"AI finds the customers.","description":"How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.","inLanguage":"en","url":"https://adscendo.pro/work/prospector","mainEntityOfPage":"https://adscendo.pro/work/prospector","image":"https://adscendo.pro/assets/og/prospector/globe.jpg","creator":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://prospector.adscendo.pro/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Prospector","item":"https://adscendo.pro/work/prospector"}]}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -92,85 +92,51 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
-      <li class="has-menu"><a href="/work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/ai-studies">AI studies</a></li>
-    </ul>
-    <a class="lang" href="/pt/work/prospector" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
     <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
-      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/ai-studies">AI studies</a></li></ul>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
       <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt/work/prospector" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
-      </div>
     </nav>
   </div>
 <main id="main">
-  <section class="case-head wrap">
-    <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All work</a>
-    <h1>Prospector</h1>
-    <p class="lede">Find the businesses that need you, and start the conversation.</p>
-    <div class="actions-row"><a class="btn" href="https://prospector.adscendo.pro/" target="_blank" rel="noopener">Try it free<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-    <dl class="facts"><div><dt>What we did</dt><dd>Planned and built in-house</dd></div><div><dt>When</dt><dd>October 2026</dd></div><div><dt>Platform</dt><dd>Web</dd></div><div><dt>Status</dt><dd>Live, 7-day free trial</dd></div></dl>
-    <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/globe.webp" width="1600" height="1000" alt="Prospector, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#f5f5f7" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/globe-m.webp" width="780" height="1688" alt="Prospector, phone" decoding="async"></div></div></div></div>
-  </section>
-
-  <section class="band">
-    <div class="wrap chapters" data-rise=".chapter header, .chapter .text, .chapter figure">
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">01</p><h2>Finding clients was a second job.</h2></header>
-          <div class="text"><p>Hours on Google Maps, opening sites one by one, hunting for emails, writing to each business by hand. Prospector does that groundwork for you. It was the first thing Adscendo built.</p></div>
-        </div>
-        
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">02</p><h2>Start with a map.</h2></header>
-          <div class="text"><p>Pick a city, a type of business and a distance. A radar sweeps the area and the businesses appear, with rating, website and phone.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/map.webp" width="1600" height="1000" alt="Searching for dentists within 10 km of downtown Austin." loading="lazy" decoding="async"></div><figcaption>Searching for dentists within 10 km of downtown Austin.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">03</p><h2>Every lead, analyzed.</h2></header>
-          <div class="text"><p>Prospector visits each website, finds the emails and notes what could be better: no HTTPS, slow on a phone, outdated. What it looks for depends on what you sell.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/lead.webp" width="1600" height="1000" alt="A lead in the CRM, with what the analysis found." loading="lazy" decoding="async"></div><figcaption>A lead in the CRM, with what the analysis found.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">04</p><h2>An email that sounds like you.</h2></header>
-          <div class="text"><p>The AI writes a short, personal email about what it found, in the lead's language, and follows up.</p><p>Review each email before it goes, or turn on <strong>autopilot</strong> and it sends on its own, within the limits you set.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/email.webp" width="1600" height="1000" alt="A first email, written from the analysis and ready for review." loading="lazy" decoding="async"></div><figcaption>A first email, written from the analysis and ready for review.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">05</p><h2>From our Mac to anyone.</h2></header>
-          <div class="text"><p>It started on Jean's Mac. Two days later it was online for anyone: connect your email, with permission to send only, and start a 7-day free trial.</p></div>
-        </div>
-        <figure class="shot"><div class="pair pair--bp"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/crm.webp" width="1600" height="1000" alt="The CRM on a computer and on a phone." loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/crm-m.webp" width="780" height="1688" alt="The CRM on a computer and on a phone." loading="lazy" decoding="async"></div></div></div></div><figcaption>The CRM on a computer and on a phone.</figcaption></figure>
-      </article>
+  <article class="post">
+    <header class="post-head">
+      <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All case studies</a>
+      <h1>AI finds <br>the customers.</h1>
+      <p class="lede">You say who you sell to. Prospector finds the companies and writes to each one.</p>
+      <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/globe.webp" width="1600" height="1000" alt="Prospector, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#f5f5f7" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/globe-m.webp" width="780" height="1688" alt="Prospector, phone" decoding="async"></div></div></div></div>
+    </header>
+    <div class="post-text">
+      <p>Finding customers was a second job. Hours on Google Maps, opening websites one by one, hunting for emails and writing to each company by hand.</p>
+      <p>Prospector does that work. It was the first thing Adscendo built.</p>
+      <h2>What AI took over</h2>
+      <table class="versus"><thead><tr><th scope="col">Step</th><th scope="col">By hand</th><th scope="col">With Prospector</th></tr></thead><tbody><tr><th scope="row">Find companies</th><td data-h="By hand">Google Maps, one by one</td><td data-h="With Prospector">Pick a city and a type of business, and they appear on the map</td></tr><tr><th scope="row">Study each one</th><td data-h="By hand">Open every website</td><td data-h="With Prospector">The AI visits the site and notes what could be better</td></tr><tr><th scope="row">Write</th><td data-h="By hand">The same text for everyone</td><td data-h="With Prospector">A personal email, in each company's language</td></tr><tr><th scope="row">Follow up</th><td data-h="By hand">A spreadsheet and memory</td><td data-h="With Prospector">Every contact in one place, and the AI follows up</td></tr></tbody></table>
+      <h2>It starts on the map</h2>
+      <p>Pick a city, a type of business and a distance. The companies appear with rating, website and phone.</p>
+      <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/map.webp" width="1600" height="1000" alt="Looking for dentists within 10 km of downtown Austin." loading="lazy" decoding="async"></div><figcaption>Looking for dentists within 10 km of downtown Austin.</figcaption></figure>
+      <h2>The email writes itself</h2>
+      <p>The AI writes a short email about what it found on that company's site. You review each one before it goes out, or turn on autopilot and it sends them within the limits you set.</p>
+      <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/email.webp" width="1600" height="1000" alt="A first email, ready for review." loading="lazy" decoding="async"></div><figcaption>A first email, ready for review.</figcaption></figure>
+      <h2>You join when it matters</h2>
+      <p>The search, the writing and the follow-up stay with the AI. You come in when someone wants to talk.</p>
+      <figure class="shot"><div class="pair pair--bp"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/crm.webp" width="1600" height="1000" alt="Every contact, on a computer and a phone." loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/crm-m.webp" width="780" height="1688" alt="Every contact, on a computer and a phone." loading="lazy" decoding="async"></div></div></div></div><figcaption>Every contact, on a computer and a phone.</figcaption></figure>
+      <h2>And in your company?</h2>
+      <p>If your team loses hours looking for customers, that work can be handed over. We learn how you sell and build the AI for it.</p>
+      <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a><a class="btn btn--ghost" href="https://prospector.adscendo.pro/" target="_blank" rel="noopener">Try it free<svg aria-hidden="true"><use href="#out"/></svg></a></div>
     </div>
-  </section>
+  </article>
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
-      <a class="next" href="/work/tom">
-        <p class="eyebrow">Next project</p>
-        <h2>Tom<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-        <p>Travel insurance you buy by chatting: what it covers, what it doesn't and the price, all on one screen.</p>
+      <a class="next" href="/work/sidemed">
+        <p class="next-label">Next case study</p>
+        <h2>Sidemed<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+        <p>Your medical history on your phone, in the doctor's language. Used in 17 countries.</p>
       </a>
       <a class="btn btn--light" href="/#contact">Schedule a meeting</a>
     </div>
@@ -199,7 +165,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt/work/prospector" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt/work/prospector" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -43,8 +43,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -93,27 +93,15 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/pt" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/pt#build">O que fazemos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/consultoria-ia"><b>Consultoria de IA</b><span>Estudamos seu processo e achamos onde a IA ajuda</span></a><a href="/pt/automacao-com-ia"><b>Automação com IA</b><span>Para o que sua equipe copia e cola</span></a><a href="/pt/agentes-de-ia"><b>Agentes de IA</b><span>Pedidos, cobrança, compras e agenda</span></a></div></div></li>
-      <li class="has-menu"><a href="/pt/work">Projetos<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/pt/work/prospector"><b>Prospector</b><span>Vendas</span></a><a href="/pt/work/tom"><b>Tom</b><span>Seguros</span></a><a href="/pt/work/sidemed"><b>Sidemed</b><span>Saúde</span></a><a href="/pt/work"><b>Ver todos os trabalhos</b></a></div></div></li>
-      <li><a href="/pt/estudos-de-ia">Estudos</a></li>
-    </ul>
-    <a class="lang" href="/ai-consulting" hreflang="en" lang="en" aria-label="Switch to English" title="Switch to English"><svg aria-hidden="true"><use href="#flag-pt"/></svg>PT</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Modo escuro" title="Modo escuro" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/pt/consultoria-ia" aria-current="page">Consultoria de IA</a></li><li><a href="/pt/work">Cases</a></li><li><a href="/pt/estudos-de-ia">Estudos</a></li></ul>
     <a class="btn btn--sm" href="https://wa.me/5551993271160?text=Oi%20Jean%2C%20vi%20o%20site%20da%20Adscendo%20e%20quero%20entender%20como%20aplicar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" data-wa-ad="Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.">WhatsApp</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menu" data-open="Abrir menu" data-close="Fechar menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">O que fazemos</p><ul><li><a href="/pt/consultoria-ia">Consultoria de IA</a></li><li><a href="/pt/automacao-com-ia">Automação com IA</a></li><li><a href="/pt/agentes-de-ia">Agentes de IA</a></li></ul>
-      <p class="sheet-label">Projetos</p><ul><li><a href="/pt/work/prospector">Prospector</a></li><li><a href="/pt/work/tom">Tom</a></li><li><a href="/pt/work/sidemed">Sidemed</a></li><li><a href="/pt/work">Ver todos os trabalhos</a></li></ul>
-      <ul class="sheet-more"><li><a href="/pt/estudos-de-ia">Estudos</a></li></ul>
+      <ul><li><a href="/pt/consultoria-ia" aria-current="page">Consultoria de IA</a></li><li><a href="/pt/work">Cases</a></li><li><a href="/pt/estudos-de-ia">Estudos</a></li></ul>
       <a class="btn sheet-cta" href="https://wa.me/5551993271160?text=Oi%20Jean%2C%20vi%20o%20site%20da%20Adscendo%20e%20quero%20entender%20como%20aplicar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" data-wa-ad="Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.">WhatsApp</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/ai-consulting" hreflang="en" lang="en"><svg aria-hidden="true"><use href="#flag-en"/></svg>English</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Modo escuro</button>
-      </div>
     </nav>
   </div><div class="cc" role="region" aria-label="Cookies"><p>Usamos cookies da Meta para medir quais anúncios trazem você até aqui. Eles só são ativados se você aceitar. <a href="/pt/privacidade">Política de privacidade</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">Recusar</button><button type="button" class="btn btn--sm" data-consent="granted">Aceitar</button></div></div>
 
@@ -171,26 +159,18 @@
   <section class="band" id="casos">
     <div class="wrap" data-rise=".h2, .lede, .proj">
       <h2 class="h2">Projetos que construímos.</h2>
-      <p class="lede">Com IA, o Prospector encontra clientes e escreve emails, o Blip procura vagas e adapta currículos, e o Orbit junta email, agenda e tarefas no Mac.</p>
+      <p class="lede">O Tom vende seguro viagem numa conversa, o Prospector encontra clientes e a Sidemed leva o histórico de saúde a qualquer médico.</p>
       <ul class="projects">
+      <li class="proj" style="--tint:#f4e6ea">
+        <div class="text"><h3>Tom</h3><p>Seguro viagem da cotação ao atendimento, sem papel e sem formulário. Um produto da Sidemed.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/tom">Ler o case<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="media"><div class="duo duo--card"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/hero.pt.webp" width="1600" height="1000" alt="Tom, site" loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/plan-m.pt.webp" width="780" height="1595" alt="Tom, app" loading="lazy" decoding="async"></div></div></div></div></div>
+      </li>
       <li class="proj" style="--tint:#e8edf4">
-        <div class="text"><p class="eyebrow">Vendas</p><h3>Prospector</h3><p>Acha empresas no mapa, analisa cada uma, escreve um email pessoal e acompanha cada lead num CRM.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/prospector">Ler a história completa<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="text"><h3>Prospector</h3><p>Acha empresas no mapa, escreve para cada uma e chama você quando alguém quer conversar.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/prospector">Ler o case<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
         <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/globe.pt.webp" width="1600" height="1000" alt="Prospector" loading="lazy" decoding="async"></div></div>
       </li>
-      <li class="proj" style="--tint:#efeaf4">
-        <div class="text"><p class="eyebrow">Carreira</p><h3>Blip</h3><p>Acha vagas em dezenas de sites, adapta o currículo para o ATS de cada uma, prepara a candidatura e acompanha tudo num quadro.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/blip">Ler a história completa<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Blip</span></div><img src="/assets/work/blip/board.pt.webp" width="1600" height="1000" alt="Blip" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#eceef1">
-        <div class="text"><p class="eyebrow">Produtividade</p><h3>Orbit</h3><p>Um app nativo para Mac com todas as contas de email e agendas, tarefas ligadas a emails e a IA que você escolher.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/orbit">Ler a história completa<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="mac-window"><img src="/assets/work/orbit/home.webp" width="1600" height="1000" alt="Orbit" loading="lazy" decoding="async"></div></div>
-      </li>
-      <li class="proj" style="--tint:#e5efe8">
-        <div class="text"><p class="eyebrow">Marketplace</p><h3>Minha companhia</h3><p>A família contrata uma profissional verificada para levar os pais idosos à consulta, ao exame ou ao banco, e trazê-los de volta.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/minha-companhia">Ler a história completa<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
-        <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>minhacompanhia.com.br</span></div><img src="/assets/work/minha-companhia/home.webp" width="1440" height="900" alt="Minha companhia" loading="lazy" decoding="async"></div></div>
-      </li>
       <li class="proj" style="--tint:#e4ebff">
-        <div class="text"><p class="eyebrow">Saúde</p><h3>Sidemed</h3><p>Seu histórico médico organizado, traduzido para o idioma do médico e compartilhado em segundos. Usada em 17 países.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/sidemed">Ler a história completa<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
+        <div class="text"><h3>Sidemed</h3><p>Seu histórico de saúde no celular, no idioma do médico. Usada em 17 países.</p><div class="proj-actions"><a class="link stretch" href="/pt/work/sidemed">Ler o case<svg aria-hidden="true"><use href="#arrow"/></svg></a></div></div>
         <div class="media"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>sidemed.com.br</span></div><img src="/assets/work/sidemed/home.pt.webp" width="1600" height="1000" alt="Sidemed" loading="lazy" decoding="async"></div></div>
       </li>
       </ul>
@@ -201,7 +181,7 @@
     <div class="wrap founder" data-rise=".portrait, .h2, .body">
       <figure class="portrait"><img src="/assets/jean.webp" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>Fundador da Adscendo</span></figcaption></figure>
       <h2 class="h2">Você fala com quem constrói.</h2>
-      <div class="body"><p>A consultoria é conduzida pelo <strong>Jean Menezes</strong>, fundador da Adscendo. Antes dela, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, e trabalhou em projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser.</p><p>Em 2026 criou a Sidemed, um app de saúde usado em 17 países, e lançou o Prospector, um sistema de prospecção com IA. Na consultoria, quem entende o seu negócio é a mesma pessoa que constrói a solução.</p><p class="actions-row"><a class="btn" href="https://wa.me/5551993271160?text=Oi%20Jean%2C%20vi%20o%20site%20da%20Adscendo%20e%20quero%20entender%20como%20aplicar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" data-wa-ad="Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.">Conversar no WhatsApp</a><a class="link" href="/pt/work/adscendo">Conhecer a Adscendo<svg aria-hidden="true"><use href="#arrow"/></svg></a></p></div>
+      <div class="body"><p>A consultoria é conduzida pelo <strong>Jean Menezes</strong>, fundador da Adscendo. Antes dela, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, e trabalhou em projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser.</p><p>Em 2026 criou a Sidemed, um app de saúde usado em 17 países, e lançou o Prospector, um sistema de prospecção com IA. Na consultoria, quem entende o seu negócio é a mesma pessoa que constrói a solução.</p><p class="actions-row"><a class="btn" href="https://wa.me/5551993271160?text=Oi%20Jean%2C%20vi%20o%20site%20da%20Adscendo%20e%20quero%20entender%20como%20aplicar%20IA%20na%20minha%20empresa." target="_blank" rel="noopener" data-wa-ad="Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.">Conversar no WhatsApp</a></p></div>
     </div>
   </section>
 
@@ -252,7 +232,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/pt/sites">Sites e apps</a>
         <a href="/pt/privacidade">Privacidade</a>
-        <a href="/ai-consulting" hreflang="en" lang="en">English</a>
+        <a class="lang" href="/ai-consulting" hreflang="en" lang="en" title="Switch to English">English</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Modo escuro</button>
         <a class="to-top" href="#top">Voltar ao topo<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

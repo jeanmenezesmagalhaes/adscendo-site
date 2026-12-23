@@ -56,15 +56,11 @@ Your company does. The code, the accounts and the phone number stay in your name
 - [AI agents for business](https://adscendo.pro/ai-agents): What AI agents for business are, how they handle orders, quotes, purchasing, sales and service, how they differ from chatbots and how to start. Portuguese: https://adscendo.pro/pt/agentes-de-ia
 - [AI studies](https://adscendo.pro/ai-studies): Why companies that apply AI produce more with the same team, and why AI goes far beyond asking ChatGPT questions. With studies from MIT, Stanford and Harvard. Portuguese: https://adscendo.pro/pt/estudos-de-ia
 - [AI optimization](https://adscendo.pro/ai): A new website built so ChatGPT, Gemini and Perplexity can read, trust and recommend your business. AI optimization included, from $400 at launch. Portuguese: https://adscendo.pro/pt/ia
-- [Our work](https://adscendo.pro/work): Every product, app and website Adscendo has designed and built, from a health passport used in 17 countries to AI tools for sales, job search and email. Portuguese: https://adscendo.pro/pt/work
+- [Case studies](https://adscendo.pro/work): Three operations built by Adscendo and its founder: travel insurance sold in a conversation, customers found by AI and a digital health passport. Portuguese: https://adscendo.pro/pt/work
 - [Partner program](https://adscendo.pro/partners): Join the Adscendo AI referral partner program: introduce small businesses that need AI and earn 15% of every contract that closes. Free to join. Portuguese: https://adscendo.pro/pt/parceiros
-- [Prospector](https://adscendo.pro/work/prospector): How Adscendo Prospector, an AI prospecting system with a map, lead analysis, personal emails and a CRM, was built in October 2026. Portuguese: https://adscendo.pro/pt/work/prospector
-- [Tom](https://adscendo.pro/work/tom): How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026. Portuguese: https://adscendo.pro/pt/work/tom
-- [Minha companhia](https://adscendo.pro/work/minha-companhia): How Minha companhia, a Brazilian marketplace for families of older adults, went from a screens-only brief to a live product in October 2026. Portuguese: https://adscendo.pro/pt/work/minha-companhia
-- [Sidemed](https://adscendo.pro/work/sidemed): How Sidemed, a health passport app now used in 17 countries, was conceived, planned and built in-house. Portuguese: https://adscendo.pro/pt/work/sidemed
-- [Adscendo](https://adscendo.pro/work/adscendo): Adscendo implements custom AI agents for small and mid-size companies in Brazil and the US. Founded by Jean Menezes in October 2026. Portuguese: https://adscendo.pro/pt/work/adscendo
-- [Blip](https://adscendo.pro/work/blip): How Blip, an open-source AI job search app that finds jobs, tailors resumes for the ATS and tracks every application, was built in November 2026. Portuguese: https://adscendo.pro/pt/work/blip
-- [Orbit](https://adscendo.pro/work/orbit): How Orbit, a native Mac app for email, calendar and tasks with a bring-your-own AI assistant, was planned and built in November 2026. Portuguese: https://adscendo.pro/pt/work/orbit
+- [Tom](https://adscendo.pro/work/tom): How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume. Portuguese: https://adscendo.pro/pt/work/tom
+- [Prospector](https://adscendo.pro/work/prospector): How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up. Portuguese: https://adscendo.pro/pt/work/prospector
+- [Sidemed](https://adscendo.pro/work/sidemed): How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read. Portuguese: https://adscendo.pro/pt/work/sidemed
 
 ## Em português
 

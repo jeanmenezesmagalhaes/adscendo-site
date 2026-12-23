@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tom: travel insurance you buy in a conversation | Adscendo</title>
-<meta name="description" content="How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026.">
+<title>Tom case study: travel insurance, fully digital | Adscendo</title>
+<meta name="description" content="How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume.">
 <meta property="og:site_name" content="Adscendo">
-<meta property="og:title" content="Tom: travel insurance you buy in a conversation | Adscendo">
-<meta property="og:description" content="How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026.">
+<meta property="og:title" content="Tom case study: travel insurance, fully digital | Adscendo">
+<meta property="og:description" content="How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="pt_BR">
@@ -15,10 +15,10 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta property="og:url" content="https://adscendo.pro/work/tom">
-<meta property="og:image" content="https://adscendo.pro/assets/og/tom/home.jpg">
+<meta property="og:image" content="https://adscendo.pro/assets/og/tom/hero.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="750">
-<meta property="og:image:alt" content="Tom: A Brazilian travel insurance app that talks like a person.">
+<meta property="og:image:alt" content="Tom: Travel insurance, fully digital.">
 <link rel="canonical" href="https://adscendo.pro/work/tom">
 <link rel="alternate" hreflang="en" href="https://adscendo.pro/work/tom">
 <link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/work/tom">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 <script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
-<script>// Opening a project: its screenshot and name grow into the story page's own, and shrink back on the
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
 // way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
 // <head>, because "pagereveal" has to be heard before the new page first paints.
 // Names go only on the project involved, and only for the duration of the transition, since a name
@@ -43,8 +43,8 @@
   // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
   // scroll is restored after this runs, so where things sit on screen can't decide it).
   const parts = s => {
-    const head = document.querySelector(".case-head");
-    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser"), name: head.querySelector("h1") };
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
     const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
     const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
     if (!box) return {};
@@ -70,7 +70,7 @@
     e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
   });
 })();</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/tom#work","name":"Tom","headline":"A Brazilian travel insurance app that talks like a person.","description":"How Tom, a Brazilian travel insurance app with an AI agent, a site, an agency portal and its own brand, was designed and built in November 2026.","inLanguage":"en","url":"https://adscendo.pro/work/tom","mainEntityOfPage":"https://adscendo.pro/work/tom","image":"https://adscendo.pro/assets/og/tom/home.jpg","creator":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://falacomotom.com.br/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Tom","item":"https://adscendo.pro/work/tom"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","@id":"https://adscendo.pro/work/tom#work","name":"Tom","headline":"Travel insurance, fully digital.","description":"How Tom, a Sidemed product, turned quoting, payment, support and agency sales of travel insurance into software, to spend less per sale and sell in volume.","inLanguage":"en","url":"https://adscendo.pro/work/tom","mainEntityOfPage":"https://adscendo.pro/work/tom","image":"https://adscendo.pro/assets/og/tom/hero.jpg","creator":{"@id":"https://adscendo.pro/#org"},"isPartOf":{"@id":"https://adscendo.pro/work"},"sameAs":"https://falacomotom.com.br/"},{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"Case studies","item":"https://adscendo.pro/work"},{"@type":"ListItem","position":3,"name":"Tom","item":"https://adscendo.pro/work/tom"}]}]}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script defer src="/_vercel/speed-insights/script.js"></script>
@@ -92,85 +92,54 @@
 <header class="nav" id="top">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo<i class="dot">.</i></span></a>
-    <ul>
-      <li class="has-menu"><a href="/#build">What we do<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/ai-consulting"><b>AI consulting</b><span>We study your process and find where AI helps</span></a><a href="/ai-automation"><b>AI automation</b><span>For what your team copies and pastes</span></a><a href="/ai-agents"><b>AI agents</b><span>Orders, payments, purchasing and scheduling</span></a></div></div></li>
-      <li class="has-menu"><a href="/work">Projects<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 4l2.5 2.5L7.5 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><div class="menu"><div class="menu-panel"><a href="/work/prospector"><b>Prospector</b><span>Sales</span></a><a href="/work/tom"><b>Tom</b><span>Insurance</span></a><a href="/work/sidemed"><b>Sidemed</b><span>Health</span></a><a href="/work"><b>See all work</b></a></div></div></li>
-      <li><a href="/ai-studies">AI studies</a></li>
-    </ul>
-    <a class="lang" href="/pt/work/tom" hreflang="pt" lang="pt" aria-label="Mudar para português" title="Mudar para português"><svg aria-hidden="true"><use href="#flag-en"/></svg>EN</a>
-    <button class="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg></button>
+    <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
     <a class="btn btn--sm" href="/#contact">Schedule a meeting</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
   </div>
 </header>
 <div class="sheet" id="nav-sheet" hidden>
     <nav class="sheet-body wrap" aria-label="Menu">
-      <p class="sheet-label">What we do</p><ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/ai-automation">AI automation</a></li><li><a href="/ai-agents">AI agents</a></li></ul>
-      <p class="sheet-label">Projects</p><ul><li><a href="/work/prospector">Prospector</a></li><li><a href="/work/tom">Tom</a></li><li><a href="/work/sidemed">Sidemed</a></li><li><a href="/work">See all work</a></li></ul>
-      <ul class="sheet-more"><li><a href="/ai-studies">AI studies</a></li></ul>
+      <ul><li><a href="/ai-consulting">AI consulting</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
       <a class="btn sheet-cta" href="/#contact">Schedule a meeting</a>
-      <div class="sheet-prefs">
-        <a class="lang" href="/pt/work/tom" hreflang="pt" lang="pt"><svg aria-hidden="true"><use href="#flag-pt"/></svg>Português</a>
-        <button class="theme theme--label" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
-      </div>
     </nav>
   </div>
 <main id="main">
-  <section class="case-head wrap">
-    <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All work</a>
-    <h1>Tom</h1>
-    <p class="lede">A Brazilian travel insurance app that talks like a person.</p>
-    <div class="actions-row"><a class="btn" href="https://falacomotom.com.br/" target="_blank" rel="noopener">Visit site<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-    <dl class="facts"><div><dt>What we did</dt><dd>Brand, app, site and systems</dd></div><div><dt>When</dt><dd>November 2026</dd></div><div><dt>Platform</dt><dd>iPhone and web</dd></div><div><dt>Status</dt><dd>Waitlist open, App Store soon</dd></div></dl>
-    <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/home.webp" width="1600" height="1000" alt="Tom, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/app-m.webp" width="780" height="1599" alt="Tom, phone" decoding="async"></div></div></div></div>
-  </section>
-
-  <section class="band">
-    <div class="wrap chapters" data-rise=".chapter header, .chapter .text, .chapter figure">
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">01</p><h2>Insurance spoke like a contract.</h2></header>
-          <div class="text"><p>Fine print, legal jargon and a little fear of reading to the end. Tom is a Brazilian app where you buy travel insurance in a conversation, and everything stays in the app. It is a product of Sidemed, the company of Adscendo's founder.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/como-funciona.webp" width="1600" height="1000" alt="What it covers, what it doesn't and what it costs, on one screen." loading="lazy" decoding="async"></div><figcaption>What it covers, what it doesn't and what it costs, on one screen.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">02</p><h2>A quote is a chat.</h2></header>
-          <div class="text"><p>No form. Tom, an AI agent, asks where you're going and who's going with you, then shows the options side by side. Before you pay, it lists what's covered and, just as clearly, what isn't.</p><p>You pay in the app with Pix, a card in up to 10 interest-free installments, Apple Pay or NuPay. Partner insurers issue the policy.</p></div>
-        </div>
-        <figure class="shot"><div class="canvas-band phones"><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/app-m.webp" width="780" height="1599" alt="Three options for 15 days in Italy, then a last check before paying." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/review-m.webp" width="780" height="1599" alt="Three options for 15 days in Italy, then a last check before paying." loading="lazy" decoding="async"></div></div></div></div><figcaption>Three options for 15 days in Italy, then a last check before paying.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">03</p><h2>A name with a tune.</h2></header>
-          <div class="text"><p>The name comes from Tom Jobim, who made Brazilian music sound simple without losing its sophistication. <em>Tom</em> also means tone in Portuguese: the idea was to change the tone of travel insurance.</p><p>One color, a wine rosé, with no gradients or shadows. The “o” in the wordmark is a speech bubble.</p></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/menos-burocracia.webp" width="1600" height="1000" alt="Traditional insurance next to how Tom says it." loading="lazy" decoding="async"></div><figcaption>Traditional insurance next to how Tom says it.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">04</p><h2>Help on the other side.</h2></header>
-          <div class="text"><p>Get sick abroad and the app shows the doctor a health summary in English or Spanish, with allergies first, shared only with your permission.</p></div>
-        </div>
-        <figure class="shot"><div class="canvas-band phones"><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/doctor-m.webp" width="780" height="1599" alt="The summary a doctor abroad reads, and the site on a phone." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/site-m.webp" width="780" height="1688" alt="The summary a doctor abroad reads, and the site on a phone." loading="lazy" decoding="async"></div></div></div></div><figcaption>The summary a doctor abroad reads, and the site on a phone.</figcaption></figure>
-      </article>
-      <article class="chapter">
-        <div class="chapter-row">
-          <header><p class="num">05</p><h2>It grows by invitation.</h2></header>
-          <div class="text"><p>Tom opens by invitation. Each person who joins through your link moves you up the waitlist, and travel agencies sell it with their own portal and commission. We built every piece:</p><ul><li><b>iPhone app</b>The conversation, payment and the policy, in one place.</li><li><b>Server</b>Quotes, payments and the waitlist.</li><li><b>Agency portal</b>Agencies quote and follow their sales.</li><li><b>Back office</b>The team's own tool, for support and partners.</li><li><b>Site and brand</b>falacomotom.com.br, the logo and the brand manual.</li></ul></div>
-        </div>
-        <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/agencias.webp" width="1600" height="1000" alt="The section for travel agencies, with its own sign-up." loading="lazy" decoding="async"></div><figcaption>The section for travel agencies, with its own sign-up.</figcaption></figure>
-      </article>
+  <article class="post">
+    <header class="post-head">
+      <a class="back" href="/work"><svg aria-hidden="true"><use href="#arrow"/></svg>All case studies</a>
+      <h1>Travel insurance, <br>fully digital.</h1>
+      <p class="lede">Tom quotes, takes the payment and looks after the customer. No paper and no forms.</p>
+      <div class="duo"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/hero.webp" width="1600" height="1000" alt="Tom, desktop" fetchpriority="high" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/plan-m.webp" width="780" height="1595" alt="Tom, phone" decoding="async"></div></div></div></div>
+    </header>
+    <div class="post-text">
+      <p>Buying travel insurance usually takes many hands. Someone prepares the quote, sends the proposal, checks the payment, emails the policy and helps the customer when something goes wrong. Every step takes time, and that cost ends up in the price.</p>
+      <p>Tom was born to take that weight away. It is a product of Sidemed, the company of Adscendo's founder, and we built the whole operation.</p>
+      <h2>Every step became software</h2>
+      <table class="versus"><thead><tr><th scope="col">Step</th><th scope="col">The usual way</th><th scope="col">With Tom</th></tr></thead><tbody><tr><th scope="row">Quote</th><td data-h="The usual way">A form, then waiting for a proposal</td><td data-h="With Tom">A conversation with the AI agent</td></tr><tr><th scope="row">Payment</th><td data-h="The usual way">Someone sends the bill and checks it</td><td data-h="With Tom">Pix, card or NuPay, inside the app</td></tr><tr><th scope="row">Policy</th><td data-h="The usual way">A file lost in the inbox</td><td data-h="With Tom">Kept in the app</td></tr><tr><th scope="row">Support</th><td data-h="The usual way">Office hours and a phone queue</td><td data-h="With Tom">The agent answers 24 hours a day, in 3 languages</td></tr><tr><th scope="row">Cancellation</th><td data-h="The usual way">Calls and emails</td><td data-h="With Tom">Requested in the app, with a reference number</td></tr><tr><th scope="row">Agency sales</th><td data-h="The usual way">Portal, spreadsheet and collecting payment</td><td data-h="With Tom">The agency asks for the quote, the customer pays in the app</td></tr></tbody></table>
+      <p>Coverage and claims stay with the partner insurer. And when a customer wants to talk to a person, Tom calls someone from the team.</p>
+      <h2>The quote is a conversation</h2>
+      <p>Tom asks where you're going and when. Then it shows the plans with prices, and you pay in a few taps.</p>
+      <figure class="shot"><div class="canvas-band phones"><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/ask-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/plan-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/pay-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div></div><figcaption>Where to, which plan and the payment, in the same app.</figcaption></figure>
+      <h2>The agency just asks for a quote</h2>
+      <p>A travel agency asks the AI agent it already uses for a quote. The insurance shows up in the customer's app, the customer pays, and the agency follows its commission in the portal.</p>
+      <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>falacomotom.com.br</span></div><img src="/assets/work/tom/agencies.webp" width="1600" height="1000" alt="The page where agencies connect Tom to their own AI agent." loading="lazy" decoding="async"></div><figcaption>The page where agencies connect Tom to their own AI agent.</figcaption></figure>
+      <h2>Lower cost, higher volume</h2>
+      <p>When software quotes, charges and answers, selling one more policy adds almost no work for the team. That is Tom's bet: spend less on each sale and sell travel insurance in volume.</p>
+      <p>Today Tom is in early access on iPhone. Android comes next.</p>
+      <h2>What we built</h2>
+      <ul><li><b>The app</b>, with the conversation, the payment and the policy.</li><li><b>The AI agent</b>, which quotes and answers customers.</li><li><b>The systems behind it</b>, for quotes, payments and the support team.</li><li><b>The agency portal</b>, with sales and commissions.</li><li><b>The brand and the site</b>.</li></ul>
+      <h2>And in your company?</h2>
+      <p>Almost every business has a quote, a payment and a support request that pass through many hands. We learn that path and build the AI that takes it over.</p>
+      <div class="actions-row"><a class="btn" href="/#contact">Schedule a meeting</a><a class="btn btn--ghost" href="https://falacomotom.com.br/" target="_blank" rel="noopener">Visit site<svg aria-hidden="true"><use href="#out"/></svg></a></div>
     </div>
-  </section>
+  </article>
 
   <section class="band band--black">
     <div class="wrap cta-strip" data-rise>
-      <a class="next" href="/work/minha-companhia">
-        <p class="eyebrow">Next project</p>
-        <h2>Minha companhia<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
-        <p>Families book a verified professional to take their older parents to the doctor, an exam or the bank, and bring them home.</p>
+      <a class="next" href="/work/prospector">
+        <p class="next-label">Next case study</p>
+        <h2>Prospector<svg aria-hidden="true"><use href="#arrow"/></svg></h2>
+        <p>Finds companies on the map, writes to each one and calls you when someone wants to talk.</p>
       </a>
       <a class="btn btn--light" href="/#contact">Schedule a meeting</a>
     </div>
@@ -199,7 +168,8 @@
         <span>&copy; 2026 Adscendo</span>
         <a href="/websites">Websites and apps</a>
         <a href="/privacy">Privacy</a>
-        <a href="/pt/work/tom" hreflang="pt" lang="pt">Português</a>
+        <a class="lang" href="/pt/work/tom" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
         <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>

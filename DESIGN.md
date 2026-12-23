@@ -240,7 +240,7 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 **The Tone-Step Rule.** Separate regions by stepping tone (canvas to mist, black to ink, ink to dark-raised) or by space. Never draw a hairline between sections, list rows, or cards in page chrome. Row rules may appear inside illustrated UIs, where they belong to the depicted product.
 
 ### Dark Mode
-The page follows the system's light or dark setting until the visitor picks one with the round toggle in the nav (saved in `localStorage`; picking the system's own scheme forgets the choice). Every token in `assets/site.css` is a `light-dark()` pair, and an element's `color-scheme` decides which side it gets. In dark: canvas #000, mist band #141416, cards on a band #1f1f21, chips #2c2c2e, ink #f5f5f7, graphite #a1a1a6, muted #86868b.
+The page follows the system's light or dark setting until the visitor picks one with the toggle in the footer (saved in `localStorage`; picking the system's own scheme forgets the choice). Every token in `assets/site.css` is a `light-dark()` pair, and an element's `color-scheme` decides which side it gets. In dark: canvas #000, mist band #141416, cards on a band #1f1f21, chips #2c2c2e, ink #f5f5f7, graphite #a1a1a6, muted #86868b.
 
 **The Inverse Rule.** Accent surfaces take the scheme opposite to the page: the one black band, the dark tile, the CTA strip, and the nav while it sits over the band. In dark mode the black band becomes a light #f5f5f7 band, so it stays the page's key moment. Its "now" row flips back.
 
@@ -279,7 +279,7 @@ Grids are asymmetric two-column layouts (1.15fr / .85fr tiles, .9fr / 1.1fr cont
 
 The hero is centered, and so is the compare stage. Everything after them is left-aligned.
 
-The nav is sticky at 52px and translucent. Its links hide below 720px, leaving the brand and a small pill button.
+The nav is sticky at 52px and translucent. Three plain links and one button, no drop-downs (user decision, 2026-12-23): AI consulting, Our work, AI studies. Language and dark mode are in the footer. Up to 940px the links move into a full-screen sheet.
 
 Observed breakpoints are 560, 640, 720, 760, 820 and 860px. They are recorded as built, not yet consolidated.
 
@@ -377,17 +377,19 @@ The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the ol
 - **City hero.** A full-screen film of São Paulo, photorealistic (user decision: no modeled or boxy city). It follows the page's theme: dark is night, light is day, and switching plays the real dusk or dawn while the page's colors turn (`.theme-turn`). At night a canvas over the film turns windows off and on. A soft veil of daylight behind the headline keeps it readable. No day/night button: only the theme button in the bar. Reduced motion and data saving get the still pictures.
 - **Headline over the whole width, then two columns:** one sentence and the action on the left, the demo on the right. One column, centered, on phones. Headline, sentence, button and demo all fit the first screen from 360x740 up; check 1280x720 too.
 - **The demo (`.twice`, the home's signature).** One message lived twice. "Today": the screens a person opens pile up over it and the caption counts them. "With the agent": they leave, and the message itself turns into each result, one shape that is never cut (message, order, box label, reply). No checklist, no check marks, no robot, no avatar. The caption is one short sentence in the present tense. It plays while on screen, has a pause button, and "Today" / "With the agent" jump to each half. Reduced motion and no JavaScript show the last state. No "Example" label (user decision, 2026-12-23). New examples are data in `src/content.mjs` (`screens`, `states`).
-- **Numbers (`.gain`).** Four multiples side by side, each a very large figure, its name, one scene and its bars. Two columns on tablets, one on phones. Below them one deep blue field (`.job`) says what Adscendo does and carries the action.
+- **Numbers (`.gain`).** One study on screen at a time (user decision, 2026-12-23: four numbers together were too many). Four topic names as plain text, the chosen one in ink; two thick bars on a fixed scale, gray without AI and always the same length, ink with AI, growing to its multiple; one very large number, one sentence, the source. It moves on every 5 seconds while on screen, waits under the pointer, stops when a topic is picked, and does not move by itself with reduced motion. Below it one deep blue field (`.job`) says what Adscendo does and carries the action.
 - **Three sections, one language each.** Hero is cinema, numbers are type, contact is the conversation. Do not add sections.
 - **One action, one name.** "Agendar uma reunião" / "Schedule a meeting" everywhere on the home.
 
 ## Study comparisons
 
-`.vs` in `assets/home.css`: two bars on one scale. Gray is without AI, full ink is with AI, and only the value with AI is written. Used on the home (`.gain`). No other color, no axis, no icon.
+`.gain-panel` in `assets/home.css`: two bars on one scale (`--n` is the multiple). Gray is without AI, full ink is with AI, and only the value with AI is written. No other color, no axis, no icon.
 
 ## The article
 
 `.post` in `assets/site.css`, used by `/ai-studies` and `/pt/estudos-de-ia`: a blog post. Title, text and picture share one width, 1080px (user decision, 2026-12-23: a narrow column makes the text look longer), with text at 18 to 24px, short paragraphs, headings of up to two lines, sources linked inside the sentences. The header has only the title, one sentence and the date; author and full source list close the page (user decision, 2026-12-23).
+
+**Case studies.** Same column as the article (`.post`): the outcome as title, one sentence, the site and the app together, the problem, then a table (`.versus`) with each step, the usual way and the way with the product. The table becomes one card per step on phones. `/work` shows the three as wide cards, Tom first and larger.
 
 **Charts (`.chart`).** After the paragraph with a study, a chart repeats it, newspaper style: the finding as title, what is counted, the drawing, the source with its year. One form per kind of data: units for work done, bars for a multiple, lines for a team over time, dots for "out of every 100", columns for company sizes. Gray is without AI, ink is with AI. Only numbers from the study; anything worked out says so beside the source.
 

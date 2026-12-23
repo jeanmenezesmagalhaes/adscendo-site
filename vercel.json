@@ -89,6 +89,26 @@
       "permanent": false
     },
     {
+      "source": "/work/minha-companhia",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/adscendo",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/blip",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/work/orbit",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/pt/portfolio",
       "destination": "/pt/work",
       "permanent": false
@@ -101,6 +121,26 @@
     {
       "source": "/pt/perguntas",
       "destination": "/pt/agentes-de-ia",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/minha-companhia",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/adscendo",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/blip",
+      "destination": "/pt/work",
+      "permanent": false
+    },
+    {
+      "source": "/pt/work/orbit",
+      "destination": "/pt/work",
       "permanent": false
     }
   ]

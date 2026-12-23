@@ -56,3 +56,29 @@ document.querySelectorAll("[data-demo]").forEach(demo => {
     seen ? play() : clearTimeout(timer);
   }, { threshold: .35 }).observe(demo);
 });
+
+// The numbers: one study at a time. It moves on by itself while it is on screen, waits while the pointer or the keyboard is on it,
+// and stops for good once a visitor picks a topic. With reduced motion it only changes when asked.
+document.querySelectorAll("[data-gain]").forEach(box => {
+  const tabs = [...box.querySelectorAll("[role=tab]")], panels = [...box.querySelectorAll("[role=tabpanel]")];
+  let at = 0, timer = 0, seen = false, over = false, auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const wait = () => { clearTimeout(timer); if (auto && seen && !over) timer = setTimeout(() => show((at + 1) % tabs.length), 5000); };
+  const show = n => {
+    at = n;
+    tabs.forEach((t, i) => { t.setAttribute("aria-selected", i === n); t.tabIndex = i === n ? 0 : -1; });
+    panels.forEach((p, i) => p.classList.toggle("is-on", i === n));
+    wait();
+  };
+  const pick = n => { auto = false; show(n); window.track?.("numbers", { topic: tabs[n].textContent }); };
+  tabs.forEach((t, n) => t.addEventListener("click", () => pick(n)));
+  box.addEventListener("keydown", e => {
+    const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (step && e.target.role === "tab") { pick((at + step + tabs.length) % tabs.length); tabs[at].focus(); }
+  });
+  box.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { over = true; wait(); } });
+  box.addEventListener("pointerleave", () => { over = false; wait(); });
+  box.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { over = true; wait(); } });
+  box.addEventListener("focusout", () => { over = false; wait(); });
+  show(0);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) box.classList.add("is-live"); wait(); }, { threshold: .4 }).observe(box);
+});

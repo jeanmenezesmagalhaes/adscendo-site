@@ -50,7 +50,7 @@ export const ui = {
     trial: "Try it free",
     seeIt: "See it for yourself",
     download: "Download free now",
-    studioStory: "Read the studio's story",
+    studioStory: "Read about Adscendo",
     next: "Next project",
     footer: "From complexity to forward motion.",
     backTop: "Back to top",
@@ -81,7 +81,7 @@ export const ui = {
     trial: "Teste grátis",
     seeIt: "Acesse e veja você mesmo",
     download: "Baixe grátis agora",
-    studioStory: "Ler a história do estúdio",
+    studioStory: "Conhecer a Adscendo",
     next: "Próximo projeto",
     footer: "Da complexidade ao movimento.",
     backTop: "Voltar ao topo",
@@ -141,7 +141,7 @@ export const home = {
     // The first one starts open. Each one is a whole function, not a single task. The figures are simulations: `basis`
     // states the inputs and the gain must follow from them.
     areas: [
-      { id: "orders", name: "Orders and quotes", h: "From the message to your system.", p: "It takes the order by WhatsApp or email, checks products, prices and stock, prepares the quote and enters it in your ERP.",
+      { id: "orders", name: "Orders and quotes", h: "From the message to your system.", p: "It takes the order by WhatsApp or email, checks products, prices and stock, prepares the quote and enters it in your ERP.", more: ["orders", "See an order, step by step"],
         role: "Order agent", gain: "90 hours freed per month", metric: "Hours of manual entry per month", now: [100, "100 h"], ai: [10, "10 h"],
         does: ["Reads each order", "Checks stock and prices", "Prepares the quote", "Enters it in the system"], team: "Approves discounts and exceptions", basis: "600 orders per month, 10 minutes each, 10% handled by the team." },
       { id: "purchasing", name: "Purchasing", h: "Compare more before you buy.", p: "It requests quotes from your suppliers, follows up on the answers and puts prices and dates side by side.",
@@ -161,7 +161,7 @@ export const home = {
       ["Implementation", "We connect the agent to your systems. It starts with your team approving each step, and gains autonomy as it gets things right."],
       ["Follow-up", "We compare the result with the goal, watch for failures and adjust what needs to improve."],
     ],
-    workTitle: "We build our own AI products.",
+    workTitle: "AI products we have built.",
     works: {
       prospector: { area: "Sales prospecting", p: "Finds potential customers on the map and prepares the first email." },
       tom: { area: "Customer service and sales", p: "Sells travel insurance on the phone, in a conversation." },
@@ -196,7 +196,7 @@ export const home = {
     areasLabel: "Agentes por área da empresa",
     sample: { note: "Simulação", now: "Hoje", ai: "Com agente", does: "O agente faz", team: "Sua equipe faz", basis: "A conta", after: "Valores ilustrativos. No diagnóstico, fazemos essa conta com os números da sua empresa." },
     areas: [
-      { id: "pedidos", name: "Pedidos e orçamentos", h: "Da mensagem ao seu sistema.", p: "Recebe o pedido por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no seu ERP.",
+      { id: "pedidos", name: "Pedidos e orçamentos", h: "Da mensagem ao seu sistema.", p: "Recebe o pedido por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no seu ERP.", more: ["orders", "Ver um pedido, passo a passo"],
         role: "Agente de pedidos", gain: "90 horas livres por mês", metric: "Horas de digitação por mês", now: [100, "100 h"], ai: [10, "10 h"],
         does: ["Lê cada pedido", "Confere estoque e preço", "Prepara o orçamento", "Lança no sistema"], team: "Aprova descontos e exceções", basis: "600 pedidos por mês, 10 minutos cada, 10% tratados pela equipe." },
       { id: "compras", name: "Compras", h: "Compare mais antes de comprar.", p: "Pede cotações aos fornecedores, cobra as respostas e coloca preços e prazos lado a lado.",
@@ -216,7 +216,7 @@ export const home = {
       ["Implantação", "Conectamos o agente aos seus sistemas. Ele começa com sua equipe aprovando cada etapa e ganha autonomia conforme acerta."],
       ["Acompanhamento", "Comparamos o resultado com a meta, monitoramos falhas e ajustamos o que precisa melhorar."],
     ],
-    workTitle: "Nossos próprios produtos com IA.",
+    workTitle: "Produtos de IA que construímos.",
     works: {
       prospector: { area: "Prospecção comercial", p: "Encontra potenciais clientes no mapa e prepara o primeiro email." },
       tom: { area: "Atendimento e vendas", p: "Vende seguro viagem pelo celular, em uma conversa." },
@@ -416,18 +416,18 @@ export const aiPage = {
     incLede: "One project, one price: a new website, and everything AI needs to recommend it.",
     inc: [
       { h: "A new website", p: "Fast, beautiful and made for phones. It tells your story in seconds and turns visits into calls, bookings and messages.", chips: ["Designed for phones", "Fast loading", "Booking and contact", "One or more languages", "Ready for Google"] },
-      { h: "AI optimization", p: "What ChatGPT, Gemini and Perplexity look for when they decide who to recommend.", chips: ["Open to AI tools", "A summary of your business written for AI", "Your details in a format AI understands", "Answers to your customers' questions", "A page for each service", "Your experience and reviews", "Same details on Google, Bing and Apple Maps"] },
+      { h: "AI optimization", p: "What helps ChatGPT, Gemini and Perplexity read your site and understand your business.", chips: ["Open to AI tools", "A summary of your business written for AI", "Your details in a format AI understands", "Answers to your customers' questions", "A page for each service", "Your experience and reviews", "Same details on Google, Bing and Apple Maps"] },
     ],
     pricesTitle: "Prices.",
     pricesLede: "AI optimization is included in every website.",
     included: "AI optimization included",
     regular: "{price} regular · {off}% launch discount",
-    honest: "Nobody can honestly guarantee that an AI will recommend you: answers change with each question and each person. We guarantee that AI can read, understand and trust your site, and we show you where you stand.",
+    honest: "Nobody can honestly guarantee that an AI will recommend you: answers change with each question and each person. We make sure AI can read and understand your site, and we show you where you stand.",
     faqTitle: "Questions about AI optimization.",
     faq: [
       ["What is AI optimization?", "It's the work that makes your website easy for AI assistants like ChatGPT, Gemini and Perplexity to read, trust and recommend. Being found on Google gets you on a list of links. Being recommended by AI gets your name in the answer. You may also see it called GEO."],
       ["Why do you sell it with a new website?", "Because most of what AI needs is built into the site itself: how the pages load, how they are organized and what they say. Fixing that on an old site usually costs more and works worse than building a new one the right way, so we do both in one project, for one price."],
-      ["Can you guarantee ChatGPT will recommend my business?", "No, and be careful with anyone who does. AI answers change with each question, each person and each day. We guarantee that AI can read, understand and trust your site, and we show you where you stand before and after launch."],
+      ["Can you guarantee ChatGPT will recommend my business?", "No, and be careful with anyone who does. AI answers change with each question, each person and each day. We make sure AI can read and understand your site, and we show you where you stand before and after launch."],
       ["How long until AI starts mentioning my business?", "It varies. AI tools that look things up online as they answer, like ChatGPT, Perplexity and Google's AI answers, can find a new site within a few weeks. What they already \"know\" changes more slowly, over months. We ask the same questions at launch and again later, so you see what changed."],
       ["What is the free AI check?", "We ask ChatGPT, Gemini and Perplexity the questions your customers ask, look at how your website is built and send you one page with what we found. It is free, and you don't have to hire us."],
       ["My website is new and I like it. Can you do only the AI part?", "Sometimes. If your site is recent and well built, we can add AI optimization to it. Send us the address and we'll tell you honestly whether it's worth it."],
@@ -443,7 +443,7 @@ export const aiPage = {
     description: "Um site novo feito para o ChatGPT, o Gemini e o Perplexity lerem, confiarem e recomendarem seu negócio. Otimização para IA inclusa, a partir de {new}.",
     eyebrow: "Site novo + otimização para IA",
     h1: "Seja a resposta da IA.",
-    lede: "Cada vez mais clientes perguntam ao ChatGPT antes de pesquisar no Google. A gente cria um site novo, feito para a IA ler, confiar e indicar você.",
+    lede: "Cada vez mais clientes perguntam ao ChatGPT antes de pesquisar no Google. Criamos um site novo, feito para a IA ler e entender o seu negócio.",
     ctaCheck: "Quero o teste grátis",
     ctaPrices: "Ver preços",
     waText: "Oi Jean, quero o teste grátis de IA para o meu negócio. Meu site é: ",
@@ -468,18 +468,18 @@ export const aiPage = {
     incLede: "Um projeto, um preço: um site novo, e tudo o que a IA precisa para indicá-lo.",
     inc: [
       { h: "Um site novo", p: "Rápido, bonito e pensado para o celular. Conta sua história em segundos e transforma visitas em ligações, agendamentos e mensagens.", chips: ["Pensado para o celular", "Carrega rápido", "Agendamento e contato", "Um ou mais idiomas", "Pronto para o Google"] },
-      { h: "Otimização para IA", p: "O que o ChatGPT, o Gemini e o Perplexity procuram na hora de decidir quem indicar.", chips: ["Aberto às ferramentas de IA", "Um resumo do seu negócio feito para a IA", "Seus dados num formato que a IA entende", "Respostas para as perguntas dos seus clientes", "Uma página para cada serviço", "Sua experiência e avaliações", "Mesmos dados no Google, Bing e Apple Maps"] },
+      { h: "Otimização para IA", p: "O que ajuda o ChatGPT, o Gemini e o Perplexity a ler seu site e entender seu negócio.", chips: ["Aberto às ferramentas de IA", "Um resumo do seu negócio feito para a IA", "Seus dados num formato que a IA entende", "Respostas para as perguntas dos seus clientes", "Uma página para cada serviço", "Sua experiência e avaliações", "Mesmos dados no Google, Bing e Apple Maps"] },
     ],
     pricesTitle: "Preços.",
     pricesLede: "A otimização para IA vem inclusa em todo site.",
     included: "Otimização para IA inclusa",
     regular: "{price} preço cheio · {off}% de desconto de lançamento",
-    honest: "Ninguém pode garantir com honestidade que uma IA vai indicar você: as respostas mudam a cada pergunta e a cada pessoa. A gente garante que a IA consegue ler, entender e confiar no seu site, e mostra onde você está.",
+    honest: "Ninguém pode garantir com honestidade que uma IA vai indicar você: as respostas mudam a cada pergunta e a cada pessoa. Garantimos que a IA consegue ler e entender o seu site, e mostramos onde você está.",
     faqTitle: "Perguntas sobre otimização para IA.",
     faq: [
       ["O que é otimização para IA?", "É o trabalho que deixa seu site fácil para assistentes de IA como ChatGPT, Gemini e Perplexity lerem, confiarem e indicarem. Aparecer no Google coloca você numa lista de links. Ser indicado pela IA coloca seu nome na resposta. Você também pode ver isso com o nome de GEO."],
       ["Por que vocês vendem junto com um site novo?", "Porque quase tudo o que a IA precisa está no próprio site: como as páginas carregam, como estão organizadas e o que dizem. Corrigir isso num site antigo costuma custar mais e funcionar pior do que construir um novo do jeito certo, então fazemos as duas coisas num projeto só, por um preço só."],
-      ["Vocês garantem que o ChatGPT vai indicar meu negócio?", "Não, e desconfie de quem garante. As respostas da IA mudam a cada pergunta, a cada pessoa e a cada dia. A gente garante que a IA consegue ler, entender e confiar no seu site, e mostra onde você está antes e depois do lançamento."],
+      ["Vocês garantem que o ChatGPT vai indicar meu negócio?", "Não, e desconfie de quem garante. As respostas da IA mudam a cada pergunta, a cada pessoa e a cada dia. Garantimos que a IA consegue ler e entender o seu site, e mostramos onde você está antes e depois do lançamento."],
       ["Quanto tempo até a IA começar a citar meu negócio?", "Depende. As ferramentas de IA que pesquisam na internet na hora de responder, como o ChatGPT, o Perplexity e as respostas de IA do Google, podem encontrar um site novo em poucas semanas. O que elas já \"sabem\" muda mais devagar, ao longo de meses. Fazemos as mesmas perguntas no lançamento e de novo depois, para você ver o que mudou."],
       ["O que é o teste grátis de IA?", "Perguntamos ao ChatGPT, ao Gemini e ao Perplexity o que seus clientes perguntam, olhamos como seu site é feito e mandamos uma página com o que encontramos. É grátis, e você não precisa contratar a gente."],
       ["Meu site é novo e eu gosto dele. Dá para fazer só a parte de IA?", "Às vezes. Se o seu site é recente e bem feito, podemos adicionar a otimização para IA nele. Mande o endereço e dizemos com sinceridade se vale a pena."],
@@ -525,8 +525,8 @@ export const consultoriaPage = {
     do: [
       ["Assessment", "We learn how your business runs today and show you where AI saves time or money. And where it doesn't."],
       ["Less repetitive work", "Copying data from one system to another, building spreadsheets and reports, answering the same questions over and over. If your team does it on autopilot, software can do it. See <a href=\"/ai-automation\">AI automation</a>."],
-      ["AI agents for customer service", "An assistant that answers common questions on your website, by text or by email, at any hour, and hands off to someone on your team when it should. See our guide to <a href=\"/ai-agents\">AI agents for business</a>."],
-      ["AI in sales and the back office", "Qualifying leads, writing the first message, organizing orders and paperwork. It's the kind of work our own Prospector does in sales."],
+      ["Agents for orders and purchasing", "They read the order, check stock and prices, prepare the quote and enter it in your ERP, or request quotes from your suppliers and compare them. See the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>."],
+      ["Agents for sales and service", "They answer right away, qualify the lead, check orders and dates in your systems and call your team when they should. See our guide to <a href=\"/ai-agents\">AI agents for business</a>."],
       ["Works with what you already use", "AI works alongside your spreadsheets, email, phone and business software, where they allow it. No need to replace everything at once."],
       ["Team training", "Your team learns the tools with examples from your own business, not a generic course."],
     ],
@@ -534,13 +534,13 @@ export const consultoriaPage = {
     howLede: "From the first assessment to follow-up, in four steps.",
     how: [
       ["Assessment", "We talk with you and with the people who do the work, look at your processes and software, and list where AI can help."],
-      ["Plan", "You get a plan: what to do first, what each change solves and what it costs, before anything gets built."],
-      ["Build", "We build the automations and agents, connect them to your systems and test them on real cases from your business before they go live."],
+      ["Proposal", "You receive a fixed scope, price and deadline, with the goal in writing, before anything gets built."],
+      ["Build", "We build the automations and agents, connect them to your systems and test them on real cases. They start with your team approving each step."],
       ["Follow-up", "We train your team, look at what changed in the daily routine and fine-tune whatever needs it in the weeks that follow."],
     ],
     howCta: "Start with an assessment",
     workTitle: "Projects we've built.",
-    workLede: "Real products, in use. With AI, Prospector finds new customers and writes the first email, Blip finds jobs and tailors resumes, and Orbit brings email, calendar and tasks together on the Mac.",
+    workLede: "With AI, Prospector finds new customers and writes the first email, Blip finds jobs and tailors resumes, and Orbit brings email, calendar and tasks together on the Mac.",
     aboutTitle: "You talk to the person who builds it.",
     about: [
       "The consulting is led by <strong>Jean Menezes</strong>, founder of Adscendo. Before that, he spent years designing and building digital products for enterprise companies, with projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser.",
@@ -548,14 +548,14 @@ export const consultoriaPage = {
     ],
     faqTitle: "Questions about AI consulting.",
     faq: [
-      ["What is AI implementation consulting?", "AI implementation consulting means someone looks at how your business actually runs, finds the tasks AI can take over (answering common customer questions, copying data between systems, drafting sales emails), builds those automations and agents, connects them to the software you already use and trains your team. At Adscendo it is led by founder Jean Menezes."],
+      ["What is AI implementation consulting?", "AI implementation consulting means someone looks at how your business actually runs and finds the processes AI can take over, such as orders, purchasing, sales and customer service. Then they build the agents, connect them to the software you already use and train your team. At Adscendo it is led by founder Jean Menezes."],
       ["What does an AI consultant do?", "An AI consultant looks at how your business runs, finds the tasks where AI saves time or money, and recommends what to build first. At an AI consulting company like ours, the same team then builds it, connects it to your tools and trains your people, so the plan doesn't stay on paper."],
       ["Why hire an AI consulting company instead of buying an AI tool?", "A tool only helps once it's connected to the real work. We pick the right tools for your processes, connect them to your systems and data, test them on your cases and teach your team. Sometimes the answer is a tool you already pay for."],
       ["What is an AI readiness assessment?", "It's the first step of our consulting: we look at your processes, software and data and tell you where AI is worth it now, what needs to be in place first and what to leave for later."],
       ["Do you offer AI training for employees?", "Yes. Your team learns the tools with examples from your own business, focused on what they'll use day to day, not a generic course."],
       ["Do I need to be technical to hire you?", "No. You explain how your business runs and where the work gets stuck. We handle the technical side, and your team learns only what it will use day to day."],
       ["My business is small. Does this make sense?", "Often, yes: in a small business, a few hours less of repetitive work each week already makes a difference. The assessment tells you honestly whether it's worth it and where to start."],
-      ["How much does it cost?", "It depends on the size of your business and what we build, so there's no price list. After a first conversation, which is free, we send you a proposal with what's included and what it costs, before any work starts."],
+      ["How much does it cost?", "It depends on the size of your business and what we build, so there's no price list. The first meeting is free. After the assessment, you receive a fixed price, with running costs listed separately, before making any commitment."],
       ["Will AI replace my team?", "The idea is to take repetitive work off your team's plate, so they have more time for what needs a person: taking care of customers, selling and solving problems. Where AI falls short, a person stays in charge."],
       ["What about my business data?", "We decide with you which data AI can use, give each automation access only to what it needs, and choose tools that fit the privacy rules your business has to follow."],
     ],
@@ -572,7 +572,9 @@ export const consultoriaPage = {
     name: "Consultoria de IA",
     title: "Consultoria de IA para empresas | Adscendo",
     description: "Consultoria de inteligência artificial para empresas: diagnóstico, automação de processos com IA, agentes de IA no WhatsApp e treinamento da equipe.",
-    waText: "Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.",
+    waText: "Oi Jean, vi o site da Adscendo e quero entender como aplicar IA na minha empresa.",
+    // Used instead when the visit comes from an ad (site.js: the address carries fbclid or utm_).
+    waAdText: "Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.",
     // Cookie banner: the Meta Pixel loads only after "Aceitar".
     cookies: {
       label: "Cookies",
@@ -586,7 +588,7 @@ export const consultoriaPage = {
     ctaNav: "WhatsApp",
     eyebrow: "Consultoria de IA para empresas",
     h1: "Inteligência artificial na rotina da sua empresa.",
-    lede: "Consultoria e implantação de IA para pequenas e médias empresas: a gente descobre onde a inteligência artificial economiza tempo no atendimento, nas vendas e na operação, e coloca para funcionar com a sua equipe.",
+    lede: "Consultoria e implantação de IA para pequenas e médias empresas: descobrimos onde a inteligência artificial economiza tempo em pedidos, compras, vendas e atendimento, e colocamos para funcionar com a sua equipe.",
     ctaHow: "Como funciona",
     heroNote: "O Prospector, nosso sistema de prospecção com IA, no computador e no celular. Dados de exemplo.",
     problemTitle: "Muito se fala de IA. Pouco muda.",
@@ -601,8 +603,8 @@ export const consultoriaPage = {
     do: [
       ["Diagnóstico", "Entendemos como sua empresa funciona hoje e mostramos onde a IA economiza tempo ou dinheiro. E também onde não vale a pena."],
       ["Automação de tarefas repetitivas", "Copiar dados de um sistema para outro, montar planilhas e relatórios, responder sempre as mesmas coisas. O que a equipe faz no automático, a máquina pode fazer. Veja <a href=\"/pt/automacao-com-ia\">automação com IA</a>."],
-      ["Agentes de IA para atendimento", "Um assistente que responde as dúvidas comuns no WhatsApp ou no site, a qualquer hora, e passa para uma pessoa da equipe quando o assunto pede. Veja o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>."],
-      ["IA em vendas e no backoffice", "Qualificar contatos, escrever a primeira mensagem, organizar pedidos e documentos. É o tipo de trabalho que o nosso Prospector faz em vendas."],
+      ["Agentes para pedidos e compras", "Leem o pedido, conferem estoque e preço, preparam o orçamento e lançam no ERP, ou pedem cotações aos fornecedores e comparam. Veja o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>."],
+      ["Agentes para vendas e atendimento", "Respondem na hora, qualificam o contato, consultam pedidos e prazos nos seus sistemas e chamam a equipe quando o assunto pede. Veja o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>."],
       ["Integração com o que você já usa", "A IA trabalha junto com suas planilhas, seu email, seu WhatsApp e seus sistemas, quando eles permitem. Sem trocar tudo de uma vez."],
       ["Treinamento da equipe", "Sua equipe aprende a usar as ferramentas com exemplos da própria empresa, e não com um curso genérico."],
     ],
@@ -610,13 +612,13 @@ export const consultoriaPage = {
     howLede: "Do primeiro diagnóstico ao acompanhamento, em quatro etapas.",
     how: [
       ["Diagnóstico", "Conversamos com você e com quem faz o trabalho, olhamos os processos e os sistemas, e listamos onde a IA pode ajudar."],
-      ["Plano", "Você recebe um plano com o que fazer primeiro, o que cada mudança resolve e quanto custa, antes de qualquer implantação."],
-      ["Implantação", "Construímos as automações e os agentes, ligados aos seus sistemas, e testamos com casos reais da empresa antes de colocar no ar."],
+      ["Proposta", "Você recebe escopo, preço e prazo fechados, com a meta por escrito, antes de qualquer implantação."],
+      ["Implantação", "Construímos as automações e os agentes, ligados aos seus sistemas, e testamos com casos reais. Eles começam com a sua equipe aprovando cada etapa."],
       ["Acompanhamento", "Treinamos a equipe, olhamos o que mudou na rotina e ajustamos o que for preciso nas semanas seguintes."],
     ],
     howCta: "Começar pelo diagnóstico",
     workTitle: "Projetos que construímos.",
-    workLede: "Produtos reais, em uso. Com IA, o Prospector encontra clientes e escreve emails, o Blip procura vagas e adapta currículos, e o Orbit junta email, agenda e tarefas no Mac.",
+    workLede: "Com IA, o Prospector encontra clientes e escreve emails, o Blip procura vagas e adapta currículos, e o Orbit junta email, agenda e tarefas no Mac.",
     aboutTitle: "Você fala com quem constrói.",
     about: [
       "A consultoria é conduzida pelo <strong>Jean Menezes</strong>, fundador da Adscendo. Antes dela, ele passou anos desenhando e construindo produtos digitais para empresas de grande porte, e trabalhou em projetos para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser.",
@@ -624,13 +626,13 @@ export const consultoriaPage = {
     ],
     faqTitle: "Perguntas sobre consultoria de IA.",
     faq: [
-      ["O que é consultoria de implantação de IA?", "É quando alguém olha como a sua empresa funciona de verdade, encontra as tarefas que a IA pode assumir (responder perguntas comuns de clientes, copiar dados entre sistemas, escrever rascunhos de emails de vendas), constrói essas automações e agentes, conecta ao que você já usa e treina a equipe. Na Adscendo, quem conduz é o fundador, Jean Menezes."],
-      ["Como usar IA na minha empresa?", "Comece pelas tarefas que se repetem e tomam mais tempo: responder clientes no WhatsApp, copiar dados entre sistemas, montar relatórios, escrever propostas. O diagnóstico mostra quais delas a IA resolve hoje e por onde vale começar."],
+      ["O que é consultoria de implantação de IA?", "É quando alguém olha como a sua empresa funciona de verdade e encontra os processos que a IA pode assumir, como pedidos, compras, vendas e atendimento. Depois cria os agentes, conecta ao que você já usa e treina a equipe. Na Adscendo, quem conduz é o fundador, Jean Menezes."],
+      ["Como usar IA na minha empresa?", "Comece pelas tarefas que se repetem e tomam mais tempo: digitar pedidos no sistema, pedir cotações, responder clientes no WhatsApp, montar relatórios. O diagnóstico mostra quais delas a IA resolve hoje e por onde vale começar."],
       ["O que faz um consultor de IA?", "Um consultor de IA entende como a empresa funciona, encontra onde a inteligência artificial economiza tempo ou dinheiro e recomenda o que fazer primeiro. Na Adscendo, quem faz o diagnóstico também implanta, liga aos seus sistemas e treina a equipe."],
       ["Por que contratar uma consultoria em vez de só assinar uma ferramenta de IA?", "Uma ferramenta só ajuda quando está ligada ao trabalho de verdade. Escolhemos as ferramentas certas para os seus processos, conectamos aos seus sistemas, testamos com casos da empresa e ensinamos a equipe. Às vezes a resposta é uma ferramenta que você já paga."],
-      ["Preciso entender de tecnologia para contratar?", "Não. Você explica como a empresa funciona e onde o trabalho trava. A parte técnica fica com a gente, e a equipe aprende só o que vai usar no dia a dia."],
+      ["Preciso entender de tecnologia para contratar?", "Não. Você explica como a empresa funciona e onde o trabalho trava. A parte técnica fica conosco, e a equipe aprende só o que vai usar no dia a dia."],
       ["Minha empresa é pequena. Faz sentido?", "Muitas vezes, sim: numa empresa pequena, algumas horas a menos de trabalho repetitivo por semana já fazem diferença. O diagnóstico serve para dizer com honestidade se vale a pena e por onde começar."],
-      ["Quanto custa?", "Depende do tamanho da empresa e do que for implantado, por isso não existe tabela. Depois de uma primeira conversa, gratuita, mandamos uma proposta com o que está incluído e quanto custa, antes de qualquer trabalho começar."],
+      ["Quanto custa?", "Depende do tamanho da empresa e do que for implantado, por isso não existe tabela. A primeira reunião é gratuita. Depois do diagnóstico, você recebe um preço fechado, com os custos de uso informados à parte, antes de assumir qualquer compromisso."],
       ["A IA vai substituir minha equipe?", "A ideia é tirar da equipe o trabalho repetitivo, para sobrar tempo para o que precisa de uma pessoa: atender bem, vender e resolver problemas. Onde a IA não dá conta, uma pessoa continua no controle."],
       ["E os dados da minha empresa?", "Definimos com você quais dados a IA pode usar, damos a cada automação acesso só ao que ela precisa e escolhemos as ferramentas de acordo com a LGPD."],
     ],
@@ -646,9 +648,123 @@ export const consultoriaPage = {
 // consulting page, the Services menu (automation) and each other. `service` adds a Service node to the
 // structured data; every page is an Article by Jean. Dates: change `modified` only when the content changes.
 export const aiGuides = {
+  orders: {
+    service: "AI order agent",
+    published: "2026-12-22", modified: "2026-12-22",
+    en: {
+      slug: "ai-agent-for-orders",
+      name: "AI agent for orders",
+      title: "AI Agent for Orders and Quotes in Your ERP | Adscendo",
+      description: "An AI agent that takes orders by email or WhatsApp, checks products, prices and stock, prepares the quote and enters it in your ERP. Your team approves.",
+      eyebrow: "Orders and quotes",
+      h1: "AI agent for orders.",
+      lede: "It takes the order by email or WhatsApp, checks products, prices and stock, prepares the quote and enters it in your ERP. Your team approves discounts and exceptions.",
+      updated: "Updated December 22, 2026 · By Jean Menezes, founder of Adscendo",
+      ctaMain: "Schedule a meeting",
+      ctaSecond: "See an example",
+      sectionsId: "example",
+      sections: [
+        { h: "One order, from start to finish", p: [
+          "An example with made-up data, to show each step.",
+          { rows: [
+            ["The customer writes", "“Hi, I need 40 boxes of the 5 mm screw and 10 of the large washer, same as last time. Can it get here by Friday?”"],
+            ["The agent understands", "Finds the customer and the last order, and matches each item to the product code."],
+            ["The agent checks", "Screw: 40 in stock. Washer: only 6 in stock, and 4 more arrive on Thursday. Price from this customer's list."],
+            ["The agent prepares", "A quote with items, prices, the delivery date and the note about the washer."],
+            ["Your team approves", "One person reviews the quote and confirms. Later, only the exceptions need this step."],
+            ["The agent finishes", "Replies to the customer and enters the order in the ERP."],
+          ] },
+        ] },
+        { h: "Who it is for", p: [
+          "Distributors, wholesalers and manufacturers that receive many orders by message and still type them into the system. It makes the most sense when there is an ERP with up-to-date products, prices and stock.",
+          "If you get only a few orders a week, or all of them already come through an online store, you probably don't need it.",
+        ] },
+        { h: "What it can free up", p: [
+          "A simulation: 600 orders a month, at 10 minutes of typing each, take 100 hours. If the team handles only the 10% that fall outside the rules, that drops to 10 hours, and 90 hours are free each month.",
+          "These are illustrative figures. In the assessment, we do the math with your company's numbers.",
+        ] },
+        { h: "What it needs to work", p: [
+          [
+            "A way to connect to your ERP. We check this in the assessment, before you make any commitment.",
+            "A product list with codes, and the names your customers actually use for them.",
+            "Clear rules for prices, discounts, minimum orders and delivery dates.",
+            "Someone on your team to approve the orders at the beginning.",
+          ],
+        ] },
+        { h: "How we implement it", p: [
+          "We measure what order entry costs you today, then send a fixed scope, price and deadline, with the goal in writing. The agent starts with your team approving every order and gains autonomy as it gets things right. The code, the accounts and the phone number stay in your company's name. See <a href=\"/ai-consulting\">how our AI consulting works</a> or the guide to <a href=\"/ai-agents\">AI agents for business</a>.",
+        ] },
+      ],
+      faqTitle: "Questions about the order agent.",
+      faq: [
+        ["Does it work with my ERP?", "It depends on what your ERP allows. We check the connection in the assessment and tell you before you make any commitment."],
+        ["What happens when the agent isn't sure?", "It asks the customer or passes the order to your team. It should never guess a product, a price or a discount."],
+        ["What if it makes a mistake?", "At first, nothing goes into the system without a person's approval. Each order keeps a record of what was received and what was entered, so a mistake can be found and corrected."],
+        ["Can it read voice messages and photos?", "Yes, it can turn voice messages into text and read photos of a list. Quality varies, so anything unclear goes to a person."],
+        ["How much does it cost?", "It depends on the volume, the rules and the connection to your ERP. You receive a fixed price after the assessment, with running costs such as WhatsApp and AI usage listed separately."],
+      ],
+      ctaTitle: "How many orders a month?",
+      ctaText: "Bring the number of orders your team types to the first meeting. It is free, and we reply within 6 hours.",
+    },
+    pt: {
+      slug: "agente-de-ia-para-pedidos",
+      name: "Agente de IA para pedidos",
+      title: "Agente de IA para pedidos no WhatsApp e no ERP | Adscendo",
+      description: "Agente de IA que recebe pedidos por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no ERP. Sua equipe aprova.",
+      eyebrow: "Pedidos e orçamentos",
+      h1: "Agente de IA para pedidos.",
+      lede: "Recebe o pedido por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no seu ERP. Sua equipe aprova descontos e exceções.",
+      updated: "Atualizado em 22 de dezembro de 2026 · Por Jean Menezes, fundador da Adscendo",
+      ctaMain: "Agendar uma reunião",
+      ctaSecond: "Ver um exemplo",
+      sectionsId: "exemplo",
+      sections: [
+        { h: "Um pedido, do começo ao fim", p: [
+          "Um exemplo com dados fictícios, para mostrar cada etapa.",
+          { rows: [
+            ["O cliente escreve", "“Oi, preciso de 40 caixas do parafuso de 5 mm e 10 da arruela grande, igual da última vez. Chega até sexta?”"],
+            ["O agente entende", "Encontra o cliente e o último pedido, e liga cada item ao código do produto."],
+            ["O agente confere", "Parafuso: 40 em estoque. Arruela: só 6 em estoque, e mais 4 chegam na quinta. Preço da tabela desse cliente."],
+            ["O agente prepara", "O orçamento com itens, preços, data de entrega e o aviso sobre a arruela."],
+            ["Sua equipe aprova", "Uma pessoa revisa o orçamento e confirma. Depois, só as exceções passam por essa etapa."],
+            ["O agente conclui", "Responde ao cliente e lança o pedido no ERP."],
+          ] },
+        ] },
+        { h: "Para quem é", p: [
+          "Distribuidoras, atacadistas e indústrias que recebem muitos pedidos por mensagem e ainda digitam tudo no sistema. Faz mais sentido quando existe um ERP com produtos, preços e estoque atualizados.",
+          "Se você recebe poucos pedidos por semana, ou se todos já entram por uma loja virtual, provavelmente não precisa dele.",
+        ] },
+        { h: "O que ele pode liberar", p: [
+          "Uma simulação: 600 pedidos por mês, com 10 minutos de digitação cada, tomam 100 horas. Se a equipe tratar só os 10% que fogem da regra, esse tempo cai para 10 horas, e sobram 90 horas livres por mês.",
+          "São valores ilustrativos. No diagnóstico, fazemos a conta com os números da sua empresa.",
+        ] },
+        { h: "O que ele precisa para funcionar", p: [
+          [
+            "Uma forma de se conectar ao seu ERP. Verificamos isso no diagnóstico, antes de você assumir qualquer compromisso.",
+            "Uma lista de produtos com código, e os nomes que seus clientes usam para cada um.",
+            "Regras claras de preço, desconto, pedido mínimo e prazo de entrega.",
+            "Uma pessoa da equipe para aprovar os pedidos no começo.",
+          ],
+        ] },
+        { h: "Como implantamos", p: [
+          "Medimos quanto a digitação de pedidos custa hoje e enviamos escopo, preço e prazo fechados, com a meta por escrito. O agente começa com sua equipe aprovando cada pedido e ganha autonomia conforme acerta. Código, contas e número de telefone ficam no nome da sua empresa. Veja <a href=\"/pt/consultoria-ia\">como funciona nossa consultoria de IA</a> ou o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>.",
+        ] },
+      ],
+      faqTitle: "Perguntas sobre o agente de pedidos.",
+      faq: [
+        ["Funciona com o meu ERP?", "Depende do que o seu ERP permite. Verificamos a conexão no diagnóstico e avisamos antes de você assumir qualquer compromisso."],
+        ["E quando o agente não tem certeza?", "Ele pergunta ao cliente ou passa o pedido para a equipe. Não deve adivinhar produto, preço ou desconto."],
+        ["E se ele errar?", "No começo, nada entra no sistema sem a aprovação de uma pessoa. Cada pedido guarda o registro do que chegou e do que foi lançado, para encontrar e corrigir um erro."],
+        ["Ele entende áudio e foto?", "Sim, ele transforma o áudio em texto e lê a foto de uma lista. A qualidade varia, por isso o que não estiver claro vai para uma pessoa."],
+        ["Quanto custa?", "Depende do volume, das regras e da conexão com o ERP. Você recebe um preço fechado depois do diagnóstico, com os custos de uso, como WhatsApp e IA, informados à parte."],
+      ],
+      ctaTitle: "Quantos pedidos por mês?",
+      ctaText: "Traga para a primeira reunião quantos pedidos sua equipe digita. Ela é gratuita, e respondemos em até 6 horas.",
+    },
+  },
   automation: {
     service: "AI automation",
-    published: "2026-11-11", modified: "2026-11-11",
+    published: "2026-11-11", modified: "2026-12-22",
     en: {
       slug: "ai-automation",
       name: "AI automation",
@@ -657,7 +773,7 @@ export const aiGuides = {
       eyebrow: "AI automation agency",
       h1: "AI automation for the work your team repeats every day.",
       lede: "We're a small AI automation agency. We find the tasks that eat your team's week, automate them with AI connected to the tools you already use, and keep a person in charge where it matters.",
-      updated: "Updated November 11, 2026 · By Jean Menezes, founder of Adscendo",
+      updated: "Updated December 22, 2026 · By Jean Menezes, founder of Adscendo",
       ctaMain: "Talk to us",
       ctaSecond: "See examples",
       sectionsId: "examples",
@@ -678,8 +794,10 @@ export const aiGuides = {
         ] },
         { h: "Examples of AI workflow automation for small businesses", p: [
           [
+            "<b>Orders and quotes.</b> An order arrives by email or WhatsApp, AI checks products, prices and stock, prepares the quote and enters it in your ERP. See the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>.",
+            "<b>Purchasing.</b> AI requests quotes from suppliers, follows up and puts prices and dates side by side.",
             "<b>New leads.</b> An inquiry arrives, AI reads it, scores it, writes a first reply and adds it to your CRM.",
-            "<b>Customer questions.</b> An AI agent answers common questions on your website, by email or on WhatsApp, and passes the rest to your team. More in our guide to <a href=\"/ai-agents\">AI agents for business</a>.",
+            "<b>Customer service.</b> An AI agent checks orders and dates in your systems, solves common requests and passes the rest to your team. More in our guide to <a href=\"/ai-agents\">AI agents for business</a>.",
             "<b>Documents.</b> Invoices, orders and forms read automatically and entered into your system.",
             "<b>Reports.</b> Numbers pulled from several tools into one weekly summary, without anyone copying and pasting.",
             "<b>Sales follow-up.</b> Reminders and personalized emails sent at the right time. Our own <a href=\"/work/prospector\">Prospector</a> finds businesses and writes the first email this way.",
@@ -696,10 +814,10 @@ export const aiGuides = {
           "Not worth it yet: tasks that happen once a month, or decisions that need careful judgment every time. Start where the payoff is clear, and expand from there.",
         ] },
         { h: "How we work", p: [
-          "The same four steps as our <a href=\"/ai-consulting\">AI consulting</a>: an assessment of how the work happens today, a plan with what to automate first and what it costs, the build with tests on real cases, and training with follow-up once it's live.",
+          "The same four steps as our <a href=\"/ai-consulting\">AI consulting</a>: an assessment of how the work happens today, a proposal with a fixed scope, price and deadline, the build with tests on real cases, and training with follow-up once it's live.",
         ] },
         { h: "What AI automation costs", p: [
-          "It depends on how many workflows you need, which tools they connect to and how much data they handle, so there's no price list. After a free first conversation, we send a proposal with the scope and the price before any work starts.",
+          "It depends on how many workflows you need, which tools they connect to and how much data they handle, so there's no price list. The first meeting is free. After the assessment, you receive a proposal with a fixed scope and price before making any commitment.",
           "AI tools also charge a monthly fee or per use. The proposal includes the expected running cost, so there are no surprises later.",
         ] },
       ],
@@ -708,9 +826,9 @@ export const aiGuides = {
         ["What's the difference between AI automation and RPA?", "RPA repeats fixed steps, like a person clicking through the same screens. AI automation can also read and write: it understands an email, extracts data from a document or drafts a reply. Many good workflows combine both."],
         ["Do I need to change my software?", "Usually not. We connect automations to the tools you already use, where they allow it, and only suggest a change when a tool really gets in the way."],
         ["Will automation replace my team?", "The goal is to take repetitive work off your team's plate so they have more time for customers and sales. Where AI isn't sure, a person stays in charge."],
-        ["How long until an automation is live?", "It depends on the workflow. The plan you get after the assessment has a timeline for each one, before anything gets built."],
+        ["How long until an automation is live?", "It depends on the workflow. The proposal you get after the assessment has a fixed deadline, before anything gets built."],
         ["Is my business data safe?", "We decide with you which data each automation can use, give it access only to what it needs, and choose tools that fit the privacy rules your business follows."],
-        ["Do you work outside the US?", "Yes. We work remotely with businesses in the United States and Brazil, in English or Portuguese."],
+        ["Where do you work?", "We work remotely with businesses in the United States and Brazil, in English or Portuguese."],
       ],
       ctaTitle: "What would you automate first?",
       ctaText: "Tell us which task eats most of your team's week. We reply within 6 hours.",
@@ -722,9 +840,9 @@ export const aiGuides = {
       description: "Automação de processos com IA: mapeamos o trabalho repetitivo e automatizamos com IA ligada ao WhatsApp, ao email e aos sistemas que você já usa.",
       eyebrow: "Automação com IA",
       h1: "Automação de processos com IA para o trabalho que se repete todo dia.",
-      lede: "A gente encontra as tarefas que tomam a semana da sua equipe, automatiza com inteligência artificial ligada ao que você já usa e deixa uma pessoa no controle onde importa.",
-      updated: "Atualizado em 11 de novembro de 2026 · Por Jean Menezes, fundador da Adscendo",
-      ctaMain: "Fale com a gente",
+      lede: "Encontramos as tarefas que tomam a semana da sua equipe, automatizamos com inteligência artificial ligada ao que você já usa e deixamos uma pessoa no controle onde importa.",
+      updated: "Atualizado em 22 de dezembro de 2026 · Por Jean Menezes, fundador da Adscendo",
+      ctaMain: "Agendar uma reunião",
       ctaSecond: "Ver exemplos",
       sectionsId: "exemplos",
       sections: [
@@ -742,7 +860,9 @@ export const aiGuides = {
         ] },
         { h: "Exemplos de automação com IA em pequenas e médias empresas", p: [
           [
-            "<b>Atendimento no WhatsApp.</b> Um agente de IA responde as dúvidas comuns a qualquer hora e passa para a equipe o que precisa de uma pessoa. Veja o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>.",
+            "<b>Pedidos e orçamentos.</b> O pedido chega por WhatsApp ou email, a IA confere produto, preço e estoque, prepara o orçamento e lança no ERP. Veja o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>.",
+            "<b>Compras.</b> A IA pede cotações aos fornecedores, cobra as respostas e coloca preços e prazos lado a lado.",
+            "<b>Atendimento.</b> Um agente de IA consulta pedidos e prazos nos seus sistemas, resolve os casos comuns e passa o restante para a equipe. Veja o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>.",
             "<b>Novos contatos.</b> Um pedido de orçamento chega, a IA entende o que a pessoa quer, responde e registra no seu CRM ou na sua planilha.",
             "<b>Documentos.</b> Notas, pedidos e formulários lidos automaticamente e lançados no sistema.",
             "<b>Relatórios.</b> Números de várias ferramentas reunidos num resumo semanal, sem ninguém copiar e colar.",
@@ -760,10 +880,10 @@ export const aiGuides = {
           "Ainda não vale: tarefas que acontecem uma vez por mês ou decisões que pedem análise cuidadosa toda vez. Comece onde o retorno é claro e vá ampliando.",
         ] },
         { h: "Como trabalhamos", p: [
-          "As mesmas quatro etapas da nossa <a href=\"/pt/consultoria-ia\">consultoria de IA</a>: diagnóstico de como o trabalho acontece hoje, um plano com o que automatizar primeiro e quanto custa, a implantação com testes em casos reais, e treinamento com acompanhamento depois que está no ar.",
+          "As mesmas quatro etapas da nossa <a href=\"/pt/consultoria-ia\">consultoria de IA</a>: diagnóstico de como o trabalho acontece hoje, uma proposta com escopo, preço e prazo fechados, a implantação com testes em casos reais, e treinamento com acompanhamento depois que está no ar.",
         ] },
         { h: "Quanto custa automatizar processos com IA", p: [
-          "Depende de quantos fluxos você precisa, com quais sistemas eles se conectam e do volume de dados, por isso não existe tabela. Depois de uma primeira conversa, gratuita, mandamos uma proposta com o escopo e o preço antes de qualquer trabalho começar.",
+          "Depende de quantos fluxos você precisa, com quais sistemas eles se conectam e do volume de dados, por isso não existe tabela. A primeira reunião é gratuita. Depois do diagnóstico, você recebe uma proposta com escopo e preço fechados, antes de assumir qualquer compromisso.",
           "As ferramentas de IA também cobram mensalidade ou por uso. A proposta já traz o custo esperado para manter tudo funcionando.",
         ] },
       ],
@@ -801,7 +921,7 @@ export const aiGuides = {
         ] },
         { h: "What AI agents can do in a small business", p: [
           [
-            "<b>Orders and quotes.</b> Take the order by WhatsApp or email, check products, prices and stock, prepare the quote and enter it in your ERP.",
+            "<b>Orders and quotes.</b> Take the order by WhatsApp or email, check products, prices and stock, prepare the quote and enter it in your ERP. See the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>.",
             "<b>Purchasing.</b> Request quotes from suppliers, follow up on the answers and put prices and dates side by side.",
             "<b>Sales.</b> Answer new leads right away, find out what they need, book the meeting and follow up.",
             "<b>Customer service.</b> Check your systems to answer about orders, dates and products at any hour, and hand off to your team when a person is needed.",
@@ -836,7 +956,7 @@ export const aiGuides = {
       ],
       faqTitle: "Questions about AI agents.",
       faq: [
-        ["How much does an AI agent for business cost?", "Platforms charge a monthly fee, often by usage. A custom agent is a project plus the running cost of the AI tools it uses. We send a proposal with both after a free first conversation."],
+        ["How much does an AI agent for business cost?", "Platforms charge a monthly fee, often by usage. A custom agent is a project plus the running cost of the AI tools it uses. The first meeting is free, and after the assessment you receive a fixed price with the running costs listed separately."],
         ["Can an AI agent work on WhatsApp?", "Yes, through the official WhatsApp Business Platform from Meta. Tools that imitate a regular phone number risk getting it banned."],
         ["Will my customers know they're talking to AI?", "They should. Telling them builds trust, and a good agent hands off to a person quickly when it's needed."],
         ["Do I need technical staff to run an agent?", "No. Once it's live, your team reviews conversations and adjusts answers in plain language. We handle the technical side."],
@@ -863,7 +983,7 @@ export const aiGuides = {
         ] },
         { h: "O que um agente de IA faz numa empresa", p: [
           [
-            "<b>Pedidos e orçamentos.</b> Recebe o pedido por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no ERP.",
+            "<b>Pedidos e orçamentos.</b> Recebe o pedido por WhatsApp ou email, confere produto, preço e estoque, prepara o orçamento e lança no ERP. Veja o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>.",
             "<b>Compras.</b> Pede cotações aos fornecedores, cobra as respostas e coloca preços e prazos lado a lado.",
             "<b>Vendas.</b> Responde novos contatos na hora, entende o que cada um precisa, agenda a reunião e retoma a conversa depois.",
             "<b>Atendimento.</b> Consulta seus sistemas para responder sobre pedidos, prazos e produtos a qualquer hora, e passa para a equipe quando precisa de uma pessoa.",
@@ -902,7 +1022,7 @@ export const aiGuides = {
       ],
       faqTitle: "Perguntas sobre agentes de IA.",
       faq: [
-        ["Quanto custa um agente de IA para empresa?", "Plataformas cobram mensalidade, muitas vezes pelo uso. Um agente sob medida é um projeto mais o custo de uso das ferramentas de IA. Enviamos uma proposta com os dois depois de uma primeira conversa, gratuita."],
+        ["Quanto custa um agente de IA para empresa?", "Plataformas cobram mensalidade, muitas vezes pelo uso. Um agente sob medida é um projeto mais o custo de uso das ferramentas de IA. A primeira reunião é gratuita, e depois do diagnóstico você recebe um preço fechado, com os custos de uso informados à parte."],
         ["Como criar um agente de IA para a minha empresa?", "Comece por uma tarefa com volume, defina o que o agente pode fazer, dê acesso só aos dados necessários e teste com casos reais. Dá para montar sozinho numa plataforma pronta ou contratar quem construa e ligue aos seus sistemas."],
         ["O cliente vai saber que está falando com uma IA?", "Deveria. Avisar gera confiança, e um bom agente passa para uma pessoa rápido quando é preciso."],
         ["Preciso de alguém técnico para manter o agente?", "Não. Depois de pronto, a equipe revisa as conversas e ajusta as respostas em linguagem simples. A parte técnica fica conosco."],
@@ -1906,98 +2026,94 @@ export const projects = [
     phoneBar: "#000",
     en: {
       name: "Adscendo",
-      kind: "The studio",
-      tagline: "Adscendo is Latin for “I rise.” That's exactly what we want for every client: to rise above the crowd.",
-      seoTitle: "About Adscendo: websites that help you stand out",
-      summary: "Who we are, and how we help American businesses stand out from the crowd.",
-      description: "Adscendo is a small web studio led by Jean Menezes. We build clear, fast websites that help American businesses stand out, get found and win more customers.",
-      facts: [["What we do", "Websites and apps"], ["For", "Small businesses in the US"], ["Led by", "Jean Menezes"], ["Since", "October 2026"]],
+      kind: "The company",
+      tagline: "Adscendo is Latin for “I rise.” We build AI agents that take over the repetitive work, so your team can do more.",
+      seoTitle: "About Adscendo: custom AI agents for business",
+      summary: "Who we are, and how we put AI agents to work inside small and mid-size companies.",
+      description: "Adscendo implements custom AI agents for small and mid-size companies in Brazil and the US. Founded by Jean Menezes in October 2026.",
+      facts: [["What we do", "Custom AI agents"], ["For", "Small and mid-size companies"], ["Founded by", "Jean Menezes"], ["Since", "October 2026"]],
       chapters: [
         {
-          h: "Your customers are comparing you.",
+          h: "The work between systems.",
           p: [
-            "People search on their phone, open three or four websites and call the one that looks the most trustworthy. Most small business sites look the same, so they blend into the crowd.",
+            "In most companies, someone still reads a message, looks something up, copies it to a spreadsheet and types it into the system. It happens hundreds of times a month, and it takes time from selling and serving customers.",
           ],
         },
         {
-          h: "What Adscendo is.",
+          h: "What Adscendo does.",
           p: [
-            "A small studio that builds websites, and apps when a website isn't enough, for businesses in the US.",
-            "It's led by Jean Menezes, who worked on digital projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser. You talk directly to the person building your site.",
+            "We build and implement AI agents that run these processes from start to finish: orders and quotes, purchasing, sales and customer service. They work inside the systems the company already uses. See our guide to <a href='/ai-agents'>AI agents for business</a>.",
+            "Adscendo was founded by Jean Menezes, who has worked on digital projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.",
           ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("minha-companhia/home.webp", 1440, 900), host: "minhacompanhia.com.br" }, { kind: "phone", img: img("sidemed/home-m.webp", 780, 1688), bar: "#1957ff" }], cap: "Work we've shipped: Minha companhia, a marketplace for family care, and Sidemed, a health app used in 17 countries." },
         },
         {
-          h: "How we make you stand out.",
+          h: "How we work.",
           p: [
-            "One question first: why should a customer pick you? Then we build the whole site around the answer.",
+            "We start with one process and measure what it costs today. Only then do we propose an agent.",
           ],
           list: [
-            ["Clear in five seconds.", " What you do and why you're different, on the first screen."],
-            ["Made for the phone.", " Fast and easy to use with a thumb."],
-            ["Easy to find.", " Ready for Google and for AI search."],
-            ["One clear next step.", " Call, book or message, one tap away."],
+            ["Everything agreed first.", " Scope, price and deadline are fixed, and the goal of the agent is in writing."],
+            ["Your team in charge.", " The agent starts with people approving each step, and gains autonomy as it gets things right."],
+            ["Everything in your name.", " The code, the accounts and the phone number belong to your company."],
           ],
         },
         {
-          h: "Brazilian warmth. American standards.",
+          h: "What we have already built.",
           p: [
-            "We're a Brazilian studio: fresh ideas and a close, human way of working, delivered to the standard American customers expect.",
+            "<a href='/work/prospector'><strong>Prospector</strong></a> finds potential customers on the map and prepares the first email. <a href='/work/tom'><strong>Tom</strong></a> sells travel insurance in a conversation. <a href='/work/orbit'><strong>Orbit</strong></a> prepares email replies for a person to approve.",
           ],
         },
         {
           h: "New, and we say so.",
           p: [
-            "The studio opened in October 2026, with <a href='/work/prospector'><strong>Prospector</strong></a> as its first product. Everything on this site is real work, not promises.",
+            "Adscendo opened in October 2026. The calculations on this site are examples, not client results, and each one is labeled as a simulation.",
           ],
         },
       ],
     },
     pt: {
       name: "Adscendo",
-      kind: "O estúdio",
-      tagline: "Adscendo é latim para “eu me elevo”. É exatamente o que queremos para cada cliente: se elevar acima da multidão.",
-      seoTitle: "Sobre a Adscendo: sites que fazem você se destacar",
-      summary: "Quem somos, e como ajudamos empresas americanas a se destacarem no meio da multidão.",
-      description: "A Adscendo é o estúdio de sites de Jean Menezes. Fazemos sites claros e rápidos que ajudam empresas americanas a ser encontradas e ganhar clientes.",
-      facts: [["O que fazemos", "Sites e apps"], ["Para", "Pequenas empresas nos EUA"], ["Liderado por", "Jean Menezes"], ["Desde", "Outubro de 2026"]],
+      kind: "A empresa",
+      tagline: "Adscendo é latim para “eu subo”. Criamos agentes de IA que assumem o trabalho repetitivo, para sua equipe produzir mais.",
+      seoTitle: "Sobre a Adscendo: agentes de IA para empresas",
+      summary: "Quem somos, e como colocamos agentes de IA para trabalhar em pequenas e médias empresas.",
+      description: "A Adscendo implanta agentes de IA sob medida em pequenas e médias empresas do Brasil e dos EUA. Fundada por Jean Menezes em outubro de 2026.",
+      facts: [["O que fazemos", "Agentes de IA sob medida"], ["Para", "Pequenas e médias empresas"], ["Fundada por", "Jean Menezes"], ["Desde", "Outubro de 2026"]],
       chapters: [
         {
-          h: "Seus clientes estão comparando.",
+          h: "O trabalho entre um sistema e outro.",
           p: [
-            "As pessoas pesquisam no celular, abrem três ou quatro sites e ligam para quem parece mais confiável. A maioria dos sites de pequenas empresas é igual, então elas se perdem na multidão.",
+            "Na maioria das empresas, alguém ainda lê uma mensagem, consulta uma informação, copia para a planilha e digita no sistema. Isso se repete centenas de vezes por mês e toma o tempo de vender e atender.",
           ],
         },
         {
-          h: "O que é a Adscendo.",
+          h: "O que a Adscendo faz.",
           p: [
-            "Um pequeno estúdio que constrói sites, e apps quando um site não basta, para empresas nos Estados Unidos.",
-            "É liderado pelo Jean Menezes, que trabalhou em projetos digitais para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser. Você fala direto com quem constrói o seu site.",
+            "Criamos e implantamos agentes de IA que executam esses processos do começo ao fim: pedidos e orçamentos, compras, vendas e atendimento. Eles trabalham nos sistemas que a empresa já usa. Veja o guia de <a href='/pt/agentes-de-ia'>agentes de IA para empresas</a>.",
+            "A Adscendo foi fundada por Jean Menezes, que trabalhou em projetos digitais para McDonald's, AT&amp;T, Petronas, PagBank e Multilaser, e criou a Sidemed, um app de saúde usado em 17 países.",
           ],
-          fig: { kind: "pair", items: [{ kind: "browser", img: img("minha-companhia/home.webp", 1440, 900), host: "minhacompanhia.com.br" }, { kind: "phone", img: img("sidemed/home-m.pt.webp", 780, 1688), bar: "#1957ff" }], cap: "Trabalhos entregues: a Minha companhia, um marketplace de cuidado familiar, e a Sidemed, um app de saúde usado em 17 países." },
         },
         {
-          h: "Como fazemos você se destacar.",
+          h: "Como trabalhamos.",
           p: [
-            "Primeiro, uma pergunta: por que um cliente deveria escolher você? Depois construímos o site inteiro em volta da resposta.",
+            "Começamos por um processo e medimos quanto ele custa hoje. Só depois propomos um agente.",
           ],
           list: [
-            ["Claro em cinco segundos.", " O que você faz e por que é diferente, logo na primeira tela."],
-            ["Feito para o celular.", " Rápido e fácil de usar com o polegar."],
-            ["Fácil de encontrar.", " Preparado para o Google e para a busca por IA."],
-            ["Um próximo passo claro.", " Ligar, agendar ou mandar mensagem, a um toque."],
+            ["Tudo combinado antes.", " Escopo, preço e prazo são fechados, e a meta do agente fica por escrito."],
+            ["Sua equipe no controle.", " O agente começa com pessoas aprovando cada etapa e ganha autonomia conforme acerta."],
+            ["Tudo no seu nome.", " Código, contas e número de telefone são da sua empresa."],
           ],
         },
         {
-          h: "Calor brasileiro. Padrão americano.",
+          h: "O que já construímos.",
           p: [
-            "Somos um estúdio brasileiro: ideias novas e um jeito próximo e humano de trabalhar, entregues no padrão que o cliente americano espera.",
+            "O <a href='/pt/work/prospector'><strong>Prospector</strong></a> encontra potenciais clientes no mapa e prepara o primeiro email. O <a href='/pt/work/tom'><strong>Tom</strong></a> vende seguro viagem em uma conversa. O <a href='/pt/work/orbit'><strong>Orbit</strong></a> prepara respostas de email para uma pessoa aprovar.",
           ],
         },
         {
           h: "Somos novos, e dizemos isso.",
           p: [
-            "O estúdio abriu em outubro de 2026, com o <a href='/pt/work/prospector'><strong>Prospector</strong></a> como primeiro produto. Tudo neste site é trabalho real, não promessa.",
+            "A Adscendo abriu em outubro de 2026. As contas deste site são exemplos, não resultados de clientes, e cada uma está marcada como simulação.",
           ],
         },
       ],
@@ -2009,7 +2125,7 @@ export const projects = [
     inWork: false, // on the work page, not on the home or the menu
     url: null,
     links: [{ href: "https://github.com/jeanmenezesmagalhaes/blip", en: "View on GitHub", pt: "Ver no GitHub" }],
-    host: "localhost:8765", // Blip runs on the person's own Mac; this is its local address
+    host: "Blip", // it runs on the person's own Mac, so there is no public address
     cover: img("blip/board.webp", 1600, 1000),
     coverPt: img("blip/board.pt.webp", 1600, 1000),
     coverPhone: img("blip/job-m.webp", 780, 1688),

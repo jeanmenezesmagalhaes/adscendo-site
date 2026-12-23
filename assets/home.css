@@ -84,6 +84,7 @@
 .areas--live .area { grid-area: 1 / 1; margin: 0; visibility: hidden; opacity: 0; }
 .areas--live .area.on { visibility: visible; opacity: 1; transition: opacity .35s ease; }
 .area h3 { font-size: clamp(28px, 2.75vw, 38px); line-height: 1.08; letter-spacing: -0.04em; }
+.area-text .link { margin-top: 20px; }
 .area-text p { margin-top: 16px; max-width: 40ch; font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; letter-spacing: -0.015em; }
 
 /* The function AI takes over: the gain first, before and after, who does what, and the math behind it. */

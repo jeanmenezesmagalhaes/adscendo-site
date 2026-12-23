@@ -850,6 +850,12 @@ html.chat-open, html.chat-open body { overflow: hidden; }
 .guide ul li::marker { color: var(--muted); }
 .guide b { color: var(--ink); font-weight: 600; }
 .guide p + ul, .guide ul + p { margin-top: 14px; }
+/* A worked example, step by step: no rules between rows, space separates them. */
+.guide table { margin-top: 24px; width: 100%; max-width: 62ch; border-collapse: collapse; font-size: 17px; line-height: 1.6; }
+.guide th, .guide td { padding: 0 0 20px; text-align: left; vertical-align: top; }
+.guide th { width: 34%; padding-right: 24px; font-weight: 600; color: var(--ink); }
+.guide td { color: var(--graphite); }
+@media (max-width: 560px) { .guide th, .guide td { display: block; width: auto; padding: 0; } .guide td { padding-bottom: 20px; } }
 .case-head .eyebrow a { color: inherit; text-decoration: none; }
 .case-head .eyebrow a:hover { text-decoration: underline; }
 

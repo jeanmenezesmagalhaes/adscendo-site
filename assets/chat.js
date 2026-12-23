@@ -55,7 +55,7 @@
   // One input at a time: a text field, or a row of choices.
   const ask = ({ type = "text", ph = "", check, optional, inputmode, autocomplete, multiline, domains }) => new Promise(done => {
     dock.innerHTML = `<form class="chat-form" novalidate>
-      ${multiline ? `<textarea rows="2" maxlength="600" placeholder="${esc(ph)}"></textarea>` : `<input type="${type}" placeholder="${esc(ph)}" maxlength="120"${inputmode ? ` inputmode="${inputmode}"` : ""}${autocomplete ? ` autocomplete="${autocomplete}"` : ""}>`}
+      ${multiline ? `<textarea rows="2" maxlength="600" placeholder="${esc(ph)}" aria-label="${esc(ph || T.send)}"></textarea>` : `<input type="${type}" placeholder="${esc(ph)}" aria-label="${esc(ph || T.send)}" maxlength="120"${inputmode ? ` inputmode="${inputmode}"` : ""}${autocomplete ? ` autocomplete="${autocomplete}"` : ""}>`}
       ${optional ? `<button type="button" class="chip chat-skip">${esc(T.skip)}</button>` : ""}
       <button type="submit" class="chat-send" aria-label="${esc(T.send)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <p class="chat-err" role="alert"></p>${domains ? `<div class="chat-suggest"></div>` : ""}</form>`;

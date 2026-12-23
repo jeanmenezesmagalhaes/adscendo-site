@@ -214,6 +214,11 @@ document.querySelectorAll("[data-wa]").forEach(a => {
   a.hidden = false;
 });
 
+// A visit from an ad (its address carries fbclid or utm_) says so in the WhatsApp message.
+if (/[?&](fbclid|utm_\w+)=/.test(location.search)) document.querySelectorAll("[data-wa-ad]").forEach(a => {
+  a.href = a.href.replace(/text=.*/, "text=" + encodeURIComponent(a.dataset.waAd));
+});
+
 // Footer: once it comes into view the wordmark grows on its own to span the screen and the rest fades
 // in (CSS transitions on .in). A little scroll into it is enough: when scrolling down stops with the
 // footer partly on screen, the page glides the rest of the way so the whole footer shows.

@@ -333,7 +333,7 @@ const homePage = lang => {
   const areas = c.areas.map((f, n) => ({
     tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
     panel: `<article class="area${n ? "" : " on"}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
-          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p></div>
+          <div class="area-text"><h3>${f.h}</h3><p>${f.p}</p>${f.more ? `<a class="link" href="${guidePath(lang, f.more[0])}">${f.more[1]}${icon("arrow")}</a>` : ""}</div>
           <figure class="sample" data-ui>
             <figcaption><b>${f.role}</b><span>${k.note}</span></figcaption>
             <div class="sample-gain"><p>${f.gain}</p><small>${f.metric}</small>
@@ -459,8 +459,8 @@ const casePage = (lang, i) => {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "CreativeWork", "@id": abs(`${path}#work`), name: d.name, headline: d.tagline, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: abs(image.src), creator: { "@id": abs("/#org") }, isPartOf: { "@id": abs(workPath(lang)) }, ...(p.url ? { sameAs: p.url } : {}) },
-      orgStub(),
+      { "@type": "CreativeWork", "@id": abs(`${path}#work`), name: d.name, headline: d.tagline, description: d.description, inLanguage: hreflang(lang), url: abs(path), mainEntityOfPage: abs(path), image: abs(image.src), creator: { "@id": abs(p.slug === "sidemed" ? "/#jean" : "/#org") }, isPartOf: { "@id": abs(workPath(lang)) }, ...(p.url ? { sameAs: p.url } : {}) },
+      orgStub(), ...(p.slug === "sidemed" ? [founderStub()] : []), // Sidemed is Jean's, not Adscendo's
       ...(SITE ? [{ "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Adscendo", item: abs(homePath(lang)) },
         { "@type": "ListItem", position: 2, name: workPage[lang].name || (lang === "en" ? "Work" : "Projetos"), item: abs(workPath(lang)) },
@@ -838,7 +838,7 @@ const guidePageHtml = (lang, key) => {
       ] },
     ],
   };
-  const body = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : `<p>${x}</p>`;
+  const body = x => Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>` : x.rows ? `<table>${x.rows.map(([h, t]) => `<tr><th scope="row">${h}</th><td>${t}</td></tr>`).join("")}</table>` : `<p>${x}</p>`;
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
   const contactHref = sectionHref(lang, "contact");
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1 }) + nav(lang, altPath) + `
@@ -905,15 +905,16 @@ const consultoriaPageHtml = lang => {
   // href works without JavaScript; the Meta Pixel counts a tap on any wa.me link as Contact. Without
   // `waText` the main button is the site's contact chat, and the nav and footer keep their usual buttons.
   const wa = d.waText && waHref(d.waText), out = ` target="_blank" rel="noopener"`;
+  const waAd = d.waAdText ? ` data-wa-ad="${esc(d.waAdText)}"` : "";
   const main = wa ? { href: wa, label: d.ctaWa, attrs: out } : { href: sectionHref(lang, "contact"), label: d.ctaMain, attrs: "" };
-  const mainBtn = (label = main.label, cls = "btn") => `<a class="${cls}" href="${main.href}"${main.attrs}>${label}</a>`;
+  const mainBtn = (label = main.label, cls = "btn") => `<a class="${cls}" href="${main.href}"${main.attrs}${waAd}>${label}</a>`;
   const pixelOn = d.pixel && META_PIXEL;
   const pixel = pixelOn ? metaPixel() : "", banner = pixelOn ? cookieBanner(d.cookies) : "";
   const card = ([h, p]) => `<article class="tile"><h3>${h}</h3><p>${p}</p></article>`;
   const work = consultoriaPage.work.map(slug => projects.find(p => p.slug === slug)).map(p => projCard(p, lang)).join("\n      ");
   const steps = d.how.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n          ");
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  const navCta = wa ? { href: wa, label: d.ctaNav, attrs: out } : undefined;
+  const navCta = wa ? { href: wa, label: d.ctaNav, attrs: out + waAd } : undefined;
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1, extra: pixel })
     + nav(lang, altPath, { cta: navCta }) + banner + `
 <main id="main">
@@ -1240,9 +1241,9 @@ if (SITE) {
   // <lastmod> moves only when the page itself changed; otherwise it keeps the date already in the sitemap.
   const sitemapFile = join(ROOT, "sitemap.xml");
   const before = existsSync(sitemapFile) ? Object.fromEntries([...readFileSync(sitemapFile, "utf8").matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod>/g)].map(m => [m[1], m[2]])) : {};
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" }); // YYYY-MM-DD
   const fileOf = loc => `${loc === "/" ? "" : loc.slice(1) + "/"}index.html`;
-  const lastmod = loc => (!changed.has(fileOf(loc)) && before[SITE + loc]) || today;
+  const lastmod = loc => { const b = !changed.has(fileOf(loc)) && before[SITE + loc]; return b && b < today ? b : today; };
   const alts = ([en, pt]) => `<xhtml:link rel="alternate" hreflang="en" href="${SITE}${en}"/><xhtml:link rel="alternate" hreflang="pt-BR" href="${SITE}${pt}"/><xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${en}"/>`;
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
@@ -1258,22 +1259,11 @@ write("llms.txt", `# Adscendo
 
 > ${en.description}
 
-Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps. English site at ${SITE}/, Portuguese at ${SITE}/pt.
+Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps on request. English site at ${SITE}/, Portuguese at ${SITE}/pt.
 
 ## Services
 
-${[{ h: consultoriaPage.en.name, url: consultoriaPath("en"), p: consultoriaPage.en.description }, ...Object.keys(servicePages).sort((a, b) => /^web|^app/.test(a) - /^web|^app/.test(b)).map(k => ({ h: servicePages[k].en.name, url: servicePath("en", k), p: fill("en", servicePages[k].en.description) })), { h: aiPage.en.name, url: aiPath("en"), p: fill("en", aiPage.en.description) }].map(x => `- [${x.h}](${SITE}${x.url}): ${strip(x.p)}`).join("\n")}
-
-## Website cost in the US (2026)
-
-From our guide at ${SITE}${costPath("en")}:
-
-${costPage.en.sections[0].p[1].map(x => `- ${strip(fill("en", x))}`).join("\n")}
-
-## Prices (USD)
-
-${Object.entries(quote).map(([k, q]) => `- ${chat.en.tiers[k]}: ${money("en", q.regular)}, or ${money("en", price(q))} with the ${q.off}% launch discount`).join("\n")}
-- ${chat.en.fine}
+${[...["agents", "orders", "automation"].map(k => ({ h: aiGuides[k].en.name, url: guidePath("en", k), p: aiGuides[k].en.description })), { h: consultoriaPage.en.name, url: consultoriaPath("en"), p: consultoriaPage.en.description }, ...Object.keys(servicePages).sort((a, b) => /^web|^app/.test(a) - /^web|^app/.test(b)).map(k => ({ h: servicePages[k].en.name, url: servicePath("en", k), p: fill("en", servicePages[k].en.description) })), { h: aiPage.en.name, url: aiPath("en"), p: fill("en", aiPage.en.description) }].map(x => `- [${x.h}](${SITE}${x.url}): ${strip(x.p)}`).join("\n")}
 
 ## Questions
 
@@ -1285,9 +1275,20 @@ ${pages.map(({ paths: [enPath, ptPath], name, desc }) => `- [${name}](${SITE}${e
 
 ## Em português
 
-${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Nossos preços são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Agentes de IA têm preço fechado por projeto, depois do diagnóstico. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
 ${home.pt.faq.map(([q, a]) => `### ${q}\n\n${strip(fill("pt", a))}`).join("\n\n")}
+
+## Website cost in the US (2026)
+
+From our guide at ${SITE}${costPath("en")}:
+
+${costPage.en.sections[0].p[1].map(x => `- ${strip(fill("en", x))}`).join("\n")}
+
+## Website prices (USD)
+
+${Object.entries(quote).map(([k, q]) => `- ${chat.en.tiers[k]}: ${money("en", q.regular)}, or ${money("en", price(q))} with the ${q.off}% launch discount`).join("\n")}
+- ${chat.en.fine}
 
 ## Contact
 

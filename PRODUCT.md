@@ -20,15 +20,17 @@ Adscendo is an AI implementation company, led by Jean Menezes (positioning decid
 
 ## Positioning
 
-"We build AI into your business" / "Implantamos IA na sua empresa": find where AI saves time, build it, connect it to the tools the business already uses, train the team. The person who understands the business is the person who builds the solution.
+"We implement AI for your business" / "Implantamos IA na sua empresa": find where AI can cut costs and speed up processes, run the implementation, train the team.
 
-The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds like "acender" (to light up) in Portuguese. So the home is a city that climbs and lights up, inspired by Porto Alegre (the Gasômetro plant, its chimney, the lake).
+Voice (user decision, 2026-12-22): a company, never one person doing freelance AI work. "We" / "nós", never "I" or "a gente" on the home. Strategic first: the effect on the business, then how. Short and plain enough for someone who doesn't work with technology. The founder appears once, in the third person, as the company's record. Never invent a team, clients or results, and never promise a return.
+
+The idea behind the home: Adscendo comes from the Latin for "I rise" and sounds like "acender" (to light up) in Portuguese. So the home opens on a real city, São Paulo, that lights up when the page turns dark.
 
 ## Capabilities and Constraints
 
 - Services: AI consulting, AI automation, AI agents. Websites and apps are still offered: their pages stay online, linked quietly from the footer, and keep the website quote and the launch discount.
-- The home has at most six sections (user constraint): city hero, where AI fits, how we implement, AI we have built, founder + questions, contact.
-- Process shown on the home page: assessment, plan, build, follow-up. No price on the AI services: a proposal follows a free first conversation.
+- The home has at most six sections (user constraint): city hero, where AI helps, how we run the implementation, our own AI products + the founder's record, questions, contact.
+- Process shown on the home page: assessment, priorities, implementation, follow-up. No price on the AI services: a proposal follows a free first meeting.
 - Contact is a short scripted chat (no AI). By default it asks about the business (name, field, team size, where work gets stuck, email, WhatsApp) and offers a call. Opened with `?site=1` (from the website and app pages) it is the website quote: name, website yes/no (+ link and integrations), a first estimate, email, optional WhatsApp and notes, then one "Send" that emails the summary through FormSubmit, with a promise of a reply within 6 hours then one "Message us on WhatsApp" button for whoever wants a faster reply (the same single button, with the summary, is the fallback if sending fails). Estimate tiers (USD, regular price → launch discount): from scratch $800 → 50% off ($400); new version of an existing site $1,200 → 30% off ($840); site with integrations $2,000 → 5% off ($1,900). "Estimate only. Final price after a closer look at your project." The email step offers common provider shortcuts (EN: gmail, icloud, outlook; PT: gmail, hotmail, outlook).
 - Contact channels: form (service endpoint pending, e.g. Formspree), email jean@adscendo.pro, WhatsApp +55 51 99327-1160, LinkedIn https://www.linkedin.com/in/jean-magalhaes/, Instagram https://www.instagram.com/adscendo.pro/.
 - Two languages: US English (primary, `/`) and Brazilian Portuguese (`/pt/`), kept in parity.

@@ -288,8 +288,8 @@ const metaPixel = () => META_PIXEL ? `<script>(function(){var K="cookies",d=docu
 const cookieBanner = k => META_PIXEL ? `<div class="cc" role="region" aria-label="${k.label}"><p>${k.text} <a href="${k.href}">${k.more}</a></p><div class="cc-actions"><button type="button" class="btn btn--sm btn--ghost" data-consent="denied">${k.deny}</button><button type="button" class="btn btn--sm" data-consent="granted">${k.accept}</button></div></div>
 ` : "";
 
-// The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is
-// assets/city.js over a still picture of itself, one per theme and per screen shape (assets/city/).
+// The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
+// footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
 const homePage = lang => {
   const t = ui[lang], c = home[lang], path = homePath(lang), altPath = homePath(other(lang));
   const image = { src: `/assets/og/home${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
@@ -321,50 +321,56 @@ const homePage = lang => {
       { "@type": "FAQPage", "@id": abs(`${path}#faq`), inLanguage: hreflang(lang), mainEntity: c.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
     ],
   };
-  const still = mode => `<picture class="city-still city-still--${mode}"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/${mode}-tall.webp" width="900" height="1800"><img src="/assets/city/${mode}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>`;
+  const still = mode => `<picture class="city-still city-still--${mode}"><source media="(max-aspect-ratio: 4/5)" srcset="/assets/city/${mode}-tall.webp" width="608" height="1080"><img src="/assets/city/${mode}.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async"></picture>`;
 
   // The building: one floor per area, each a tab. A floor lights up when picked and stays lit (home.js).
   // Without JavaScript every panel shows, one after the other.
   const windows = n => `<span class="win" aria-hidden="true">${"<i></i>".repeat(n)}</span>`;
+  // The example picture of each floor: a small piece of the screen or paper where AI does the work.
+  const rows = list => `<dl>${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+  const state = x => `<p class="scene-state">${x}</p>`;
+  const sales = [2600, 2900, 3100, 2700, 4200, 2900]; // adds up to the 18,400 in the answer
+  const scenes = {
+    chat: x => `<p class="say say--in">${x.ask}<small>${x.askAt}</small></p><p class="say say--out">${x.answer}<small>${x.answerAt}</small></p>`,
+    quote: x => `<div class="paper"><b>${x.title}</b>${rows(x.rows)}<div class="paper-total">${rows([x.total])}</div></div>${state(x.state)}`,
+    order: x => `<p class="say say--in">${x.mail}</p><div class="paper">${rows(x.rows)}</div>${state(x.state)}`,
+    invoice: x => `<div class="paper">${rows(x.rows)}<p class="paper-flag">${x.flag}</p></div>${state(x.state)}`,
+    report: x => `<p class="say say--in">${x.ask}</p><div class="paper"><b>${x.answer}</b><div class="bars">${sales.map((v, n) => `<span${v === Math.max(...sales) ? ` class="top"` : ""}><i style="height:${Math.round(v / 42)}%"></i>${x.days[n]}</span>`).join("")}</div></div>`,
+  };
   const floors = c.floors.map((f, n) => {
     const on = n === c.floors.length - 1; // the ground floor starts lit
     return {
       tab: `<button type="button" class="floor${on ? " on" : ""}" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${on}"${on ? "" : ` tabindex="-1"`}><span class="floor-name">${f.name}</span>${windows(9)}</button>`,
       panel: `<article class="floor-panel${on ? " on" : ""}" role="tabpanel" id="${f.id}" aria-labelledby="tab-${f.id}">
             <h3>${f.h}</h3>
-            <p>${f.p}</p>
-            <div class="floor-split">
-              <div><h4>${c.floorsAi}</h4><ul>${f.does.map(x => `<li>${x}</li>`).join("")}</ul></div>
-              <div><h4>${c.floorsPerson}</h4><p>${f.person}</p></div>
-            </div>
-            <a class="link" href="${toPath(lang, f.to)}">${f.more}${icon("arrow")}</a>
+            <p class="floor-line">${f.p}</p>
+            <figure class="scene scene--${f.scene}" data-ui>${scenes[f.scene](f.x)}<figcaption>${c.exampleNote}</figcaption></figure>
           </article>`,
     };
   });
 
   // The four steps climb like a skyline: each one taller than the last, with more of its windows lit.
-  const lit = [[2, 2], [4, 9], [6, 22], [8, 48]]; // rows of windows, how many lit
+  const lit = [[2, 2], [4, 8], [6, 22], [8, 48]]; // rows of windows, how many lit
   const steps = c.steps.map(([h, p], n) => {
     const [rows, count] = lit[n], total = rows * 6;
-    const cells = Array.from({ length: total }, (_, k) => (k * 7 + 3) % total < count || n === 3 ? `<i class="lit"></i>` : "<i></i>").join("");
+    const cells = Array.from({ length: total }, (_, k) => (k * 7 + 3) % total < count ? `<i class="lit"></i>` : "<i></i>").join("");
     return `<li class="rise-step"><h3>${h}</h3><p>${p}</p><span class="win" aria-hidden="true">${cells}</span></li>`;
   }).join("\n        ");
 
-  // The work: Prospector large, Tom tall beside Orbit and Blip. Each tile opens the project's story.
+  // The work: Prospector large, as a film of it at work (home.js plays it on screen); Tom and Orbit below.
   const pics = {
-    prospector: { im: lang === "pt" ? "map.pt" : "map", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 780px" },
-    tom: { im: "app-m", w: 780, h: 1599, sizes: "(max-width: 860px) 62vw, 330px" },
-    orbit: { im: "mail-reply", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 560px" },
-    blip: { im: lang === "pt" ? "job.pt" : "job", w: 1600, h: 1000, sizes: "(max-width: 860px) 92vw, 560px" },
+    prospector: { im: `demo${lang === "pt" ? ".pt" : ""}`, w: 1280, h: 800, film: true },
+    tom: { im: "app-m", w: 780, h: 1599 },
+    orbit: { im: "mail-reply", w: 1600, h: 1000 },
   };
   const works = Object.keys(c.works).map(slug => {
     const p = projects.find(x => x.slug === slug), d = p[lang], pic = pics[slug];
     return `<li class="made made--${slug}" style="--tint:${p.tint}"${cursorTo(p)}>
-        <div class="made-text"><h3><a class="stretch" href="${casePath(lang, slug)}">${d.name}</a></h3><p>${c.works[slug]}</p></div>
-        <div class="made-pic"><img src="/assets/work/${slug}/${pic.im}.webp" width="${pic.w}" height="${pic.h}" alt="${esc(`${d.name}: ${d.tagline}`)}" loading="lazy" decoding="async"></div>
+        <div class="made-text"><h3><a class="stretch" href="${casePath(lang, slug)}">${d.name}</a></h3><p><b>${c.works[slug].area}.</b> ${c.works[slug].p}</p></div>
+        <div class="made-pic"><img src="/assets/work/${slug}/${pic.im}.webp" width="${pic.w}" height="${pic.h}" alt="${esc(`${d.name}: ${c.works[slug].p}`)}" loading="lazy" decoding="async">${pic.film ? `<video data-film muted loop playsinline preload="none" width="${pic.w}" height="${pic.h}" aria-hidden="true"><source src="/assets/work/${slug}/${pic.im}.webm" type="video/webm"><source src="/assets/work/${slug}/${pic.im}.mp4" type="video/mp4"></video>` : ""}</div>
       </li>`;
   }).join("\n      ");
-  const questions = c.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h4>${q}</h4>${icon("plus")}</summary><p>${a}</p></details>`).join("\n          ");
+  const questions = c.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n          ");
   // Only the Portuguese home carries the pixel: /pt/contato (the contact chat) is the form our Meta ads send to.
   const ads = lang === "pt";
   return head({ lang, title: c.title, description: c.description, path, altPath, ld, image, imageAlt: `${c.h1.join(" ")} ${c.cityAlt}.`, extra: `<link rel="stylesheet" href="/assets/home.css">\n${ads ? metaPixel() : ""}` })
@@ -372,13 +378,12 @@ const homePage = lang => {
     + nav(lang, altPath, { clear: true }) + (ads ? cookieBanner(consultoriaPage.pt.cookies) : "") + `
 <main id="main">
   <section class="city-hero">
-    <div class="city" role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas data-city aria-hidden="true"></canvas></div>
+    <div class="city" data-city role="img" aria-label="${c.cityAlt}">${still("day")}${still("night")}<canvas aria-hidden="true"></canvas></div>
     <div class="wrap">
-      <h1>${c.h1[0]}<br>${c.h1[1]}</h1>
+      <h1>${c.h1[0]} <br>${c.h1[1]}</h1>
       <p class="city-sub">${c.sub}</p>
-      <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a><a class="btn btn--ghost" href="${sectionHref(lang, "build")}">${c.ctaSecond}</a></div>
+      <div class="actions-row"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a></div>
     </div>
-    <button class="theme city-switch" type="button" aria-pressed="false" aria-label="${t.darkMode}" hidden><span>${icon("sun")}${c.day}</span><span>${icon("moon")}${c.night}</span></button>
   </section>
 
   <section class="band" ${sectionAttrs(lang, "build")}>
@@ -397,8 +402,8 @@ const homePage = lang => {
   </section>
 
   <section class="band band--gray" ${sectionAttrs(lang, "process")}>
-    <div class="wrap" data-rise=".h2, .lede, .rise-step">
-      <div class="head-row"><h2 class="h2">${c.processTitle}</h2><p class="lede">${c.processLede}</p></div>
+    <div class="wrap" data-rise=".h2, .head-cta, .rise-step">
+      <div class="head-row"><h2 class="h2">${c.processTitle}</h2><p class="head-cta"><a class="btn" href="${sectionHref(lang, "contact")}">${c.ctaMain}</a><span>${c.ctaNote}</span></p></div>
       <ol class="rise-steps">
         ${steps}
       </ol>
@@ -406,26 +411,24 @@ const homePage = lang => {
   </section>
 
   <section class="band" ${sectionAttrs(lang, "work")}>
-    <div class="wrap" data-rise=".h2, .lede, .made, .made-foot">
-      <div class="head-row"><h2 class="h2">${c.workTitle}</h2><p class="lede">${c.workLede}</p></div>
+    <div class="wrap" data-rise=".h2, .made, .made-foot, .lead">
+      <h2 class="h2 work-title">${c.workTitle}</h2>
       <ul class="made-list">
       ${works}
       </ul>
       <p class="made-foot"><a class="link" href="${workPath(lang)}">${t.menu.allWork}${icon("arrow")}</a><span>${c.worksNote}</span></p>
+      <div class="lead" ${sectionAttrs(lang, "about")}>
+        ${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}
+        <div><h3>${c.founderTitle}</h3><p>${c.founder}</p></div>
+      </div>
     </div>
   </section>
 
-  <section class="band band--gray" ${sectionAttrs(lang, "about")}>
-    <div class="wrap" data-rise=".portrait, .h2, .who-text p, .who-faq-head, .faq-list details">
-      <div class="who">
-        ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${c.sigRole}</span></figcaption></figure>` : ""}
-        <div class="who-text"><h2 class="h2">${c.aboutTitle}</h2>${c.about.map(p => `<p>${p}</p>`).join("")}</div>
-      </div>
-      <div class="who-faq" ${sectionAttrs(lang, "faq")}>
-        <div class="who-faq-head"><h3>${c.faqTitle}</h3><p>${c.faqLede}</p><a class="link" href="${sectionHref(lang, "contact")}">${c.faqMore}${icon("arrow")}</a></div>
-        <div class="faq-list">
+  <section class="band band--gray" ${sectionAttrs(lang, "faq")}>
+    <div class="wrap who-faq" data-rise=".h2, .faq-list details">
+      <h2 class="h2">${c.faqTitle}</h2>
+      <div class="faq-list">
           ${questions}
-        </div>
       </div>
     </div>
   </section>

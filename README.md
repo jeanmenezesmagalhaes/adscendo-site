@@ -38,8 +38,8 @@ src/build.mjs                              Page templates and generator
 src/serve.mjs                              Local server with the production URL rules
 assets/site.css, assets/site.js            Shared styles and script
 assets/home.css, assets/home.js            The home only: city hero layout, floors, towers, work tiles
-assets/city.js                             The home hero: an animated WebGL city that follows light and dark (no library)
-assets/city/                               Still pictures of the city (day, night, and -tall for phones), shown first and without WebGL
+assets/city.js                             The home hero: plays the city film, which follows light and dark, and blinks its windows at night (no library)
+assets/city/                               The city film: day and night loops, dusk and dawn between them, and a still of day and night (-tall for phones)
 assets/demo/                               Video of the Prospector demo (the old home hero; no page uses it now)
 assets/demo.js                             The live Prospector demo the video is filmed from (sample data only; pages don't load it)
 src/record-demo.mjs                        Films assets/demo.js into assets/demo/ (see below)
@@ -52,9 +52,11 @@ vercel.json                                Clean URLs, section rewrites (written
 PRODUCT.md, DESIGN.md                      Audience and visual system
 ```
 
-## Retake the city's still pictures
+## The city film
 
-After changing `assets/city.js`, open the home with `?city=still&t=14` (it freezes the clock), take the canvas at 1920×1080 and 900×1800 in both themes, and save them as `assets/city/{day,night}{,-tall}.webp`. The share images are `assets/og/home.jpg` and `home.pt.jpg`.
+São Paulo, from "Day to night cycle in city" by Matheus De Moraes Gugelmim ([Pexels video 14549980](https://www.pexels.com/video/14549980/)), under the Pexels licence: free for commercial use, credit not required. The camera never moves, so one shot gives four clips that join: `day` and `night` (loops), `dusk` (day to night) and `dawn` (`dusk` backwards), each as .webm and .mp4, wide and `-tall`. The colors were graded so the page's text reads over the sky. `assets/city.js` knows where the windows are in this shot; a new film needs a new list. With reduced motion or data saving, only the stills load.
+
+The Prospector tile plays `assets/work/prospector/demo{,.pt}`, 8.6 seconds cut from `assets/demo/*-wide.mp4`. The share images are `assets/og/home.jpg` and `home.pt.jpg`.
 
 ## Configuration
 

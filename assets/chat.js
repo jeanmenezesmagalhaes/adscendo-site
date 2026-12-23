@@ -20,7 +20,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   root.innerHTML = `
-    <div class="chat-head"><img src="/assets/jean.webp" alt="" width="36" height="36"><div><b>${esc(T.title)}</b><span>${esc(T.status)}</span></div>
+    <div class="chat-head"><span class="chat-mark" aria-hidden="true"><svg><use href="#cloud"/></svg></span><div><b>${esc(T.title)}</b><span>${esc(T.status)}</span></div>
       <button type="button" class="chat-restart" hidden>${esc(T.restart)}</button>
       <button type="button" class="chat-close" aria-label="${esc(T.close)}" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
     <div class="chat-log" role="log" aria-live="polite"></div>

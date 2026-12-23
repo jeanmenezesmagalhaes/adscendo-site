@@ -69,8 +69,7 @@ if (nav && darks.length) {
 
 // Light or dark: follows the system until the visitor picks one. Picking the system's own scheme forgets
 // the choice, so the page goes back to following the system.
-// Several switches, same job: the round one in the nav, the labelled one in the phone menu, and Day/Night
-// over the city on the home. The page changes color slowly (.theme-turn), in step with the city's sky.
+// Two switches, same job: the round one in the nav and the labelled one in the phone menu. On the home the page changes color slowly (.theme-turn), in step with the city's sky.
 const themeBtns = [...document.querySelectorAll(".theme")];
 if (themeBtns.length) {
   const root = document.documentElement;
@@ -86,9 +85,10 @@ if (themeBtns.length) {
   themeBtns.forEach(b => { b.hidden = false; b.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
     const follow = next === (sys.matches ? "dark" : "light");
+    root.dataset.turn = next === "dark" ? "night" : "day";
     root.classList.add("theme-turn");
     clearTimeout(turning);
-    turning = setTimeout(() => root.classList.remove("theme-turn"), 1300);
+    turning = setTimeout(() => root.classList.remove("theme-turn"), 1900);
     if (follow) delete root.dataset.theme; else root.dataset.theme = next;
     try { follow ? localStorage.removeItem("theme") : localStorage.setItem("theme", next); } catch (e) {}
     sync();

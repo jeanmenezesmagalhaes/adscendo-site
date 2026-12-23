@@ -229,7 +229,7 @@ The palette is a disciplined Apple-style gray family with no brand accent. Hiera
 - **Error Red** (error-red): Functional only. Invalid field border and error status text. It is never decorative.
 
 ### Named Rules
-**The Lit Window Rule (home, 2026-12-22).** The home has one warm color, `--light` (#ffb52e by day, #ffc765 by night), and it means one thing: a light that is on. It fills windows (the floors, the towers), the list markers beside what AI does, and the Night side of the switch. Never text, links or ordinary buttons.
+**The Lit Window Rule (home, 2026-12-22).** The home has one warm color, `--light` (#ffb52e by day, #ffc765 by night), and it means one thing: a light that is on. It fills windows (the floors, the towers), and the one thing to notice in an example picture (the difference on an invoice, the best day, the state mark). Never text, links or ordinary buttons.
 
 **The No-Accent Rule.** Adscendo's own chrome has no brand hue. Saturated color (pine green #1f4d3f, terracotta #b5401f, plum #6b3a4e, star gold #e3a008) is allowed only inside illustrated client work, in device frames or mini screens, and each illustrated client brings its own palette. One exception: on hover, each project card on the home page takes a very light tint drawn from that project's own palette (cool slate for Prospector, rosé for Tom, sage for Minha companhia, light blue for Sidemed), all at the same lightness as mist.
 
@@ -372,8 +372,8 @@ The house ease is `cubic-bezier(.16, 1, .3, 1)`. When section parts (headline, l
 
 The home (`assets/home.css`, `assets/home.js`, `assets/city.js`) replaces the older home described above (centered two-tone hero, Prospector demo, quick form, compare stage, timeline). Those notes still hold for the inner pages where the parts exist.
 
-- **City hero.** A full-screen WebGL2 city with no library: traffic, blinking windows, a boat, birds, a plane. It follows the page's theme: dark is night, light is day, and switching plays a sunset or sunrise of about 3 seconds while the page's colors turn (`.theme-turn`). Still pictures in `assets/city/` show first, and stay where WebGL is missing. With reduced motion it is one still frame.
+- **City hero.** A full-screen film of São Paulo, photorealistic (user decision: no modeled or boxy city). It follows the page's theme: dark is night, light is day, and switching plays the real dusk or dawn while the page's colors turn (`.theme-turn`). At night a canvas over the film turns windows off and on. A soft veil of daylight behind the headline keeps it readable. No day/night button: only the theme button in the bar. Reduced motion and data saving get the still pictures.
 - **Left-aligned headline in the open sky**, 1240px container; centered on tall screens, where the city sits below it.
-- **Floors.** A building whose five floors are tabs; visited floors stay lit.
+- **Floors.** A building whose five floors are tabs; visited floors stay lit. Each shows the effect on the business, one line, and an example picture (`.scene`: a chat, a quote, an order, an invoice, a report) whose parts arrive one by one.
 - **Towers.** The four steps stand on buildings that get taller, with more windows lit.
 - **Work tiles.** Each in its project's tint; in dark, a deep tone of the same hue.

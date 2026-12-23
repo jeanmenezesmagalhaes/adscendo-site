@@ -137,7 +137,7 @@ p { margin: 0; text-wrap: pretty; }
 .theme:hover { background: var(--pressed); }
 .theme svg { width: 16px; height: 16px; }
 /* The button shows where it leads: a moon by day, a sun by night. */
-.theme:not(.city-switch)[aria-pressed="true"] svg:first-child, .theme:not(.city-switch):not([aria-pressed="true"]) svg:nth-child(2) { display: none; }
+.theme[aria-pressed="true"] svg:first-child, .theme:not([aria-pressed="true"]) svg:nth-child(2) { display: none; }
 /* Drop-downs under Services and Portfolio: open on hover or keyboard focus. The padding on .menu bridges
    the gap under the nav item so the pointer can travel into the panel. */
 .has-menu { position: relative; }
@@ -751,7 +751,8 @@ html.js .rise.in { opacity: 1; transform: none; }
 /* ---------- contact chat (chat.js) ---------- */
 .chat { position: relative; display: flex; flex-direction: column; height: clamp(500px, 64vh, 620px); background: var(--band); border-radius: 28px; overflow: hidden; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--pressed); }
-.chat-head img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: top; background: var(--pressed); }
+.chat-head .chat-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--ink); color: var(--surface); }
+.chat-mark svg { width: 20px; height: 14px; }
 .chat-head b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
 .chat-head span { display: block; font-size: 12px; color: var(--muted); }
 .chat-restart { margin-left: auto; border: 0; background: var(--band); border-radius: 99px; padding: 6px 12px; font: 500 12px var(--sans); color: var(--ink); cursor: pointer; }

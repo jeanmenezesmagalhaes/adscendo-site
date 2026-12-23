@@ -1,4 +1,4 @@
-// Home page: the building in "Where AI fits". Each floor is a tab: picking one shows its panel and lights its
+// Home page: the building. Each floor is a tab: picking one shows its panel and lights its
 // windows, and floors already visited stay lit. A window blinks now and then while the building is on screen.
 (() => {
   const box = document.querySelector("[data-floors]");
@@ -41,4 +41,13 @@
     clearTimeout(timer);
     if (e.isIntersecting) blink();
   }).observe(box.querySelector(".building"));
+})();
+
+// The film of Prospector at work: loads and plays only while it is on screen, over its still picture.
+(() => {
+  const v = document.querySelector("[data-film]");
+  if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData || !("IntersectionObserver" in window)) return;
+  v.muted = true;
+  v.addEventListener("playing", () => v.classList.add("on"), { once: true });
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .25 }).observe(v);
 })();

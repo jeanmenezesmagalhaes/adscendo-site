@@ -327,7 +327,8 @@ const homePage = lang => {
   const meet = { href: sectionHref(lang, "contact"), label: c.ctaMain, attrs: "" };
 
   // The areas: tabs in a row, and for each one the work in plain words beside a scene of it (made-up data, labelled
-  // as an example): the request as it arrives, what the agent found, and how it ends. Without JavaScript every panel shows.
+  // as an example): the request, the chores it gives the reader, and what comes back when they hand it to the agent
+  // (home.js). Without JavaScript every panel shows, with the job already done.
   const k = c.sample, q = c.calc;
   const areas = c.areas.map((f, n) => ({
     tab: `<button type="button" role="tab" id="tab-${f.id}" aria-controls="${f.id}" aria-selected="${!n}"${n ? ` tabindex="-1"` : ""}><span data-text="${f.name}">${f.name}</span></button>`,
@@ -336,8 +337,12 @@ const homePage = lang => {
           <figure class="sample" data-ui>
             <figcaption><b>${f.role}</b><span>${k.note}</span></figcaption>
             <div class="sample-in"><small>${f.from}</small><p>${f.says}</p></div>
-            <dl class="sample-rows">${f.rows.map(([h, v]) => `<div><dt>${h}</dt><dd>${v}</dd></div>`).join("")}</dl>
-            <p class="sample-end"><b>${f.end[0]}</b> ${f.end[1]}</p>
+            <div class="job" data-job data-hand="${k.hand}" data-again="${k.again}" data-approve="${f.approve || ""}">
+              <p class="job-head"><span class="job-now">${k.today}</span><span class="job-then">${k.done}</span></p>
+              <ol>${f.tasks.map(([a, b]) => `<li><span>${a}</span><span class="job-who"><i>${k.you}</i><b>${b}</b></span></li>`).join("")}</ol>
+              <div class="job-foot" aria-live="polite">${f.yours ? `<p class="job-yours">${f.yours}</p>` : ""}<p class="job-end">${f.end}</p></div>
+              <button type="button" class="btn" hidden>${k.hand}</button>
+            </div>
           </figure>
         </article>`,
   }));
@@ -1278,7 +1283,7 @@ ${pages.map(({ paths: [enPath, ptPath], name, desc }) => `- [${name}](${SITE}${e
 
 ## Em português
 
-${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Cada agente de IA é orçado para o cliente: a partir de ${agentPrices.pt.one} com uma função, a partir de ${agentPrices.pt.system} ligado ao ERP ou CRM. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+${fill("pt", home.pt.description)} Site em português: ${SITE}/pt. Cada agente de IA é orçado para o cliente: a partir de ${agentPrices.pt.one} para uma tarefa, a partir de ${agentPrices.pt.system} ligado ao ERP ou CRM. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
 ${home.pt.faq.map(([q, a]) => `### ${q}\n\n${strip(fill("pt", a))}`).join("\n\n")}
 

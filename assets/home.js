@@ -25,6 +25,35 @@
   });
 })();
 
+// The job: the visitor hands their chores to the agent. One button does it all: hand over, approve, see it again.
+document.querySelectorAll("[data-job]").forEach(job => {
+  const btn = job.querySelector("button"), rows = [...job.querySelectorAll("li")], { hand, again, approve } = job.dataset;
+  const beat = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 620;
+  const area = job.closest(".area").id, wait = ms => new Promise(done => setTimeout(done, ms));
+  let step = "hand";
+  const over = () => { job.classList.remove("is-yours"); job.classList.add("is-over"); step = "again"; btn.textContent = again; };
+  job.classList.add("job--live");
+  btn.hidden = false;
+  btn.addEventListener("click", async () => {
+    if (btn.getAttribute("aria-disabled") === "true") return;
+    if (step === "again") {
+      job.classList.remove("is-done", "is-yours", "is-over");
+      rows.forEach(r => r.classList.remove("did"));
+      step = "hand"; btn.textContent = hand;
+      return;
+    }
+    if (step === "approve") return over();
+    window.track?.("hand_over", { area });
+    btn.setAttribute("aria-disabled", "true"); // stays focusable, so the keyboard keeps its place
+    for (const r of rows) { await wait(beat); r.classList.add("did"); }
+    await wait(beat / 2);
+    job.classList.add("is-done");
+    btn.removeAttribute("aria-disabled");
+    if (!approve) return over();
+    job.classList.add("is-yours"); step = "approve"; btn.textContent = approve;
+  });
+});
+
 // How many hours the job takes today, with the visitor's own numbers.
 (() => {
   const form = document.querySelector("[data-calc-form]");

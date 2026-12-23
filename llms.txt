@@ -1,6 +1,6 @@
 # Adscendo
 
-> Custom AI agents that read orders from WhatsApp and email, check price and stock and enter them in your system. Also for purchasing, sales and customer service.
+> Custom AI agents that take charge of a whole job: orders from message to delivery, purchasing, deliveries and sales, inside your systems and within your rules.
 
 Adscendo builds custom AI agents for small and mid-size businesses. It was founded by Jean Menezes in October 2026. It finds which roles and processes an agent can take over, builds the agent, connects it to the tools the business already uses and trains the team. It works remotely with businesses in the United States, Brazil and elsewhere, in English and Portuguese. It also builds websites and apps on request. English site at https://adscendo.pro/, Portuguese at https://adscendo.pro/pt.
 
@@ -16,13 +16,21 @@ Adscendo builds custom AI agents for small and mid-size businesses. It was found
 
 ## Questions
 
-### How is an AI agent different from a chatbot?
+### What is an AI agent?
 
-A chatbot answers. An agent also opens your system, checks, fills in the order and calls whoever needs to approve it.
+It is software that learns one job in your company. Think of someone new on the team: you show where things are, explain the rules, and they ask when in doubt. A chatbot only talks. An agent also opens the system and does the work.
+
+### Why not just use ChatGPT or Claude?
+
+Use them too. They help the person at the screen, one request at a time. An agent works with nobody at the screen: it watches the stock, chases the supplier, updates the system and checks again the next day. It also follows your limits and calls someone when a case goes past them.
+
+### Do I need to understand technology?
+
+No. You explain the job the way you would explain it to a person. We take care of the technical side.
 
 ### How much does it cost?
 
-An agent that does one job starts at $3,000. Connected to your ERP or CRM, it starts at $5,000. If you want us to keep looking after it, that starts at $500 a month. The final price depends on your process, and you see it before you decide. WhatsApp and AI usage are listed separately.
+An agent for one task starts at $3,000. Connected to your ERP or CRM, it starts at $5,000. An agent that takes charge of a whole job, across several systems, is priced in the proposal. If you want us to keep looking after it, that starts at $500 a month. The final price depends on your process, and you see it before you decide. WhatsApp and AI usage are listed separately.
 
 ### Does it work with my ERP?
 
@@ -42,7 +50,7 @@ Only what the job needs. The order agent sees prices and stock. It doesn't see p
 
 ## Pages
 
-- [Home](https://adscendo.pro/): Custom AI agents that read orders from WhatsApp and email, check price and stock and enter them in your system. Also for purchasing, sales and customer service. Portuguese: https://adscendo.pro/pt
+- [Home](https://adscendo.pro/): Custom AI agents that take charge of a whole job: orders from message to delivery, purchasing, deliveries and sales, inside your systems and within your rules. Portuguese: https://adscendo.pro/pt
 - [Websites](https://adscendo.pro/websites): Website designer for small businesses: custom sites designed for phones, fast, and built to be found on Google and recommended by AI. From $400 at launch. Portuguese: https://adscendo.pro/pt/sites
 - [Apps](https://adscendo.pro/apps): Apps for iPhone, Android and the web, designed and built by Adscendo, from the first idea to the App Store, Google Play and live online. Portuguese: https://adscendo.pro/pt/apps
 - [Website cost guide](https://adscendo.pro/website-cost): Small business website cost in 2026: builders, freelancers, studios and agencies compared, what changes the price and the yearly costs. Ours from $400. Portuguese: https://adscendo.pro/pt/quanto-custa-um-site
@@ -63,15 +71,23 @@ Only what the job needs. The order agent sees prices and stock. It doesn't see p
 
 ## Em português
 
-Agentes de IA sob medida que leem o pedido do WhatsApp e do email, conferem preço e estoque e lançam no seu sistema. Também para compras, vendas e atendimento. Site em português: https://adscendo.pro/pt. Cada agente de IA é orçado para o cliente: a partir de R$ 6.900 com uma função, a partir de R$ 9.900 ligado ao ERP ou CRM. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
+Agentes de IA sob medida que assumem uma função inteira: pedidos, da mensagem até a entrega, compras, entregas e vendas, nos seus sistemas e com as suas regras. Site em português: https://adscendo.pro/pt. Cada agente de IA é orçado para o cliente: a partir de R$ 6.900 para uma tarefa, a partir de R$ 9.900 ligado ao ERP ou CRM. Os preços de sites são em dólar: usamos a mesma tabela para clientes no Brasil e nos Estados Unidos.
 
-### Qual a diferença entre um agente de IA e um chatbot?
+### O que é um agente de IA?
 
-O chatbot responde. O agente também abre o seu sistema, confere, preenche o pedido e chama quem precisa aprovar.
+É um programa que aprende uma tarefa da sua empresa. Pense em alguém novo na equipe: você mostra onde ficam as coisas, explica as regras, e ele pergunta quando fica em dúvida. Um chatbot só conversa. O agente também abre o sistema e faz o trabalho.
+
+### Por que não usar só o ChatGPT ou o Claude?
+
+Use também. Eles ajudam quem está na frente da tela, um pedido por vez. O agente trabalha sem ninguém na tela: acompanha o estoque, cobra o fornecedor, atualiza o sistema e confere de novo no dia seguinte. Ele também segue os seus limites e chama alguém quando um caso passa deles.
+
+### Preciso entender de tecnologia?
+
+Não. Você explica a tarefa como explicaria para uma pessoa. A parte técnica fica conosco.
 
 ### Quanto custa?
 
-Um agente com uma função só parte de R$ 6.900. Ligado ao seu ERP ou CRM, parte de R$ 9.900. O acompanhamento mensal, se você quiser, parte de R$ 990. O valor final depende do seu processo, e você o conhece antes de decidir. O uso do WhatsApp e da IA vem informado à parte.
+Um agente para uma tarefa só parte de R$ 6.900. Ligado ao seu ERP ou CRM, parte de R$ 9.900. Um agente que assume a função inteira, em vários sistemas, tem o valor definido na proposta. O acompanhamento mensal, se você quiser, parte de R$ 990. O valor final depende do seu processo, e você o conhece antes de decidir. O uso do WhatsApp e da IA vem informado à parte.
 
 ### Funciona com o meu ERP?
 

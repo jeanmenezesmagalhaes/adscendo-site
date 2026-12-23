@@ -57,7 +57,7 @@
 @media (max-aspect-ratio: 4/5) {
   .city::after { background: linear-gradient(180deg, rgba(240,246,252,.72), rgba(240,246,252,.6) 38%, rgba(240,246,252,0) 62%); }
   .city-hero .wrap { padding-top: 96px; text-align: center; }
-  .city-hero h1 { font-size: clamp(32px, 10.8vw, 88px); }
+  .city-hero h1 { font-size: clamp(28px, 9.5vw, 88px); }
   .city-sub { margin: 18px auto 0; max-width: 32ch; }
   .city-hero .actions-row { justify-content: center; margin-top: 24px; gap: 10px; }
   }
@@ -97,10 +97,23 @@
 .sample-in { padding: clamp(18px, 1.9vw, 26px); border-radius: 14px; background: var(--surface); }
 .sample-in small { font-size: 15px; color: var(--graphite); }
 .sample-in p { margin-top: 8px; font-size: clamp(19px, 1.7vw, 24px); line-height: 1.34; letter-spacing: -0.02em; }
-.sample-rows { display: grid; gap: 10px; margin: 0; }
-.sample-rows div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; }
-.sample-rows dt { color: var(--graphite); } .sample-rows dd { margin: 0; }
-.sample-end { font-size: 18px; letter-spacing: -0.02em; } .sample-end b { font-weight: 600; }
+
+/* The job: the reader's own chores, one per line. Handed to the agent, "You" gives way to what came back, line by line. */
+.job { display: grid; gap: 16px; justify-items: start; }
+.job-head { display: grid; font-weight: 600; } .job-head span { grid-area: 1 / 1; }
+.job ol { list-style: none; width: 100%; margin: 0; padding: 0; display: grid; gap: 10px; }
+.job li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.job-who { display: grid; } .job-who > * { grid-area: 1 / 1; font-style: normal; transition: opacity .3s ease, transform .3s ease; }
+.job-who b { font-weight: 600; } .job-who i { opacity: 0; }
+.job-foot { display: grid; width: 100%; font-size: 18px; letter-spacing: -0.02em; } .job-foot p { grid-area: 1 / 1; font-weight: 600; transition: opacity .3s ease; }
+.job-now, .job-yours { visibility: hidden; opacity: 0; }
+.job--live li > span:first-child { transition: color .3s ease; }
+.job--live li:not(.did) .job-who i { opacity: 1; } .job--live li:not(.did) .job-who b { opacity: 0; transform: translateY(4px); visibility: hidden; }
+.job--live li.did > span:first-child { color: var(--graphite); } .job--live li.did .job-who i { visibility: hidden; }
+.job--live .job-end { visibility: hidden; opacity: 0; }
+.job--live:not(.is-done) .job-now { visibility: visible; opacity: 1; } .job--live:not(.is-done) .job-then { visibility: hidden; }
+.job--live.is-yours .job-yours, .job--live.is-over .job-end { visibility: visible; opacity: 1; }
+.job .btn[aria-disabled="true"] { opacity: .45; cursor: default; }
 
 /* How long the job takes today: a sentence the visitor completes. */
 .calc { margin-top: clamp(40px, 4.4vw, 64px); }
@@ -118,7 +131,7 @@
 @media (max-width: 560px) {
   .area-tabs { gap: 0 24px; } .area-tabs button { min-height: 48px; }
   .sample { padding: 20px 16px; }
-  .sample-rows div { grid-template-columns: minmax(0, 1fr); gap: 0; } .sample-rows { gap: 14px; }
+  .job li { grid-template-columns: minmax(0, 1fr); gap: 0; } .job ol { gap: 12px; }
 }
 
 /* ---------- how we run the implementation: four steps, read in one go ---------- */
@@ -202,6 +215,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .city-hero .wrap > * { animation: none; }
-  .theme-turn .home, .theme-turn .home *, .area-tabs span::after, .made-pic img, .areas--live .area.on { transition: none !important; }
+  .theme-turn .home, .theme-turn .home *, .job *, .area-tabs span::after, .made-pic img, .areas--live .area.on { transition: none !important; }
   .made:hover .made-pic img { transform: none; }
 }

@@ -297,6 +297,22 @@ const bookForm = lang => {
       </form>`;
 };
 
+// The last section of the home and of the AI consulting page: the booking form, the other ways to talk and who answers.
+const meeting = (lang, attrs, about = "") => `  <section class="band contact-light" ${attrs}>
+    <div class="wrap talk">
+      <div class="talk-text">
+        <h2 class="h2">${home[lang].contactTitle}</h2>
+        <p class="lede">${home[lang].contactLede}</p>
+        <div class="channels">
+          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
+          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
+        </div>
+        <div class="lead"${about && ` ${about}`}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${home[lang].founderRole.replace(/^F/, "f")}.</b> ${home[lang].founder}</p></div>
+      </div>
+      ${bookForm(lang)}
+    </div>
+  </section>`;
+
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
 const homePage = lang => {
@@ -375,20 +391,7 @@ const homePage = lang => {
     </div>
   </section>
 
-  <section class="band contact-light" ${sectionAttrs(lang, "contact")}>
-    <div class="wrap talk">
-      <div class="talk-text">
-        <h2 class="h2">${c.contactTitle}</h2>
-        <p class="lede">${c.contactLede}</p>
-        <div class="channels">
-          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
-          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
-        </div>
-        <div class="lead" ${sectionAttrs(lang, "about")}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${c.founderRole.replace(/^F/, "f")}.</b> ${c.founder}</p></div>
-      </div>
-      ${bookForm(lang)}
-    </div>
-  </section>
+${meeting(lang, sectionAttrs(lang, "contact"), sectionAttrs(lang, "about"))}
 </main>
 <script src="/assets/city.js" defer></script>
 <script src="/assets/home.js" defer></script>
@@ -896,12 +899,11 @@ const studiesPageHtml = lang => {
 ` + footer(lang, altPath);
 };
 
-// The AI consulting landing page: problem, what the consulting does, how it works, real projects, who runs
-// it, questions and a closing call to action. With `waText` (Portuguese, for Meta ads) every main button
-// opens WhatsApp; without it (English) they go to the booking form, plus email. Only `pixel: true` loads
-// the Meta Pixel and its cookie banner.
+// The AI consulting page (copy and idea in content.mjs, `consultoriaPage`): how the assessment works, beside a map of one
+// process today and with AI; what comes next and what the client gets; questions; the booking form. Styles and the map's
+// one-time animation are in assets/consulting.css and consulting.js. Only `pixel: true` loads the Meta Pixel and its banner.
 const consultoriaPageHtml = lang => {
-  const d = consultoriaPage[lang], t = ui[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
+  const d = consultoriaPage[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
   const lead = projects.find(p => p.slug === "prospector");
   const image = ogImage(cover(lead, lang));
   const org = { "@id": abs("/#org") };
@@ -921,77 +923,52 @@ const consultoriaPageHtml = lang => {
       ] },
     ],
   };
-  // Every WhatsApp button carries the same message, so the conversation shows where the visitor came from. The
-  // href works without JavaScript; the Meta Pixel counts a tap on any wa.me link as Contact. Without
-  // `waText` the main button is the site's booking form, and the nav and footer keep their usual buttons.
-  const wa = d.waText && waHref(d.waText), out = ` target="_blank" rel="noopener"`;
-  const waAd = d.waAdText ? ` data-wa-ad="${esc(d.waAdText)}"` : "";
-  const main = wa ? { href: wa, label: d.ctaWa, attrs: out } : { href: sectionHref(lang, "contact"), label: d.ctaMain, attrs: "" };
-  const mainBtn = (label = main.label, cls = "btn") => `<a class="${cls}" href="${main.href}"${main.attrs}${waAd}>${label}</a>`;
+  // The WhatsApp button's message shows where the visitor came from (site.js swaps it for visits from an ad), and the Meta Pixel
+  // counts a tap on it as Contact.
+  const wa = d.waText ? `<a class="btn btn--ghost" href="${waHref(d.waText)}" target="_blank" rel="noopener" data-wa-ad="${esc(d.waAdText)}">${d.ctaWa}</a>` : "";
+  const book = { href: `#${d.bookId}`, label: d.ctaMain, attrs: "" };
   const pixelOn = d.pixel && META_PIXEL;
-  const pixel = pixelOn ? metaPixel() : "", banner = pixelOn ? cookieBanner(d.cookies) : "";
-  const card = ([h, p]) => `<article class="tile"><h3>${h}</h3><p>${p}</p></article>`;
-  const work = consultoriaPage.work.map(slug => projects.find(p => p.slug === slug)).map(p => projCard(p, lang)).join("\n      ");
-  const steps = d.how.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n          ");
+  const m = d.map, kept = m.steps.filter(([, team]) => team).length;
+  const who = ai => `<td><span class="who${ai ? " who--ai" : ""}">${ai ? m.bot : m.team}</span></td>`;
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1, extra: pixel })
-    + nav(lang, altPath) + banner + `
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1.join(" "), extra: `<link rel="stylesheet" href="/assets/consulting.css">\n${pixelOn ? metaPixel() : ""}` })
+    + nav(lang, altPath, { cta: book }) + (pixelOn ? cookieBanner(d.cookies) : "") + `
 <main id="main">
-  <section class="case-head wrap">
-    <p class="eyebrow">${d.eyebrow}</p>
-    <h1>${d.h1}</h1>
+  <section class="case-head wrap ask-head">
+    <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
     <p class="lede">${d.lede}</p>
-    <div class="actions-row">${mainBtn()}<a class="btn btn--ghost" href="#${d.howId}">${d.ctaHow}</a></div>
-    ${duo(lead, lang, true)}
-    <p class="find-note">${d.heroNote}</p>
-  </section>
-
-  <section class="band band--gray">
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">${d.problemTitle.replace(". ", ".<br>")}</h2>
-      <p class="lede">${d.problemLede}</p>
-      <div class="tiles tiles--plain">
-        ${d.problems.map(card).join("\n        ")}
-      </div>
-    </div>
+    <div class="actions-row"><a class="btn" href="${book.href}">${book.label}</a>${wa}</div>
   </section>
 
   <section class="band">
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">${d.doTitle}</h2>
-      <p class="lede">${d.doLede}</p>
-      <div class="tiles tiles--plain">
-        ${d.do.map(card).join("\n        ")}
+    <div class="wrap diag" data-rise=".diag-text > *, .pmap">
+      <div class="diag-text">
+        <h2 class="h2">${d.findTitle}</h2>
+        <p class="lede">${d.findLede}</p>
+        <ol class="diag-list">
+          ${d.find.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n          ")}
+        </ol>
+      </div>
+      <div class="pmap" data-map>
+        <table>
+          <caption>${m.title}</caption>
+          <thead><tr><th scope="col"><span class="sr">${m.step}</span></th><th scope="col">${m.today}</th><th scope="col">${m.ai}</th></tr></thead>
+          <tbody>
+            ${m.steps.map(([s, team]) => `<tr><th scope="row">${s}</th>${who(false)}${who(!team)}</tr>`).join("\n            ")}
+          </tbody>
+          <tfoot><tr><th scope="row">${m.total}</th><td>${m.steps.length}</td><td>${kept}</td></tr></tfoot>
+        </table>
+        <p class="pmap-get">${d.findGet}</p>
       </div>
     </div>
   </section>
 
-  <section class="band band--gray" id="${d.howId}">
-    <div class="wrap" data-rise=".h2, .lede, .step, .section-cta">
-      <h2 class="h2">${d.howTitle}</h2>
-      <p class="lede">${d.howLede}</p>
-      <ol class="steps steps--2">
-          ${steps}
-      </ol>
-      <p class="section-cta">${mainBtn(d.howCta)}</p>
-    </div>
-  </section>
-
-  <section class="band" id="${d.workId}">
-    <div class="wrap" data-rise=".h2, .lede, .proj">
-      <h2 class="h2">${d.workTitle}</h2>
-      <p class="lede">${d.workLede}</p>
-      <ul class="projects">
-      ${work}
-      </ul>
-    </div>
-  </section>
-
   <section class="band band--gray">
-    <div class="wrap founder" data-rise=".portrait, .h2, .body">
-      ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${home[lang].founderRole}</span></figcaption></figure>` : ""}
-      <h2 class="h2">${d.aboutTitle}</h2>
-      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row">${mainBtn()}</p></div>
+    <div class="wrap" data-rise=".h2, .after li">
+      <h2 class="h2">${d.nextTitle}</h2>
+      <ol class="after">
+        ${d.next.map(([h, p, get]) => `<li><h3>${h}</h3><p>${p}</p><p class="gets"><span>${d.getLabel}</span> ${get}</p></li>`).join("\n        ")}
+      </ol>
     </div>
   </section>
 
@@ -1004,14 +981,11 @@ const consultoriaPageHtml = lang => {
     </div>
   </section>
 
-  <section class="band band--black">
-    <div class="wrap cta-strip" data-rise>
-      <div><h2 class="h2">${d.ctaTitle}</h2><p class="lede">${d.ctaText}</p></div>
-      <div class="actions-row">${mainBtn()}<a class="btn btn--ghost" href="mailto:${contact.email}?subject=${encodeURIComponent(d.name)}">${d.ctaEmail}</a></div>
-    </div>
-  </section>
+${meeting(lang, `id="${d.bookId}"`)}
 </main>
-` + footer(lang, altPath, { cta: wa ? main : undefined });
+<script src="/assets/consulting.js" defer></script>
+<script src="/assets/book.js" defer></script>
+` + footer(lang, altPath, { cta: book });
 };
 
 // The case studies page: the three projects as wide cards, Tom first and larger.

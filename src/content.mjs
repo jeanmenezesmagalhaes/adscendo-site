@@ -86,21 +86,22 @@ export const ui = {
   },
 };
 
-// The case studies page (/work, /pt/work): the three projects (user decision, 2026-12-23), Tom first.
+// The case studies page (/work, /pt/work): the three projects (user decision, 2026-12-23), Tom first. Each one shows at once what
+// changed: three steps, before and now (`card` in `projects`, a shorter version of the table in its story). Then the booking form.
 export const workPage = {
   en: {
     name: "Case studies",
     title: "AI case studies: Tom, Prospector and Sidemed | Adscendo",
     description: "Three operations built by Adscendo and its founder: travel insurance sold in a conversation, customers found by AI and a digital health passport.",
     h1: "Case studies.",
-    lede: "Three operations built to run without paper or spreadsheets.",
+    lede: "How it was before, and how it works now.", bookId: "schedule", step: "Step", before: "Before", now: "Now",
   },
   pt: {
     name: "Cases",
     title: "Cases de IA: Tom, Prospector e Sidemed | Adscendo",
     description: "Três operações construídas pela Adscendo e por seu fundador: seguro viagem vendido numa conversa, clientes encontrados por IA e um passaporte de saúde digital.",
     h1: "Cases.",
-    lede: "Três operações feitas para funcionar sem papel e sem planilha.",
+    lede: "Como era antes e como funciona agora.", bookId: "agendar", step: "Etapa", before: "Antes", now: "Agora",
   },
 };
 
@@ -1437,6 +1438,8 @@ export const projects = [
       h1: ["Travel insurance,", "fully digital."],
       lede: "Tom quotes, takes the payment and looks after the customer. No paper and no forms.",
       summary: "Travel insurance from quote to support, with no paper and no forms. A Sidemed product.",
+      card: { h: "Tom: digital travel insurance.", p: "The AI agent quotes, sells and looks after the customer. A Sidemed product, built by us.",
+        rows: [["Quote", "A form and a wait", "A conversation with the AI"], ["Payment", "Someone sends the bill and checks it", "All paid inside the app"], ["Support", "Office hours, through the broker", "24 hours a day, answers within 10 seconds"]] },
       seoTitle: "Tom case study: travel insurance, fully digital | Adscendo",
       description: "How Tom, a Sidemed product, turned the quote, payment and support of travel insurance into software, to spend less per sale and sell in volume.",
       intro: [
@@ -1473,6 +1476,8 @@ export const projects = [
       h1: ["Seguro viagem,", "100% digital."],
       lede: "O Tom faz a cotação, recebe o pagamento e atende o cliente. Sem papel e sem formulário.",
       summary: "Seguro viagem da cotação ao atendimento, sem papel e sem formulário. Um produto da Sidemed.",
+      card: { h: "Tom: seguro viagem 100% digital.", p: "O agente de IA cota, vende e atende o cliente. Um produto da Sidemed, construído por nós.",
+        rows: [["Cotação", "Formulário e espera", "Uma conversa com a IA"], ["Pagamento", "Alguém manda a cobrança e confere", "Tudo pago dentro do app"], ["Atendimento", "Horário comercial, pelo corretor", "24 horas por dia, resposta em até 10 segundos"]] },
       seoTitle: "Case Tom: seguro viagem 100% digital | Adscendo",
       description: "Como o Tom, um produto da Sidemed, transformou cotação, pagamento e atendimento em sistema, para gastar menos por venda e vender em volume.",
       intro: [
@@ -1521,6 +1526,8 @@ export const projects = [
       h1: ["AI finds", "the customers."],
       lede: "You say who you sell to. Prospector finds the companies and writes to each one.",
       summary: "Finds companies on the map, writes to each one and calls you when someone wants to talk.",
+      card: { h: "Prospector: AI finds the customers.", p: "It finds the companies, writes to each one and calls you when someone wants to talk. Our own product.",
+        rows: [["Find companies", "Google Maps, one by one", "All on the map, by city and type"], ["Write", "The same text for everyone", "An email for each company"], ["Follow up", "A spreadsheet and memory", "The AI follows up on every contact"]] },
       seoTitle: "Prospector case study: finding customers with AI | Adscendo",
       description: "How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.",
       intro: [
@@ -1556,6 +1563,8 @@ export const projects = [
       h1: ["A IA procura", "os clientes."],
       lede: "Você diz para quem vende. O Prospector acha as empresas e escreve para cada uma.",
       summary: "Acha empresas no mapa, escreve para cada uma e chama você quando alguém quer conversar.",
+      card: { h: "Prospector: a IA procura os clientes.", p: "Acha as empresas, escreve para cada uma e chama você quando alguém quer conversar. Um produto nosso.",
+        rows: [["Achar empresas", "Google Maps, uma por uma", "Todas no mapa, por cidade e ramo"], ["Escrever", "O mesmo texto para todos", "Um email para cada empresa"], ["Acompanhar", "Planilha e memória", "A IA acompanha cada contato"]] },
       seoTitle: "Case Prospector: achar clientes com IA | Adscendo",
       description: "Como o Prospector, produto da Adscendo, passou a busca por clientes para a IA: ele acha as empresas, estuda cada uma, escreve o email e acompanha.",
       intro: [
@@ -1604,6 +1613,8 @@ export const projects = [
       h1: ["A passport", "for your health."],
       lede: "Allergies, medication and exams on your phone, in the doctor's language.",
       summary: "Your medical history on your phone, in the doctor's language. Used in 17 countries.",
+      card: { h: "Sidemed: your health on your phone.", p: "Your medical history in the doctor's language. Created by Adscendo's founder and used in 17 countries.",
+        rows: [["Keep", "Exams in drawers", "Everything in one place"], ["Translate", "Explaining from memory", "English, Spanish or Portuguese"], ["Show", "Papers and photos", "A QR code the doctor opens"]] },
       seoTitle: "Sidemed case study: a digital health passport | Adscendo",
       description: "How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.",
       intro: [
@@ -1635,6 +1646,8 @@ export const projects = [
       h1: ["Um passaporte", "para a sua saúde."],
       lede: "Alergias, remédios e exames no celular, no idioma do médico.",
       summary: "Seu histórico de saúde no celular, no idioma do médico. Usada em 17 países.",
+      card: { h: "Sidemed: sua saúde no celular.", p: "Seu histórico médico no idioma do médico. Criada pelo fundador da Adscendo e usada em 17 países.",
+        rows: [["Guardar", "Exames na gaveta", "Tudo num lugar só"], ["Traduzir", "Explicar de memória", "Inglês, espanhol ou português"], ["Mostrar", "Papéis e fotos", "Um QR code que o médico abre"]] },
       seoTitle: "Case Sidemed: um passaporte de saúde digital | Adscendo",
       description: "Como a Sidemed, um app grátis usado em 17 países, transformou papéis e exames guardados na gaveta em um passaporte de saúde que qualquer médico lê.",
       intro: [

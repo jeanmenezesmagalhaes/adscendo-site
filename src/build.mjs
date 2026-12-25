@@ -988,7 +988,7 @@ ${meeting(lang, `id="${d.bookId}"`)}
 ` + footer(lang, altPath, { cta: book });
 };
 
-// The case studies page: the three projects as wide cards, Tom first and larger.
+// The case studies page: each project with its screens and what changed, step by step, before and now; then the booking form.
 const workPageHtml = lang => {
   const d = workPage[lang], path = workPath(lang), altPath = workPath(other(lang));
   const ld = {
@@ -999,17 +999,30 @@ const workPageHtml = lang => {
       orgStub(), siteStub(),
     ],
   };
-  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image: ogImage(cover(projects[0], lang)), imageAlt: d.h1 }) + nav(lang, altPath) + `
+  const book = { href: `#${d.bookId}`, label: ui[lang].nav.cta, attrs: "" };
+  const story = (p, n) => {
+    const c = p[lang].card;
+    return `<article class="story">
+      <div class="story-text"><h2 class="h2">${c.h}</h2><p>${c.p}</p><a class="btn btn--ghost" href="${casePath(lang, p.slug)}" aria-label="${ui[lang].readStory}: ${p[lang].name}">${ui[lang].readStory}${icon("arrow")}</a></div>
+      ${duo(p, lang, n === 0)}
+      <table>
+        <thead><tr><th scope="col"><span class="sr">${d.step}</span></th><th scope="col">${d.before}</th><th scope="col">${d.now}</th></tr></thead>
+        <tbody>${c.rows.map(([h, was, is]) => `<tr><th scope="row">${h}</th><td data-l="${d.before}">${was}</td><td data-l="${d.now}">${is}</td></tr>`).join("")}</tbody>
+      </table>
+    </article>`;
+  };
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image: ogImage(cover(projects[0], lang)), imageAlt: d.h1 }) + nav(lang, altPath, { cta: book }) + `
 <main id="main">
   <section class="cases wrap">
     <h1>${d.h1}</h1>
     <p class="lede">${d.lede}</p>
-    <ul class="projects">
-      ${projects.map(p => projCard(p, lang)).join("\n      ")}
-    </ul>
+    ${projects.map(story).join("\n    ")}
   </section>
+
+${meeting(lang, `id="${d.bookId}"`)}
 </main>
-` + footer(lang, altPath);
+<script src="/assets/book.js" defer></script>
+` + footer(lang, altPath, { cta: book });
 };
 
 // The partner program, led by AI implementation: the rate, what the client gains, who we work for, who can be a partner, how it works, questions and a sign-up form that emails Jean

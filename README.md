@@ -46,7 +46,7 @@ assets/city/                               The city film: day and night loops, d
 assets/demo/                               Video of the Prospector demo (the old home hero; no page uses it now)
 assets/demo.js                             The live Prospector demo the video is filmed from (sample data only; pages don't load it)
 src/record-demo.mjs                        Films assets/demo.js into assets/demo/ (see below)
-assets/book.js                             Booking form on the home and the AI implementation page: day, time, name, email. Books on Jean's calendar (/api/meeting) and emails the summary (/api/lead)
+assets/book.js                             Booking form on the home, the AI implementation page and the cases page: day, time, name, email. Books on Jean's calendar (/api/meeting) and emails the summary (/api/lead)
 api/lead.mjs                               Vercel function: emails the booking's summary to Jean through Resend
 api/meeting.mjs                            Vercel function: free times on Jean's Google Calendar, and booking a call
 assets/work/                               Project screenshots (.webp)

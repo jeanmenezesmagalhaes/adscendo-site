@@ -399,7 +399,7 @@ export const consultoriaPage = {
     ],
     faqTitle: "Questions.",
     faq: [
-      ["What can AI do for us?", "Type in orders, ask suppliers for quotes, answer customers and put reports together. See <a href=\"/ai-automation\">AI automation</a>, <a href=\"/ai-agents\">AI agents</a> and the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>."],
+      ["What can AI do for us?", "Almost any work that repeats on a computer, in any department. For example: <a href=\"/ai-agent-for-orders\">typing in orders</a>, asking for quotes, answering customers, chasing payments and putting reports together. And much more: see <a href=\"/ai-automation\">AI automation</a> and <a href=\"/ai-agents\">AI agents</a>."],
       ["How much does it cost?", `From ${AE.one} for one task, or ${AE.system} connected to your ERP or CRM. Optional follow-up starts at ${AE.month} a month. WhatsApp and AI usage are separate.`],
       ["Does it work for a small business?", "Yes. All it takes is a task that repeats and takes up your team's hours."],
       ["What do you need from us?", "Someone who knows the process, a few real examples and access to your systems."],
@@ -455,7 +455,7 @@ export const consultoriaPage = {
     ],
     faqTitle: "Perguntas.",
     faq: [
-      ["O que a IA pode fazer?", "Digitar pedidos, pedir cotações, responder clientes e montar relatórios. Veja <a href=\"/pt/automacao-com-ia\">automação com IA</a>, <a href=\"/pt/agentes-de-ia\">agentes de IA</a> e o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>."],
+      ["O que a IA pode fazer?", "Quase todo trabalho que se repete no computador, em qualquer área da empresa. Por exemplo: <a href=\"/pt/agente-de-ia-para-pedidos\">digitar pedidos</a>, pedir cotações, responder clientes, cobrar pagamentos e montar relatórios. E muito mais: veja <a href=\"/pt/automacao-com-ia\">automação com IA</a> e <a href=\"/pt/agentes-de-ia\">agentes de IA</a>."],
       ["Quanto custa?", `A partir de ${AP.one} para uma tarefa, ou ${AP.system} com ligação ao seu ERP ou CRM. O acompanhamento é opcional, a partir de ${AP.month} por mês. O uso do WhatsApp e da IA é à parte.`],
       ["Serve para empresa pequena?", "Sim. Basta ter uma tarefa que se repete e toma horas da equipe."],
       ["O que vocês precisam da minha empresa?", "Uma pessoa que conheça o processo, alguns exemplos reais e acesso aos sistemas."],

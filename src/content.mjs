@@ -1638,7 +1638,7 @@ export const projects = [
       description: "How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.",
       intro: [
         "You get sick on a trip. The exams are in a drawer at home, the allergies are in your head, and the doctor doesn't speak your language.",
-        "Sidemed puts all of it on your phone. It was created in 2026 by Adscendo's founder, and people in 17 countries use it.",
+        "Sidemed puts all of it on your phone. It was created in 2026 by Adscendo's founder, with its own engineering team, and people in 17 countries use it.",
       ],
       sections: [
         { h: "From the drawer to the phone", p: [
@@ -1650,12 +1650,16 @@ export const projects = [
           ] },
           { gain: 1 },
         ] },
+        { h: "Read first, then translate", p: ["An exam arrives as a photo or a PDF. First, a program reads the image and pulls out the text. Then the AI translates it, and Sidemed builds a new PDF in the doctor's language. The original is kept."] },
+        { h: "Same medicine, another name", p: ["Brazil's paracetamol is called acetaminophen in the United States. Here, a word-for-word translation confuses the doctor.", "So a list of names kept by the team comes before the AI. If the medicine is on the list, that name is used, and the AI has no say."] },
+        { h: "Each exam is translated once", p: ["The translation is saved. The next doctor who reads the same language gets the exam already translated, with no new AI cost. And if a translation fails, the doctor sees the original, never an empty page.", {"chart": "bars", "h": "From 100 translations to 20", "p": "Translations needed to show 20 exams to 5 doctors", "rows": [["Translating at every visit", 100, "100"], ["With Sidemed", 20, "20", 1]], "sim": "Assumes the same 20 exams and 5 doctors who read the same language."}] },
         { h: "One page for the doctor", p: [
           "The doctor gets everything on one page, with allergies first.",
           { fig: { kind: "browser", img: img("sidemed/passport.webp", 1600, 1000), cap: "What a doctor needs to know, on one page." } },
         ] },
         { h: "You decide who sees it", p: [
           "Before showing it, you choose what the doctor sees and for how long. When the time is up, access ends on its own.",
+          "The rule lives on the server, not on the doctor's phone. Each time someone opens the link, it checks the deadline and whether you have canceled access.",
           { fig: { kind: "browser", img: img("sidemed/how.webp", 1600, 1000), cap: "The choice comes before the QR code." } },
         ] },
       ],
@@ -1672,7 +1676,7 @@ export const projects = [
       description: "Como a Sidemed, um app grátis usado em 17 países, transformou papéis e exames guardados na gaveta em um passaporte de saúde que qualquer médico lê.",
       intro: [
         "Você passa mal numa viagem. Os exames estão numa gaveta em casa, as alergias estão na sua cabeça, e o médico não fala a sua língua.",
-        "A Sidemed põe tudo isso no celular. Ela foi criada em 2026 pelo fundador da Adscendo e é usada por pessoas em 17 países.",
+        "A Sidemed põe tudo isso no celular. Ela foi criada em 2026 pelo fundador da Adscendo, com um time próprio de engenharia, e é usada por pessoas em 17 países.",
       ],
       sections: [
         { h: "Da gaveta para o celular", p: [
@@ -1684,12 +1688,16 @@ export const projects = [
           ] },
           { gain: 1 },
         ] },
+        { h: "Primeiro ler, depois traduzir", p: ["Um exame chega como foto ou PDF. Primeiro, um programa lê a imagem e tira o texto. Depois, a IA traduz, e a Sidemed monta um novo PDF no idioma do médico. O original continua guardado."] },
+        { h: "O mesmo remédio, outro nome", p: ["O paracetamol do Brasil se chama acetaminophen nos Estados Unidos. Aqui, uma tradução ao pé da letra confunde o médico.", "Por isso, uma lista de nomes mantida pela equipe vem antes da IA. Se o remédio está na lista, vale o nome dela, e a IA não opina."] },
+        { h: "Cada exame é traduzido uma vez", p: ["A tradução fica guardada. O próximo médico que lê o mesmo idioma recebe o exame já traduzido, sem novo custo de IA. E, se a tradução falhar, o médico vê o original, nunca uma página vazia.", {"chart": "bars", "h": "De 100 traduções para 20", "p": "Traduções para mostrar 20 exames a 5 médicos", "rows": [["Traduzindo a cada consulta", 100, "100"], ["Com a Sidemed", 20, "20", 1]], "sim": "Contas com os mesmos 20 exames e 5 médicos que leem o mesmo idioma."}] },
         { h: "Uma página para o médico", p: [
           "O médico recebe tudo em uma página, com as alergias em primeiro lugar.",
           { fig: { kind: "browser", img: img("sidemed/passport.pt.webp", 1600, 1000), cap: "O que um médico precisa saber, em uma página." } },
         ] },
         { h: "Você decide quem vê", p: [
           "Antes de mostrar, você escolhe o que o médico vê e por quanto tempo. Quando o prazo acaba, o acesso some sozinho.",
+          "A regra fica no servidor, não no celular do médico. Cada vez que alguém abre o link, ele confere o prazo e se você cancelou o acesso.",
           { fig: { kind: "browser", img: img("sidemed/how.pt.webp", 1600, 1000), cap: "A escolha vem antes do QR code." } },
         ] },
       ],

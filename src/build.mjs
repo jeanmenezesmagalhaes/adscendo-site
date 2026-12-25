@@ -863,7 +863,7 @@ const chart = (c, d) => {
 const studiesPageHtml = lang => {
   const d = studies[lang], path = studiesPath(lang), altPath = studiesPath(other(lang)), h1 = d.h1.join(" ");
   const image = { src: `/assets/og/studies${lang === "pt" ? ".pt" : ""}.jpg`, w: 1200, h: 630 };
-  const org = { "@id": abs("/#org") }, contactHref = sectionHref(lang, "contact");
+  const org = { "@id": abs("/#org") }, book = { href: `#${d.bookId}`, label: ui[lang].nav.cta, attrs: "" };
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -875,7 +875,7 @@ const studiesPageHtml = lang => {
       ] },
     ],
   };
-  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath) + `
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: h1 }) + nav(lang, altPath, { cta: book }) + `
 <main id="main">
   <article class="post">
     <header class="post-head">
@@ -883,6 +883,7 @@ const studiesPageHtml = lang => {
       <p class="lede">${d.lede}</p>
       <p class="post-date"><time datetime="${studies.published}">${d.date}</time></p>
     </header>
+    <ul class="findings">${d.numbers.map(n => `<li><a href="#${n.id}"><b>${n.x}</b><span>${n.glance || n.h}</span><small>${n.by}</small></a></li>`).join("")}</ul>
     <img class="post-cover" src="/assets/city/night.webp" alt="${d.coverAlt}" width="1920" height="1080">
     <div class="post-text">
       ${running(d)}
@@ -894,14 +895,10 @@ const studiesPageHtml = lang => {
     </footer>
   </article>
 
-  <section class="band band--black">
-    <div class="wrap cta-strip" data-rise>
-      <div><h2 class="h2">${d.ctaTitle}</h2><p class="lede">${d.ctaText}</p></div>
-      <div class="actions-row"><a class="btn" href="${contactHref}">${d.ctaMain}</a></div>
-    </div>
-  </section>
+${meeting(lang, `id="${d.bookId}"`)}
 </main>
-` + footer(lang, altPath);
+<script src="/assets/book.js" defer></script>
+` + footer(lang, altPath, { cta: book });
 };
 
 // The AI implementation page (copy and idea in content.mjs, `consultoriaPage`): how the assessment works, beside a map of one

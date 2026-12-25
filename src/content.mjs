@@ -9,10 +9,11 @@ export const sections = {
   about: { en: "about", pt: "sobre" },
   contact: { en: "contact", pt: "contato" },
 };
-// Addresses of sections the home no longer has (three sections since 2026-12-23), and the page that took their place.
+// Old addresses: AI consulting became AI implementation (user decision, 2026-12-24), and sections the home no longer has (three sections since 2026-12-23), and the page that took their place.
+// Inside the code that page is still called `consultoria`.
 export const moved = {
-  en: { portfolio: "work", "how-we-work": "consultoria", faq: "agents", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
-  pt: { portfolio: "work", "como-trabalhamos": "consultoria", perguntas: "agents", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
+  en: { portfolio: "work", "how-we-work": "consultoria", faq: "agents", "ai-consulting": "consultoria", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
+  pt: { portfolio: "work", "como-trabalhamos": "consultoria", perguntas: "agents", "consultoria-ia": "consultoria", "work/minha-companhia": "work", "work/adscendo": "work", "work/blip": "work", "work/orbit": "work" },
 };
 
 export const contact = {
@@ -27,12 +28,12 @@ export const contact = {
 
 export const ui = {
   en: {
-    nav: { consulting: "AI consulting", work: "Our work", studies: "AI studies", cta: "Schedule a meeting" },
-    // The services, for search engines (`to`: "consultoria" or an AI guide). The menu has one link: it is all AI consulting.
+    nav: { consulting: "AI implementation", work: "Our work", studies: "AI studies", cta: "Schedule a meeting" },
+    // The services, for search engines (`to`: "consultoria" or an AI guide). The menu has one link: it is all AI implementation.
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
-        { h: "AI consulting", p: "We study your process and find where AI helps", to: "consultoria" },
+        { h: "AI implementation", p: "We study your process and find where AI helps", to: "consultoria" },
         { h: "AI automation", p: "For what your team copies and pastes", to: "automation" },
         { h: "AI agents", p: "Orders, payments, purchasing and scheduling", to: "agents" },
       ],
@@ -57,11 +58,11 @@ export const ui = {
     googleProfile: "Business Profile",
   },
   pt: {
-    nav: { consulting: "Consultoria de IA", work: "Cases", studies: "Estudos", cta: "Agendar uma reunião" },
+    nav: { consulting: "Implementação de IA", work: "Cases", studies: "Estudos", cta: "Agendar uma reunião" },
     menu: {
       services: [
         // AI only. Websites and apps keep their pages, linked from the footer (`web` below).
-        { h: "Consultoria de IA", p: "Estudamos seu processo e achamos onde a IA ajuda", to: "consultoria" },
+        { h: "Implementação de IA", p: "Estudamos seu processo e achamos onde a IA ajuda", to: "consultoria" },
         { h: "Automação com IA", p: "Para o que sua equipe copia e cola", to: "automation" },
         { h: "Agentes de IA", p: "Pedidos, cobrança, compras e agenda", to: "agents" },
       ],
@@ -118,8 +119,6 @@ export const agentPrices = {
   pt: { one: "R$ 6.900", system: "R$ 9.900", month: "R$ 990" },
 };
 const AE = agentPrices.en, AP = agentPrices.pt;
-const costEn = `An agent for one task starts at ${AE.one}. Connected to your ERP or CRM, it starts at ${AE.system}. An agent that takes charge of a whole job, across several systems, is priced in the proposal. If you want us to keep looking after it, that starts at ${AE.month} a month. The final price depends on your process, and you see it before you decide. WhatsApp and AI usage are listed separately.`;
-const costPt = `Um agente para uma tarefa só parte de ${AP.one}. Ligado ao seu ERP ou CRM, parte de ${AP.system}. Um agente que assume a função inteira, em vários sistemas, tem o valor definido na proposta. O acompanhamento mensal, se você quiser, parte de ${AP.month}. O valor final depende do seu processo, e você o conhece antes de decidir. O uso do WhatsApp e da IA vem informado à parte.`;
 
 export const home = {
   en: {
@@ -360,7 +359,7 @@ export const aiPage = {
   },
 };
 
-// AI consulting, at /ai-consulting and /pt/consultoria-ia, each the other's hreflang twin. The page explains the process
+// AI implementation, at /ai-implementation and /pt/implementacao-de-ia, each the other's hreflang twin. The page explains the process
 // (user decision, 2026-12-23): how the assessment works, what comes after it and what the client gets at each step, then the
 // booking form. `map` is one everyday process, step by step, with who does each step today and with AI: a scene, never a
 // client's result, so the two totals are only the rows counted (build.mjs). The Portuguese page is where Meta ads can point:
@@ -368,13 +367,13 @@ export const aiPage = {
 // `cookies` (used by the Portuguese home too: see homePage). Keep every claim true to the rest of the site.
 export const consultoriaPage = {
   en: {
-    slug: "ai-consulting",
+    slug: "ai-implementation",
     bookId: "schedule",
     areaServed: "United States",
-    name: "AI consulting",
-    title: "AI Consulting Services for Small Businesses | Adscendo",
-    description: "AI consulting for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.",
-    h1: ["AI consulting,", "start to finish."],
+    name: "AI implementation",
+    title: "AI Implementation for Small Businesses | Adscendo",
+    description: "AI implementation for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.",
+    h1: ["AI implementation,", "start to finish."],
     lede: "We learn how your company works, build the AI and follow the results.",
     ctaMain: "Schedule a meeting",
     findTitle: "It starts with an assessment.",
@@ -398,29 +397,28 @@ export const consultoriaPage = {
       ["Launch", "At first, your team approves everything the AI does. Later, only the exceptions.", "A trained team, with examples from your day to day."],
       ["Follow-up", "We put the result next to the goal and fix what falls short.", "Before and after, in numbers."],
     ],
-    faqTitle: "Questions about AI consulting.",
+    faqTitle: "Questions.",
     faq: [
-      ["What does an AI consultant do?", "An AI consultant looks at how your business runs, finds the tasks where AI saves time or money and recommends what to do first. At Adscendo, the same people also build it, connect it to your systems and train your team."],
-      ["What can AI take over in my company?", "Work that repeats: typing in orders, asking suppliers for quotes, answering customers, putting reports together. See <a href=\"/ai-automation\">AI automation</a>, <a href=\"/ai-agents\">AI agents for business</a> and the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>."],
-      ["What do you need from us?", "Someone who knows the process, a few real cases, such as old orders and messages, and access to the systems the AI will use. You don't need to understand technology."],
-      ["What is an AI readiness assessment?", "It's the first step of our consulting. We look at your processes, software and data and tell you where AI is worth it now and what to leave for later."],
-      ["My business is small. Does this make sense?", "Often, yes: in a small business, a few hours less of repetitive work each week already makes a difference. The assessment tells you whether it's worth it and where to start."],
-      ["How much does it cost?", `The first meeting is free. ${costEn}`],
-      ["Will AI replace my team?", "The idea is to take repetitive work off your team's plate, so they have more time to take care of customers, sell and solve problems. Where AI falls short, a person stays in charge."],
-      ["What about my business data?", "We decide with you which data AI can use, give it access only to what it needs, and choose tools that fit the privacy rules your business has to follow."],
+      ["What can AI do for us?", "Type in orders, ask suppliers for quotes, answer customers and put reports together. See <a href=\"/ai-automation\">AI automation</a>, <a href=\"/ai-agents\">AI agents</a> and the <a href=\"/ai-agent-for-orders\">AI agent for orders</a>."],
+      ["How much does it cost?", `From ${AE.one} for one task, or ${AE.system} connected to your ERP or CRM. Optional follow-up starts at ${AE.month} a month. WhatsApp and AI usage are separate.`],
+      ["Does it work for a small business?", "Yes. All it takes is a task that repeats and takes up your team's hours."],
+      ["What do you need from us?", "Someone who knows the process, a few real examples and access to your systems."],
+      ["Do I need to understand technology?", "No. We handle the technical side."],
+      ["What happens to my team?", "AI takes the repetitive work. Your team approves and handles the exceptions."],
+      ["What about our data?", "AI only gets access to what you authorize."],
     ],
   },
   pt: {
-    slug: "consultoria-ia",
+    slug: "implementacao-de-ia",
     bookId: "agendar",
     areaServed: "Brazil",
     pixel: true,
-    name: "Consultoria de IA",
-    title: "Consultoria de IA para empresas | Adscendo",
-    description: "Consultoria de IA para empresas, passo a passo: mapeamos como a sua equipe trabalha, mostramos o que a IA pode assumir, implantamos e acompanhamos.",
+    name: "Implementação de IA",
+    title: "Implementação de IA para empresas | Adscendo",
+    description: "Implementação de IA para empresas, passo a passo: mapeamos como a sua equipe trabalha, mostramos o que a IA pode assumir, implementamos e acompanhamos.",
     waText: "Oi Jean, vi o site da Adscendo e quero entender como aplicar IA na minha empresa.",
     // Used instead when the visit comes from an ad (site.js: the address carries fbclid or utm_).
-    waAdText: "Oi Jean, vi o anúncio sobre consultoria de IA e quero entender como aplicar na minha empresa.",
+    waAdText: "Oi Jean, vi o anúncio sobre implementação de IA e quero entender como aplicar na minha empresa.",
     // Cookie banner: the Meta Pixel loads only after "Aceitar".
     cookies: {
       label: "Cookies",
@@ -431,7 +429,7 @@ export const consultoriaPage = {
       accept: "Aceitar",
     },
     ctaWa: "Conversar no WhatsApp",
-    h1: ["Consultoria de IA", "do começo ao fim."],
+    h1: ["Implementação de IA", "do começo ao fim."],
     lede: "Entendemos como a sua empresa trabalha, criamos a IA e acompanhamos o resultado.",
     ctaMain: "Agendar uma reunião",
     findTitle: "Tudo começa pelo diagnóstico.",
@@ -455,24 +453,23 @@ export const consultoriaPage = {
       ["Entrada no ar", "No começo, a equipe aprova tudo o que a IA faz. Depois, só as exceções.", "Equipe treinada, com exemplos do dia a dia."],
       ["Acompanhamento", "Comparamos o resultado com a meta e corrigimos o que ficou abaixo.", "O antes e o depois, em números."],
     ],
-    faqTitle: "Perguntas sobre consultoria de IA.",
+    faqTitle: "Perguntas.",
     faq: [
-      ["O que faz uma consultoria de IA?", "Entende como a empresa funciona, encontra as tarefas em que a inteligência artificial economiza tempo ou dinheiro e recomenda o que fazer primeiro. Na Adscendo, quem faz o diagnóstico também cria a IA, liga aos seus sistemas e treina a equipe."],
-      ["O que a IA pode assumir na minha empresa?", "O trabalho que se repete: digitar pedidos, pedir cotações, responder clientes, montar relatórios. Veja <a href=\"/pt/automacao-com-ia\">automação com IA</a>, <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a> e o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>."],
-      ["O que vocês precisam da minha empresa?", "Alguém que conheça o processo, alguns casos reais, como pedidos e mensagens antigos, e acesso aos sistemas que a IA vai usar. Você não precisa entender de tecnologia."],
-      ["O que é o diagnóstico de IA?", "É a primeira etapa da consultoria. Olhamos os processos, os sistemas e os dados da empresa e dizemos onde a IA vale a pena agora e o que deixar para depois."],
-      ["Minha empresa é pequena. Faz sentido?", "Muitas vezes, sim: numa empresa pequena, algumas horas a menos de trabalho repetitivo por semana já fazem diferença. O diagnóstico mostra se vale a pena e por onde começar."],
-      ["Quanto custa?", `A primeira reunião é gratuita. ${costPt}`],
-      ["A IA vai substituir minha equipe?", "A ideia é tirar da equipe o trabalho repetitivo, para sobrar tempo para atender bem, vender e resolver problemas. Onde a IA não dá conta, uma pessoa continua no controle."],
-      ["E os dados da minha empresa?", "Definimos com você quais dados a IA pode usar, damos acesso só ao que ela precisa e escolhemos as ferramentas de acordo com a LGPD."],
+      ["O que a IA pode fazer?", "Digitar pedidos, pedir cotações, responder clientes e montar relatórios. Veja <a href=\"/pt/automacao-com-ia\">automação com IA</a>, <a href=\"/pt/agentes-de-ia\">agentes de IA</a> e o <a href=\"/pt/agente-de-ia-para-pedidos\">agente de IA para pedidos</a>."],
+      ["Quanto custa?", `A partir de ${AP.one} para uma tarefa, ou ${AP.system} com ligação ao seu ERP ou CRM. O acompanhamento é opcional, a partir de ${AP.month} por mês. O uso do WhatsApp e da IA é à parte.`],
+      ["Serve para empresa pequena?", "Sim. Basta ter uma tarefa que se repete e toma horas da equipe."],
+      ["O que vocês precisam da minha empresa?", "Uma pessoa que conheça o processo, alguns exemplos reais e acesso aos sistemas."],
+      ["Preciso entender de tecnologia?", "Não. A parte técnica fica conosco."],
+      ["O que muda para a equipe?", "A IA faz o trabalho repetitivo. A equipe aprova e cuida das exceções."],
+      ["E os dados da empresa?", "A IA só acessa o que você autorizar, de acordo com a LGPD."],
     ],
   },
 };
 
 // AI service guides: the AI automation page (/ai-automation, /pt/automacao-com-ia) and the AI agents guide
 // (/ai-agents, /pt/agentes-de-ia). Both answer what people search for before hiring (what it is, examples,
-// which tasks are worth it, what it costs) and lead to the AI consulting process. Linked from the AI
-// consulting page, the Services menu (automation) and each other. `service` adds a Service node to the
+// which tasks are worth it, what it costs) and lead to the AI implementation process. Linked from the AI
+// implementation page, the Services menu (automation) and each other. `service` adds a Service node to the
 // structured data; every page is an Article by Jean. Dates: change `modified` only when the content changes.
 export const aiGuides = {
   orders: {
@@ -518,7 +515,7 @@ export const aiGuides = {
           ],
         ] },
         { h: "How we implement it", p: [
-          "We time how long order entry takes today and put together a proposal for your case, with the goal the agent has to meet. It starts with your team approving every order and gains autonomy as it gets things right. The code, the accounts and the phone number stay in your company's name. See <a href=\"/ai-consulting\">how our AI consulting works</a> or the guide to <a href=\"/ai-agents\">AI agents for business</a>.",
+          "We time how long order entry takes today and put together a proposal for your case, with the goal the agent has to meet. It starts with your team approving every order and gains autonomy as it gets things right. The code, the accounts and the phone number stay in your company's name. See <a href=\"/ai-implementation\">how our AI implementation works</a> or the guide to <a href=\"/ai-agents\">AI agents for business</a>.",
         ] },
       ],
       faqTitle: "Questions about the order agent.",
@@ -571,8 +568,8 @@ export const aiGuides = {
             "Uma pessoa da equipe para aprovar os pedidos no começo.",
           ],
         ] },
-        { h: "Como implantamos", p: [
-          "Medimos quanto tempo a digitação toma hoje e montamos uma proposta para o seu caso, com a meta que o agente precisa cumprir. Ele começa com sua equipe aprovando cada pedido e ganha autonomia conforme acerta. Código, contas e número de telefone ficam no nome da sua empresa. Veja <a href=\"/pt/consultoria-ia\">como funciona nossa consultoria de IA</a> ou o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>.",
+        { h: "Como implementamos", p: [
+          "Medimos quanto tempo a digitação toma hoje e montamos uma proposta para o seu caso, com a meta que o agente precisa cumprir. Ele começa com sua equipe aprovando cada pedido e ganha autonomia conforme acerta. Código, contas e número de telefone ficam no nome da sua empresa. Veja <a href=\"/pt/implementacao-de-ia\">como funciona nossa implementação de IA</a> ou o guia de <a href=\"/pt/agentes-de-ia\">agentes de IA para empresas</a>.",
         ] },
       ],
       faqTitle: "Perguntas sobre o agente de pedidos.",
@@ -639,7 +636,7 @@ export const aiGuides = {
           "Not worth it yet: tasks that happen once a month, or decisions that need careful judgment every time. Start where the payoff is clear, and expand from there.",
         ] },
         { h: "How we work", p: [
-          "The same four steps as our <a href=\"/ai-consulting\">AI consulting</a>: an assessment of how the work happens today, a proposal put together for your case, the build with tests on real cases, and training with follow-up once it's live.",
+          "The same four steps as our <a href=\"/ai-implementation\">AI implementation</a>: an assessment of how the work happens today, a proposal put together for your case, the build with tests on real cases, and training with follow-up once it's live.",
         ] },
         { h: "What AI automation costs", p: [
           `One workflow starts at ${AE.one}. Connected to your ERP or CRM, it starts at ${AE.system}. The final price depends on how many workflows you need, the tools they connect to and how much data they handle. The first meeting is free.`,
@@ -705,7 +702,7 @@ export const aiGuides = {
           "Ainda não vale: tarefas que acontecem uma vez por mês ou decisões que pedem análise cuidadosa toda vez. Comece onde o retorno é claro e vá ampliando.",
         ] },
         { h: "Como trabalhamos", p: [
-          "As mesmas quatro etapas da nossa <a href=\"/pt/consultoria-ia\">consultoria de IA</a>: diagnóstico de como o trabalho acontece hoje, uma proposta montada para o seu caso, a implantação com testes em casos reais, e treinamento com acompanhamento depois que está no ar.",
+          "As mesmas quatro etapas da nossa <a href=\"/pt/implementacao-de-ia\">implementação de IA</a>: diagnóstico de como o trabalho acontece hoje, uma proposta montada para o seu caso, a construção com testes em casos reais, e treinamento com acompanhamento depois que está no ar.",
         ] },
         { h: "Quanto custa automatizar processos com IA", p: [
           `Um fluxo parte de ${AP.one}. Ligado ao seu ERP ou CRM, parte de ${AP.system}. O valor final depende de quantos fluxos você precisa, dos sistemas que eles usam e do volume de dados. A primeira reunião é gratuita.`,
@@ -786,7 +783,7 @@ export const aiGuides = {
           "Language models can give confident wrong answers. Good agents limit what they talk about, cite your own information, and pass anything uncertain to a person. Tell customers they're talking to an assistant, and keep sensitive data out of tools that don't need it.",
         ] },
         { h: "How we build AI agents", p: [
-          "We count how many hours one job takes today and put together a proposal for your case, with the goal the agent has to meet. Then we build the agent, connect it to your systems and start with your team approving each step. The code, the accounts and the phone number stay in your company's name. It's part of our <a href=\"/ai-consulting\">AI consulting</a>, led by Jean Menezes, who also built <a href=\"/work/prospector\">Prospector</a>, an AI tool that finds businesses and writes the first email.",
+          "We count how many hours one job takes today and put together a proposal for your case, with the goal the agent has to meet. Then we build the agent, connect it to your systems and start with your team approving each step. The code, the accounts and the phone number stay in your company's name. It's part of our <a href=\"/ai-implementation\">AI implementation</a>, led by Jean Menezes, who also built <a href=\"/work/prospector\">Prospector</a>, an AI tool that finds businesses and writes the first email.",
         ] },
       ],
       faqTitle: "Questions about AI agents.",
@@ -861,7 +858,7 @@ export const aiGuides = {
           "Modelos de linguagem podem dar respostas erradas com toda a confiança. Um bom agente limita os assuntos, usa as informações da própria empresa e passa para uma pessoa tudo o que for incerto. Avise o cliente de que ele fala com um assistente e mantenha dados sensíveis longe de ferramentas que não precisam deles.",
         ] },
         { h: "Como construímos agentes de IA", p: [
-          "Contamos quantas horas uma tarefa toma hoje e montamos uma proposta para o seu caso, com a meta que o agente precisa cumprir. Depois criamos o agente, conectamos aos seus sistemas e começamos com a sua equipe aprovando cada etapa. Código, contas e número de telefone ficam no nome da sua empresa. Faz parte da nossa <a href=\"/pt/consultoria-ia\">consultoria de IA</a>, conduzida por Jean Menezes, que também construiu o <a href=\"/pt/work/prospector\">Prospector</a>, um sistema com IA que encontra empresas e escreve o primeiro email.",
+          "Contamos quantas horas uma tarefa toma hoje e montamos uma proposta para o seu caso, com a meta que o agente precisa cumprir. Depois criamos o agente, conectamos aos seus sistemas e começamos com a sua equipe aprovando cada etapa. Código, contas e número de telefone ficam no nome da sua empresa. Faz parte da nossa <a href=\"/pt/implementacao-de-ia\">implementação de IA</a>, conduzida por Jean Menezes, que também construiu o <a href=\"/pt/work/prospector\">Prospector</a>, um sistema com IA que encontra empresas e escreve o primeiro email.",
         ] },
       ],
       faqTitle: "Perguntas sobre agentes de IA.",
@@ -1215,7 +1212,7 @@ export const servicePages = {
 };
 
 // The partner (referral) program, at /partners and /pt/parceiros. Linked from the footer only: the rest of
-// the site speaks to business owners. Led by AI consulting and implementation; websites and apps count too.
+// the site speaks to business owners. Led by AI implementation; websites and apps count too.
 // One flat rate for every service (`rate`, percent of the closed contract). The form emails Jean through
 // /api/lead; he replies with the partner materials.
 export const partnerPage = {
@@ -1232,7 +1229,7 @@ export const partnerPage = {
     ctaSecond: "How it works",
     rateHeading: "Your commission and what the client gets",
     rateLabel: "Your commission",
-    rateText: "of the total value of every <a href=\"/ai-consulting\">AI consulting and implementation</a> contract that closes.",
+    rateText: "of the total value of every <a href=\"/ai-implementation\">AI implementation</a> contract that closes.",
     services: ["Diagnosis", "Automation", "Support agents", "AI in sales", "Team training"],
     gainsLabel: "What the client gets",
     gainsTitle: "Lower costs. A more profitable business.",
@@ -1271,7 +1268,7 @@ export const partnerPage = {
       ["Is this an affiliate program?", "Not quite. There are no links or cookies to track: you introduce a business to us directly, and you earn 15% when its contract closes."],
     ],
     formTitle: "Become a partner",
-    formLede: "Fill this in and we'll email you the materials to present our AI consulting within one business day.",
+    formLede: "Fill this in and we'll email you the materials to present our AI implementation within one business day.",
     form: {
       name: "Name", email: "Email", phone: "WhatsApp or phone", work: "What do you do?", workHint: "e.g. accountant, marketing agency, social media manager",
       note: "Which businesses could you refer?", optional: "optional",
@@ -1295,7 +1292,7 @@ export const partnerPage = {
     ctaSecond: "Como funciona",
     rateHeading: "Sua comissão e o que o cliente ganha",
     rateLabel: "Sua comissão",
-    rateText: "do valor total de cada contrato de <a href=\"/pt/consultoria-ia\">consultoria e implantação de IA</a> fechado.",
+    rateText: "do valor total de cada contrato de <a href=\"/pt/implementacao-de-ia\">implementação de IA</a> fechado.",
     services: ["Diagnóstico", "Automações", "Agentes de atendimento", "IA em vendas", "Treinamento"],
     gainsLabel: "O que o cliente ganha",
     gainsTitle: "Menos custo. Mais rentabilidade.",
@@ -1324,7 +1321,7 @@ export const partnerPage = {
     ],
     faqTitle: "Perguntas",
     faq: [
-      ["Preciso entender de IA?", "Não. Você só faz a apresentação. Quem explica, faz o diagnóstico e implanta somos nós. Os materiais mostram o que a IA consegue fazer, com exemplos reais."],
+      ["Preciso entender de IA?", "Não. Você só faz a apresentação. Quem explica, faz o diagnóstico e implementa somos nós. Os materiais mostram o que a IA consegue fazer, com exemplos reais."],
       ["Quanto eu posso ganhar?", "15% de cada contrato fechado, para cada empresa que você indicar. Por exemplo, um site com integrações custa {site} no preço de lançamento, então essa indicação rende {cut} para você."],
       ["Quando eu recebo?", "Depois que o cliente paga. Se ele pagar em parcelas, você recebe 15% de cada parcela."],
       ["Como vocês sabem que a indicação é minha?", "Mande o contato antes de o cliente falar com a gente, ou peça para ele citar seu nome. Confirmamos cada indicação por email."],
@@ -1334,7 +1331,7 @@ export const partnerPage = {
       ["É um programa de afiliados?", "Não exatamente. Não tem link nem cookie para rastrear: você apresenta a empresa direto para a gente e recebe 15% quando o contrato fecha."],
     ],
     formTitle: "Quero ser parceiro",
-    formLede: "Preencha e enviamos para o seu email, em até 1 dia útil, os materiais para apresentar a consultoria de IA.",
+    formLede: "Preencha e enviamos para o seu email, em até 1 dia útil, os materiais para apresentar a implementação de IA.",
     form: {
       name: "Nome", email: "Email", phone: "WhatsApp", work: "O que você faz?", workHint: "Ex.: contador, agência de marketing, social media",
       note: "Que empresas você pensa em indicar?", optional: "opcional",
@@ -1353,7 +1350,7 @@ export const privacy = {
     slug: "privacy", title: "Privacy policy", updated: "Last updated December 23, 2026",
     lede: "What this site collects, why, and what you can ask us to do with it.",
     sections: [
-      { h: "Who we are", p: ["Adscendo is the AI implementation company of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
+      { h: "Who we are", p: ["Adscendo is the AI implementation agency of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "What we collect", p: [
         "Only what you type when you book a meeting: your name and your email. Nothing leaves the page until you confirm.",
         "We also keep the time you picked.",
@@ -1372,7 +1369,7 @@ export const privacy = {
       { h: "On your device", p: [
         "The site remembers two small preferences in your browser: light or dark mode, and whether you closed the offer banner. They stay on your device and are never sent to us.",
         "Google Analytics sets cookies (named <code>_ga</code>) to tell a returning visit from a new one; outside Europe they last up to 14 months, and in the European Economic Area, the UK and Switzerland they are not set at all. Vercel Web Analytics uses no cookies. To opt out of Google Analytics on every site, use Google's <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">opt-out add-on</a>.",
-        "Pages that receive visits from our ads on Facebook and Instagram (for now, our Portuguese AI consulting page, the Portuguese home page, where meetings are booked, and the Portuguese partner program page) also load the <b>Meta Pixel</b>, so we can see how many people arrive from an ad and how many then tap WhatsApp, book a meeting or sign up as a partner (only that it happened, never what was typed). It sets cookies (such as <code>_fbp</code>, which lasts up to 90 days) and sends Meta the page you visited, your browser and your IP address, which Meta may link to your Facebook or Instagram account under the <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Meta Privacy Policy</a>. You can change which ads you see in your Meta account's ad preferences. It loads only after you tap <b>Aceitar</b> (Accept) on the cookie notice; if you decline, nothing is sent to Meta. To change your choice, clear this site's data in your browser. No other page of the site loads it.",
+        "Pages that receive visits from our ads on Facebook and Instagram (for now, our Portuguese AI implementation page, the Portuguese home page, where meetings are booked, and the Portuguese partner program page) also load the <b>Meta Pixel</b>, so we can see how many people arrive from an ad and how many then tap WhatsApp, book a meeting or sign up as a partner (only that it happened, never what was typed). It sets cookies (such as <code>_fbp</code>, which lasts up to 90 days) and sends Meta the page you visited, your browser and your IP address, which Meta may link to your Facebook or Instagram account under the <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Meta Privacy Policy</a>. You can change which ads you see in your Meta account's ad preferences. It loads only after you tap <b>Aceitar</b> (Accept) on the cookie notice; if you decline, nothing is sent to Meta. To change your choice, clear this site's data in your browser. No other page of the site loads it.",
       ] },
       { h: "How long we keep it", p: [
         "As long as we're talking about your project, and after that only as long as the law requires for work we did together. You can ask us to delete it at any time.",
@@ -1387,7 +1384,7 @@ export const privacy = {
     slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 23 de dezembro de 2026",
     lede: "O que este site coleta, por quê, e o que você pode pedir que a gente faça com isso.",
     sections: [
-      { h: "Quem somos", p: ["A Adscendo é a empresa de implantação de IA de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
+      { h: "Quem somos", p: ["A Adscendo é a agência de implementação de IA de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "O que coletamos", p: [
         "Só o que você digita ao agendar uma reunião: seu nome e seu email. Nada sai da página até você confirmar.",
         "Guardamos também o horário escolhido.",
@@ -1406,7 +1403,7 @@ export const privacy = {
       { h: "No seu aparelho", p: [
         "O site lembra duas pequenas preferências no seu navegador: modo claro ou escuro, e se você fechou a faixa de oferta. Elas ficam no seu aparelho e nunca são enviadas para a gente.",
         "O Google Analytics grava cookies (chamados <code>_ga</code>) para distinguir uma visita de volta de uma nova; fora da Europa eles duram até 14 meses, e no Espaço Econômico Europeu, no Reino Unido e na Suíça nem são gravados. O Vercel Web Analytics não usa cookies. Para não ser contado pelo Google Analytics em nenhum site, use o <a href=\"https://tools.google.com/dlpage/gaoptout\" target=\"_blank\" rel=\"noopener\">complemento de desativação</a> do Google.",
-        "As páginas que recebem visitas dos nossos anúncios no Facebook e no Instagram (por enquanto, a de <a href=\"/pt/consultoria-ia\">consultoria de IA</a>, a página inicial em português, onde as reuniões são agendadas, e a do <a href=\"/pt/parceiros\">programa de parceiros</a>) também carregam o <b>Pixel da Meta</b>, para sabermos quantas pessoas chegaram por um anúncio e quantas tocaram no WhatsApp, marcaram uma reunião ou se cadastraram como parceiros (só que aconteceu, nunca o que foi digitado). Ele grava cookies (como o <code>_fbp</code>, que dura até 90 dias) e envia à Meta a página visitada, o seu navegador e o seu endereço IP, que a Meta pode associar à sua conta do Facebook ou do Instagram, conforme a <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Política de Privacidade da Meta</a>. Você pode mudar os anúncios que vê nas preferências de anúncios da sua conta Meta. O pixel só é carregado depois que você toca em <b>Aceitar</b> no aviso de cookies; se você recusar, nada é enviado à Meta. Para mudar a escolha, limpe os dados do site no seu navegador. Nenhuma outra página do site carrega o pixel.",
+        "As páginas que recebem visitas dos nossos anúncios no Facebook e no Instagram (por enquanto, a de <a href=\"/pt/implementacao-de-ia\">implementação de IA</a>, a página inicial em português, onde as reuniões são agendadas, e a do <a href=\"/pt/parceiros\">programa de parceiros</a>) também carregam o <b>Pixel da Meta</b>, para sabermos quantas pessoas chegaram por um anúncio e quantas tocaram no WhatsApp, marcaram uma reunião ou se cadastraram como parceiros (só que aconteceu, nunca o que foi digitado). Ele grava cookies (como o <code>_fbp</code>, que dura até 90 dias) e envia à Meta a página visitada, o seu navegador e o seu endereço IP, que a Meta pode associar à sua conta do Facebook ou do Instagram, conforme a <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Política de Privacidade da Meta</a>. Você pode mudar os anúncios que vê nas preferências de anúncios da sua conta Meta. O pixel só é carregado depois que você toca em <b>Aceitar</b> no aviso de cookies; se você recusar, nada é enviado à Meta. Para mudar a escolha, limpe os dados do site no seu navegador. Nenhuma outra página do site carrega o pixel.",
       ] },
       { h: "Por quanto tempo guardamos", p: [
         "Enquanto estivermos conversando sobre o seu projeto e, depois disso, só pelo tempo que a lei exigir para trabalhos que fizemos juntos. Você pode pedir a exclusão a qualquer momento.",

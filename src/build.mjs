@@ -16,7 +16,7 @@ const GA_ID = "G-9G2FPBFF2S";
 // ads storage is off everywhere, since the site runs no ads.
 const NO_COOKIES = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH".split(" ");
 // Meta Pixel ID, for the pages that receive Meta (Facebook, Instagram) ads traffic only: those whose copy
-// says `pixel: true` (today the Portuguese AI consulting page). It counts PageView, and Contact when a
+// says `pixel: true` (today the Portuguese AI implementation page). It counts PageView, and Contact when a
 // WhatsApp link is tapped. Empty = no pixel.
 const META_PIXEL = "906744972526359";
 // Meta domain verification for adscendo.pro, on the home page only (Meta reads it at the root).
@@ -45,7 +45,7 @@ const studiesPath = lang => `${base(lang)}/${studies[lang].slug}`;
 const COST_PUBLISHED = "2026-11-10", COST_MODIFIED = "2026-11-10";
 const costPath = lang => `${base(lang)}/${costPage[lang].slug}`;
 const partnerPath = lang => `${base(lang)}/${partnerPage[lang].slug}`;
-// Where a "Services" menu item or a home tile points: the AI page, the AI consulting page, a service page
+// Where a "Services" menu item or a home tile points: the AI page, the AI implementation page, a service page
 // or a home section.
 const toPath = (lang, to) => to === "ai" ? aiPath(lang) : to === "consultoria" ? consultoriaPath(lang) : aiGuides[to] ? guidePath(lang, to) : servicePages[to] ? servicePath(lang, to) : sectionHref(lang, to);
 // A WhatsApp link to Jean with a message already typed.
@@ -172,7 +172,7 @@ ${sheet(lang, altPath, cta)}`;
 // full width, and the tagline, contact buttons and "back to top" fade in underneath (site.js).
 // A card beside the tagline is the partner program's only link on the site (kept out of the nav, which is
 // for clients).
-// With a `cta` of its own (the Portuguese AI consulting page's WhatsApp), the footer drops its separate WhatsApp button.
+// With a `cta` of its own (the Portuguese AI implementation page's WhatsApp), the footer drops its separate WhatsApp button.
 const footer = (lang, altPath, { cta } = {}) => {
   const t = ui[lang], c = ctaLink(lang, cta);
   return `<a class="btn float-cta" href="${c.href}"${c.attrs} hidden>${c.label}</a>
@@ -256,7 +256,7 @@ const duo = (p, lang, eager) => {
   return `<div class="duo">${browser(cover(p, lang), p.host, `${d.name}, ${lang === "en" ? "desktop" : "computador"}`, eager)}${phone(coverPhone(p, lang), `${d.name}, ${lang === "en" ? "phone" : "celular"}`, eager && "eager", p.phoneBar)}</div>`;
 };
 
-// The Meta Pixel, for the pages that receive Meta ads traffic: the Portuguese AI consulting page and the
+// The Meta Pixel, for the pages that receive Meta ads traffic: the Portuguese AI implementation page and the
 // Portuguese home (where /pt/contato lands, with the booking form). It waits for consent (LGPD): nothing
 // loads from Meta until the visitor taps "Aceitar" on the cookie banner, and the choice is remembered in
 // localStorage. Without JavaScript nothing loads at all. Events: PageView; Contact on a tap on any wa.me
@@ -297,7 +297,7 @@ const bookForm = lang => {
       </form>`;
 };
 
-// The last section of the home and of the AI consulting page: the booking form, the other ways to talk and who answers.
+// The last section of the home and of the AI implementation page: the booking form, the other ways to talk and who answers.
 const meeting = (lang, attrs, about = "") => `  <section class="band contact-light" ${attrs}>
     <div class="wrap talk">
       <div class="talk-text">
@@ -333,7 +333,7 @@ const homePage = lang => {
         email: contact.email, telephone: phoneNumber, foundingDate: "2026-10-27",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Brazil" }],
         knowsLanguage: ["en", "pt-BR"],
-        knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "Workflow automation"],
+        knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI automation", "Workflow automation"],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
         hasOfferCatalog: { "@type": "OfferCatalog", name: lang === "en" ? "AI agents" : "Agentes de IA", itemListElement: [
@@ -762,7 +762,7 @@ const costPageHtml = lang => {
 };
 
 // The AI guides (aiGuides): AI automation and AI agents. An article by Jean in the cost guide's layout:
-// sections, questions and a closing call to action, under AI consulting in the breadcrumb. A page with
+// sections, questions and a closing call to action, under AI implementation in the breadcrumb. A page with
 // `service` also describes that service in its structured data.
 const guidePageHtml = (lang, key) => {
   const g = aiGuides[key], d = g[lang], path = guidePath(lang, key), altPath = guidePath(other(lang), key);
@@ -899,9 +899,9 @@ const studiesPageHtml = lang => {
 ` + footer(lang, altPath);
 };
 
-// The AI consulting page (copy and idea in content.mjs, `consultoriaPage`): how the assessment works, beside a map of one
+// The AI implementation page (copy and idea in content.mjs, `consultoriaPage`): how the assessment works, beside a map of one
 // process today and with AI; what comes next and what the client gets; questions; the booking form. Styles and the map's
-// one-time animation are in assets/consulting.css and consulting.js. Only `pixel: true` loads the Meta Pixel and its banner.
+// one-time animation are in assets/implementation.css and implementation.js. Only `pixel: true` loads the Meta Pixel and its banner.
 const consultoriaPageHtml = lang => {
   const d = consultoriaPage[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
   const lead = projects.find(p => p.slug === "prospector");
@@ -913,7 +913,7 @@ const consultoriaPageHtml = lang => {
       orgStub(), siteStub(),
       { "@type": "WebPage", "@id": abs(path), url: abs(path), name: d.title, description: d.description, inLanguage: hreflang(lang), isPartOf: { "@id": abs("/#website") }, about: { "@id": abs(`${path}#service`) } },
       {
-        "@type": "Service", "@id": abs(`${path}#service`), name: d.name, serviceType: "AI implementation consulting", url: abs(path), description: d.description, provider: org, audience: smallBusiness(lang),
+        "@type": "Service", "@id": abs(`${path}#service`), name: d.name, serviceType: "AI implementation", url: abs(path), description: d.description, provider: org, audience: smallBusiness(lang),
         areaServed: { "@type": "Country", name: d.areaServed },
       },
       { "@type": "FAQPage", "@id": abs(`${path}#faq`), inLanguage: hreflang(lang), mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
@@ -931,7 +931,7 @@ const consultoriaPageHtml = lang => {
   const m = d.map, kept = m.steps.filter(([, team]) => team).length;
   const who = ai => `<td><span class="who${ai ? " who--ai" : ""}">${ai ? m.bot : m.team}</span></td>`;
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1.join(" "), extra: `<link rel="stylesheet" href="/assets/consulting.css">\n${pixelOn ? metaPixel() : ""}` })
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1.join(" "), extra: `<link rel="stylesheet" href="/assets/implementation.css">\n${pixelOn ? metaPixel() : ""}` })
     + nav(lang, altPath, { cta: book }) + (pixelOn ? cookieBanner(d.cookies) : "") + `
 <main id="main">
   <section class="case-head wrap ask-head">
@@ -983,7 +983,7 @@ const consultoriaPageHtml = lang => {
 
 ${meeting(lang, `id="${d.bookId}"`)}
 </main>
-<script src="/assets/consulting.js" defer></script>
+<script src="/assets/implementation.js" defer></script>
 <script src="/assets/book.js" defer></script>
 ` + footer(lang, altPath, { cta: book });
 };
@@ -1012,7 +1012,7 @@ const workPageHtml = lang => {
 ` + footer(lang, altPath);
 };
 
-// The partner program, led by AI consulting: the rate, what the client gains, who we work for, who can be a partner, how it works, questions and a sign-up form that emails Jean
+// The partner program, led by AI implementation: the rate, what the client gains, who we work for, who can be a partner, how it works, questions and a sign-up form that emails Jean
 // through /api/lead (he replies with the partner materials). Reached from the footer only, so the nav's
 // launch-offer strip is off and the nav and footer buttons point to the form.
 const partnerPageHtml = lang => {
@@ -1195,7 +1195,7 @@ vercel.rewrites = LANGS.map(lang => ({
   source: `${base(lang)}/(${[...new Set(Object.values(sections).map(s => s[lang]))].join("|")})`,
   destination: homePath(lang),
 }));
-const oldPaths = LANGS.flatMap(lang => Object.entries(moved[lang]).map(([from, to]) => ({ source: `${base(lang)}/${from}`, destination: to === "work" ? workPath(lang) : toPath(lang, to), permanent: false })));
+const oldPaths = LANGS.flatMap(lang => Object.entries(moved[lang]).map(([from, to]) => ({ source: `${base(lang)}/${from}`, destination: to === "work" ? workPath(lang) : toPath(lang, to), permanent: /consult/.test(from) })));
 vercel.redirects = [...(vercel.redirects || []).filter(r => !oldPaths.some(o => o.source === r.source)), ...oldPaths];
 write("vercel.json", JSON.stringify(vercel, null, 2) + "\n");
 

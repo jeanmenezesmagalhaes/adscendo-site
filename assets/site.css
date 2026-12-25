@@ -833,7 +833,7 @@ html.js .rise.in { opacity: 1; transform: none; }
 .c-x { display: flex; justify-content: space-between; margin: 14px clamp(40px, 10vw, 120px) 0 44px; gap: 16px; font-size: var(--t-small); color: var(--graphite); }
 @media (max-width: 860px) { .chart { grid-template: "cap" auto "draw" auto "src" auto / minmax(0, 1fr); gap: 22px; } .c-col { height: 220px; } }
 
-/* ---------- the meeting section: home and AI consulting ---------- */
+/* ---------- the meeting section: home and AI implementation ---------- */
 .talk { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 88px); align-items: start; scroll-margin-top: 24px; }
 .talk .channels { margin-top: 40px; }
 @media (max-width: 860px) { .talk { grid-template-columns: minmax(0, 1fr); gap: 28px; } .talk .talk-text { display: contents; } .talk .lede { margin-top: -18px; } .book { order: 1; } .talk .channels { order: 2; margin-top: 12px; } }

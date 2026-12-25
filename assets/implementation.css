@@ -1,4 +1,4 @@
-/* The AI consulting page only. Tokens, type sizes, questions and the meeting section are in site.css. */
+/* The AI implementation page only. Tokens, type sizes, questions and the meeting section are in site.css. */
 .ask-head + .band { padding-top: clamp(64px, 8vw, 104px); }
 .ask-head .lede { max-width: 40ch; }
 
@@ -27,7 +27,7 @@
 .pmap tfoot td:last-child { padding-right: 10px; color: var(--ink); }
 .pmap-get { margin-top: 20px; padding-inline: 18px; font-size: var(--t-body); line-height: 1.45; color: var(--graphite); } .pmap-get b { font-weight: 600; color: var(--ink); }
 
-/* Before the map plays, the column with AI is empty; consulting.js fills it row by row. */
+/* Before the map plays, the column with AI is empty; implementation.js fills it row by row. */
 .pmap.wait tbody td:last-child .who { opacity: 0; transform: scale(.8); }
 .pmap .who { transition: opacity .3s ease, transform .45s var(--ease); }
 .pmap.wait tbody tr.on td:last-child .who { opacity: 1; transform: none; }

@@ -286,7 +286,7 @@ Grids are asymmetric two-column layouts (1.15fr / .85fr tiles, .9fr / 1.1fr cont
 
 The hero is centered, and so is the compare stage. Everything after them is left-aligned.
 
-The nav is sticky at 52px and translucent. Three plain links and one button, no drop-downs (user decision, 2026-12-23): AI consulting, Our work, AI studies. Language and dark mode are in the footer. Up to 940px the links move into a full-screen sheet.
+The nav is sticky at 52px and translucent. Three plain links and one button, no drop-downs (user decision, 2026-12-23): AI implementation, Our work, AI studies. Language and dark mode are in the footer. Up to 940px the links move into a full-screen sheet.
 
 Observed breakpoints are 560, 640, 720, 760, 820 and 860px. They are recorded as built, not yet consolidated.
 

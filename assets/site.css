@@ -371,9 +371,11 @@ html.js .process.staged .step.on { opacity: 1; transform: none; }
 /* ---------- contact ---------- */
 .contact { margin-top: clamp(40px, 6vw, 64px); display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
 .channels { display: grid; gap: 4px; }
-.channels a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 14px; background: var(--surface); text-decoration: none; font-size: var(--t-body); transition: background-color .2s; }
+.channels p { margin: 0; } /* a fact, not a link: no fill, no hover */
+.channels :is(a, p) { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; font-size: var(--t-body); }
+.channels a { border-radius: 14px; background: var(--surface); text-decoration: none; transition: background-color .2s; }
 .channels a:hover { background: var(--pressed); }
-.channels a span { color: var(--muted); font-size: var(--t-small); text-align: right; overflow-wrap: anywhere; }
+.channels :is(a, p) span { color: var(--muted); font-size: var(--t-small); text-align: right; overflow-wrap: anywhere; }
 .channels a:hover span { color: var(--ink); }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
 
@@ -701,8 +703,8 @@ html.js .rise.in { opacity: 1; transform: none; }
   .outro-pin { height: auto; display: block; padding: 48px 0 32px; }
   .outro-sign, .outro.in .outro-sign { display: flex; justify-content: center; transform: none; font-size: calc((100vw - 40px) / 6.9); }
   .outro-meta { position: static; margin-top: 40px; }
-  .channels a { padding: 15px 18px; }
-  .channels a span { font-size: var(--t-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .channels :is(a, p) { padding: 15px 18px; }
+  .channels :is(a, p) span { font-size: var(--t-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }
 
 /* Cookie notice (only on pages that carry the Meta Pixel). Hidden unless the visitor hasn't chosen yet. */

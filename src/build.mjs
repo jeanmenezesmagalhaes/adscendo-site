@@ -304,8 +304,9 @@ const meeting = (lang, attrs, about = "") => `  <section class="band contact-lig
         <h2 class="h2">${home[lang].contactTitle}</h2>
         <p class="lede">${home[lang].contactLede}</p>
         <div class="channels">
-          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
-          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
+          ${home[lang].contactFacts ? "" : `<a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
+          `}<a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>${(home[lang].contactFacts || []).map(([k, v]) => `
+          <p>${k}<span>${v}</span></p>`).join("")}
         </div>
         <div class="lead"${about && ` ${about}`}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${home[lang].founderRole.replace(/^F/, "f")}.</b> ${home[lang].founder}</p></div>
       </div>
@@ -321,20 +322,21 @@ const homePage = lang => {
   const org = { "@id": abs("/#org") }, founder = { "@id": abs("/#jean") };
   // Everything in the structured data is also said on the page: the services, the founder and the questions.
   const service = (name, description, url) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description, provider: org, ...(url ? { url: abs(url) } : {}) } });
-  const phoneNumber = "+" + contact.whatsappLabel.replace(/\D/g, "");
+  // Only where the page shows the number.
+  const phone = c.contactFacts ? {} : { telephone: "+" + contact.whatsappLabel.replace(/\D/g, "") };
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebSite", "@id": abs("/#website"), url: abs("/"), name: "Adscendo", inLanguage: ["en", "pt-BR"], publisher: org },
       { "@type": "WebPage", "@id": abs(path), url: abs(path), name: c.title, description: c.description, inLanguage: hreflang(lang), isPartOf: { "@id": abs("/#website") }, about: org, primaryImageOfPage: abs(image.src) },
       {
-        "@type": "ProfessionalService", ...org, name: "Adscendo", url: abs("/"), description: c.description, slogan: t.footer, address: { "@type": "PostalAddress", addressCountry: "BR" },
+        "@type": "ProfessionalService", ...org, name: "Adscendo", url: abs("/"), description: c.description, slogan: t.footer, address: { "@type": "PostalAddress", ...(c.contactFacts ? { addressLocality: "Porto Alegre" } : {}), addressCountry: "BR" },
         logo: abs("/apple-touch-icon.png"), image: abs(image.src), hasMap: contact.google,
-        email: contact.email, telephone: phoneNumber, foundingDate: "2026-10-27",
+        email: contact.email, ...phone, foundingDate: "2026-10-27",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Brazil" }],
         knowsLanguage: ["en", "pt-BR"],
         knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI automation", "Workflow automation"],
-        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
+        contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, ...phone, availableLanguage: ["English", "Portuguese"] },
         founder,
         hasOfferCatalog: { "@type": "OfferCatalog", name: lang === "en" ? "AI agents" : "Agentes de IA", itemListElement: [
           ...t.menu.services.map(x => service(x.h, x.p, toPath(lang, x.to))),

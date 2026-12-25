@@ -152,6 +152,9 @@ export const home = {
     ],
     contactTitle: "Schedule a meeting.",
     contactLede: "15 minutes by video, free of charge.",
+    // In English the contact shows where we are and when we answer instead of WhatsApp (user decision, 2026-12-25). The hours are
+    // the ones api/meeting.mjs offers (8:00 to 18:00 in São Paulo), cut to what holds in Eastern time in winter and in summer.
+    contactFacts: [["Based in", "Porto Alegre, Brazil"], ["Hours", "Mon to Fri, 7 am to 4 pm ET"]],
   },
   pt: {
     title: "Agência de Implementação de IA para Empresas | Adscendo",
@@ -232,7 +235,7 @@ export const booking = {
     booked: "Meeting booked.", bookedText: "{when}. The invite with the Google Meet link is on its way to {email}.",
     exists: "You already have a meeting with us.",
     sent: "Got it.", sentText: "We'll write to {email} within 6 hours to set the time.", askedText: "{when}. We'll confirm by email at {email} within 6 hours.",
-    failed: "That didn't go through. Message us on WhatsApp.",
+    failed: `That didn't go through. Email us at ${contact.email}.`,
     title: "Adscendo + {name}", subject: "Meeting booked: {name}", subjectOpen: "Wants a meeting: {name}",
     labels: { name: "Name", email: "Email", meeting: "Meeting", wanted: "Time wanted (not booked)", source: "Source", siteSource: "Website pages" },
   },

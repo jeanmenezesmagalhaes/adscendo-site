@@ -116,10 +116,31 @@
       <p>Tom was born to take that weight away. It is a product of Sidemed, the company of Adscendo's founder, and we built the whole operation.</p>
       <h2>Every step became software</h2>
       <table class="versus"><thead><tr><th scope="col">Step</th><th scope="col">The usual way</th><th scope="col">With Tom</th></tr></thead><tbody><tr><th scope="row">Quote</th><td data-h="The usual way">A form, then waiting for a proposal</td><td data-h="With Tom">A conversation with the AI agent</td></tr><tr><th scope="row">Payment</th><td data-h="The usual way">Someone sends the bill and checks it</td><td data-h="With Tom">All paid inside the app</td></tr><tr><th scope="row">Policy</th><td data-h="The usual way">A file lost in the inbox</td><td data-h="With Tom">Kept in the app</td></tr><tr><th scope="row">Support</th><td data-h="The usual way">In office hours, you talk to the broker, who calls the insurer</td><td data-h="With Tom">A chat, 24 hours a day. The agent answers within 10 seconds, in 3 languages</td></tr><tr><th scope="row">Cancellation</th><td data-h="The usual way">Calls and emails</td><td data-h="With Tom">Requested in the app, with a reference number</td></tr></tbody></table>
+      <figure class="chart">
+        <figcaption><b>From 50 hours to under 2</b><span>Team work for every 100 policies sold</span></figcaption>
+        <div class="c-draw c-draw--bars" aria-hidden="true"><div class="c-row"><span>By hand</span><div><i style="width:76%"></i><b>50 h</b></div></div><div class="c-row on"><span>With Tom</span><div><i style="width:2.5%"></i><b>1 h 40</b></div></div></div>
+        <p class="sr">By hand: 50 h; With Tom: 1 h 40.</p>
+        <p class="c-src"><b>Simulation.</b> Assumes 15 min per quote, 5 per payment and 10 per support request. With Tom, 1 in 10 customers still talks to a person for 10 min.</p>
+      </figure>
       <p>Coverage and claims stay with the partner insurer. And when a customer wants to talk to a person, Tom calls someone from the team.</p>
       <h2>The quote is a conversation</h2>
       <p>Tom asks where you're going and when. Then it shows the plans with prices, and you pay in a few taps.</p>
       <figure class="shot"><div class="canvas-band phones"><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/ask-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/plan-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/tom/pay-m.webp" width="780" height="1595" alt="Where to, which plan and the payment, in the same app." loading="lazy" decoding="async"></div></div></div></div><figcaption>Where to, which plan and the payment, in the same app.</figcaption></figure>
+      <h2>The hard part was not making things up</h2>
+      <p>Left alone, an AI sounds sure even when it is wrong. In insurance, a wrong answer costs the customer money. So Tom was designed around what the AI is not allowed to do.</p>
+      <ul><li><b>Prices and coverage</b> come from the quote system, never from the AI's own text.</li><li><b>The customer pays</b>, by tapping the button. The AI never confirms a payment.</li><li><b>For refunds</b>, the AI understands what happened and a program checks dates and coverage. The insurer makes the final decision.</li></ul>
+      <h2>One conversation, four specialists</h2>
+      <p>Four agents work behind Tom: sales, destination, support and refunds. Each one can only use the tools of its own job. When the subject changes, one hands the conversation to another, and the customer repeats nothing.</p>
+      <h2>146 pages, without reading them all</h2>
+      <p>The insurance rules run to 146 pages. Sending all of them to the AI for every question would be slow and expensive. We built a search that understands everyday words: the customer writes “my phone was stolen” and it finds the rule about smartphones.</p>
+      <figure class="chart">
+        <figcaption><b>The AI reads 2 pages, not 146</b><span>Pages the AI gets for each question</span></figcaption>
+        <div class="c-draw c-draw--bars" aria-hidden="true"><div class="c-row"><span>The whole document</span><div><i style="width:76%"></i><b>146</b></div></div><div class="c-row on"><span>With our search</span><div><i style="width:1%"></i><b>about 2</b></div></div></div>
+        <p class="sr">The whole document: 146; With our search: about 2.</p>
+        <p class="c-src"><b>Measured.</b> Average of 20 questions, in Portuguese, put to Tom's search in December 2026.</p>
+      </figure>
+      <h2>834 automated tests</h2>
+      <p>They check, for example, that the AI refuses a plan that is not in the quote and that a refund for an expense after the policy ended is stopped. In the latest run, in December 2026, all 834 passed.</p>
       <h2>Lower cost, higher volume</h2>
       <p>When software quotes, charges and answers, selling one more policy adds almost no work for the team. That is Tom's bet: spend less on each sale and sell travel insurance in volume.</p>
       <p>Today Tom is in early access on iPhone. Android comes next.</p>

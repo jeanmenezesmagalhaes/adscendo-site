@@ -825,7 +825,8 @@ const guidePageHtml = (lang, key) => {
 // A piece of running text (the article and the case studies): a paragraph, { id, t } one with an anchor, an array a list, { chart },
 // { steps, rows } a before-and-after table, { fig } a picture of the project `p`.
 const part = (d, p, lang) => x =>
-  x.chart ? chart(x, d)
+  x.chart ? chart(x, d.source ? d : ui[lang])
+  : x.gain ? chart(d.gain, ui[lang])
   : x.fig ? figure(x.fig, p, lang)
   : x.steps ? `<table class="versus"><thead><tr>${x.steps.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${x.rows.map(([a, was, now]) => `<tr><th scope="row">${a}</th><td data-h="${x.steps[1]}">${was}</td><td data-h="${x.steps[2]}">${now}</td></tr>`).join("")}</tbody></table>`
   : Array.isArray(x) ? `<ul>${x.map(li => `<li>${li}</li>`).join("")}</ul>`
@@ -836,7 +837,7 @@ const running = (d, p, lang) => `${d.intro.map(part(d, p, lang)).join("\n      "
 // A chart of the article, newspaper style: the finding as its title, what is counted, the drawing, the source. HTML and CSS
 // only, except the two lines of "lines". The drawing is hidden from screen readers, which get the same data as a sentence.
 const chart = (c, d) => {
-  const rows = c.rows || c.to[1], max = Math.max(...rows.map(r => r[1])), on = r => r[3] ? " on" : "", range = n => [...Array(n).keys()];
+  const rows = c.rows || (c.points ? c.names.map((n, i) => [n, c.points.at(-1)[i + 1], c.ends[i], !i]) : c.to[1]), max = Math.max(...rows.map(r => r[1])), on = r => r[3] ? " on" : "", range = n => [...Array(n).keys()];
   const y = v => +(100 - (v - 46) / 16 * 100).toFixed(1); // "lines": 46 to 62 people from bottom to top
   const draw = {
     bars: () => rows.map(r => `<div class="c-row${on(r)}"><span>${r[0]}</span><div><i style="width:${+(r[1] / max * 76).toFixed(1)}%"></i><b>${r[2]}</b></div></div>`).join(""),
@@ -844,13 +845,15 @@ const chart = (c, d) => {
     dots: () => rows.map(r => `<div class="c-set${on(r)}"><div class="c-dots">${range(100).map(n => n < r[1] ? `<i class="full"></i>` : "<i></i>").join("")}</div><p><b>${r[2]}</b> ${r[0]}</p></div>`).join(""),
     cols: () => rows.map(r => `<div class="c-col"><b>${r[2]}</b><i style="height:calc((100% - 84px) * ${+(r[1] / max).toFixed(3)})"></i><span>${r[0]}</span></div>`).join(""),
     lines: () => `<div class="c-area"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${rows.map(r => `<path class="${r[3] ? "on" : ""}" d="M0 ${y(c.from[1])}L100 ${y(r[1])}"/>`).join("")}</svg><b class="c-start" style="top:${y(c.from[1])}%">${c.from[2]}</b>${rows.map(r => `<p class="c-end${on(r)}" style="top:${y(r[1])}%"><b>${r[2]}</b> ${r[0]}</p>`).join("")}</div><div class="c-x"><span>${c.from[0]}</span><span>${c.to[0]}</span></div>`,
+    // Two lines from zero, drawn from [x, on, off] points.
+    curve: () => { const top = c.points.at(-1)[1], xs = c.points.at(-1)[0]; return `<div class="c-area c-area--curve"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${[2, 1].map(k => `<path class="${k === 1 ? "on" : ""}" d="M${c.points.map(q => `${+(q[0] / xs * 100).toFixed(1)} ${+(100 - q[k] / top * 100).toFixed(1)}`).join("L")}"/>`).join("")}</svg>${rows.map(q => `<p class="c-end${on(q)}" style="top:${+(100 - q[1] / top * 100).toFixed(1)}%"><b>${q[2]}</b> ${q[0]}</p>`).join("")}</div><div class="c-x c-x--curve"><span>${c.x[0]}</span><span>${c.x[1]}</span></div>`; },
   }[c.chart]();
   const said = c.chart === "lines" ? `${c.from[0]}: ${c.from[2]}. ${c.to[0]}: ${rows.map(r => `${r[0]}, ${r[2]}`).join("; ")}.` : `${rows.map(r => `${r[0]}: ${r[2] || "1x"}`).join("; ")}.`;
   return `<figure class="chart">
         <figcaption><b>${c.h}</b><span>${c.p}</span></figcaption>
         <div class="c-draw c-draw--${c.chart}" aria-hidden="true">${draw}</div>
         <p class="sr">${said}</p>
-        <p class="c-src">${d.source}: <a href="${c.src[1]}" target="_blank" rel="noopener">${c.src[0]}</a>.${c.note ? ` ${c.note}` : ""}</p>
+        <p class="c-src">${c.sim ? `<b>${d.simulation}.</b> ${c.sim}` : c.measured ? `<b>${d.measured}.</b> ${c.measured}` : `${d.source}: <a href="${c.src[1]}" target="_blank" rel="noopener">${c.src[0]}</a>.${c.note ? ` ${c.note}` : ""}`}</p>
       </figure>`;
 };
 
@@ -1005,10 +1008,7 @@ const workPageHtml = lang => {
     return `<article class="story">
       <div class="story-text"><h2 class="h2">${c.h}</h2><p>${c.p}</p><a class="btn btn--ghost" href="${casePath(lang, p.slug)}" aria-label="${ui[lang].readStory}: ${p[lang].name}">${ui[lang].readStory}${icon("arrow")}</a></div>
       ${duo(p, lang, n === 0)}
-      <table>
-        <thead><tr><th scope="col"><span class="sr">${d.step}</span></th><th scope="col">${d.before}</th><th scope="col">${d.now}</th></tr></thead>
-        <tbody>${c.rows.map(([h, was, is]) => `<tr><th scope="row">${h}</th><td data-l="${d.before}">${was}</td><td data-l="${d.now}">${is}</td></tr>`).join("")}</tbody>
-      </table>
+      ${chart(p[lang].gain, ui[lang])}
     </article>`;
   };
   return head({ lang, title: d.title, description: d.description, path, altPath, ld, image: ogImage(cover(projects[0], lang)), imageAlt: d.h1 }) + nav(lang, altPath, { cta: book }) + `

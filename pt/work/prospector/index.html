@@ -116,12 +116,31 @@
       <p>O Prospector faz esse trabalho. Foi a primeira coisa que a Adscendo construiu.</p>
       <h2>O que a IA assumiu</h2>
       <table class="versus"><thead><tr><th scope="col">Etapa</th><th scope="col">Na mão</th><th scope="col">Com o Prospector</th></tr></thead><tbody><tr><th scope="row">Achar empresas</th><td data-h="Na mão">Google Maps, uma por uma</td><td data-h="Com o Prospector">Escolha a cidade e o ramo, e elas aparecem no mapa</td></tr><tr><th scope="row">Estudar cada uma</th><td data-h="Na mão">Abrir site por site</td><td data-h="Com o Prospector">A IA visita o site e anota o que pode melhorar</td></tr><tr><th scope="row">Escrever</th><td data-h="Na mão">O mesmo texto para todos</td><td data-h="Com o Prospector">Um email pessoal, no idioma de cada empresa</td></tr><tr><th scope="row">Acompanhar</th><td data-h="Na mão">Planilha e memória</td><td data-h="Com o Prospector">Todos os contatos num lugar só, e a IA acompanha</td></tr></tbody></table>
+      <figure class="chart">
+        <figcaption><b>De 25 horas para pouco mais de 3</b><span>Trabalho para escrever a 100 empresas</span></figcaption>
+        <div class="c-draw c-draw--bars" aria-hidden="true"><div class="c-row"><span>Na mão</span><div><i style="width:76%"></i><b>25 h</b></div></div><div class="c-row on"><span>Com o Prospector</span><div><i style="width:10.1%"></i><b>3h20</b></div></div></div>
+        <p class="sr">Na mão: 25 h; Com o Prospector: 3h20.</p>
+        <p class="c-src"><b>Simulação.</b> Contas com 2 min para achar cada empresa, 5 para estudar o site e 8 para escrever. Com o Prospector, 2 min para revisar cada email.</p>
+      </figure>
       <h2>Tudo começa no mapa</h2>
       <p>Escolha uma cidade, um ramo e a distância. As empresas aparecem com nota, site e telefone.</p>
       <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/map.pt.webp" width="1600" height="1000" alt="Buscando dentistas num raio de 10 km do centro de Austin." loading="lazy" decoding="async"></div><figcaption>Buscando dentistas num raio de 10 km do centro de Austin.</figcaption></figure>
       <h2>O email já vem escrito</h2>
       <p>A IA escreve um email curto sobre o que encontrou no site daquela empresa. Você revisa cada um antes de sair, ou liga o piloto automático e ele envia dentro dos limites que você definir.</p>
       <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/email.pt.webp" width="1600" height="1000" alt="Um primeiro email, pronto para revisão." loading="lazy" decoding="async"></div><figcaption>Um primeiro email, pronto para revisão.</figcaption></figure>
+      <h2>Ele aprende com cada resposta</h2>
+      <p>O Prospector tem quatro jeitos de escrever. No começo, testa todos. A cada resposta que chega, usa mais o que funciona, sem parar de testar os outros.</p>
+      <figure class="chart">
+        <figcaption><b>Os mesmos emails, 55% mais respostas</b><span>Respostas recebidas em 1.000 emails</span></figcaption>
+        <div class="c-draw c-draw--curve" aria-hidden="true"><div class="c-area c-area--curve"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="" d="M0 100L10 93.5L20 87.1L30 80.6L40 74.2L50 67.7L60 61.3L70 54.8L80 48.4L90 41.9L100 35.5"/><path class="on" d="M0 100L10 92.4L20 83.4L30 73.9L40 64.1L50 54L60 43.5L70 32.6L80 21.9L90 11L100 0"/></svg><p class="c-end on" style="top:0%"><b>105</b> aprendendo</p><p class="c-end" style="top:35.5%"><b>68</b> sem aprender</p></div><div class="c-x c-x--curve"><span>0</span><span>1.000 emails</span></div></div>
+        <p class="sr">aprendendo: 105; sem aprender: 68.</p>
+        <p class="c-src"><b>Simulação.</b> Rodamos o código do Prospector 800 vezes, supondo que um jeito de escrever recebe 12% de respostas e os outros três, 5%.</p>
+      </figure>
+      <h2>Primeiro, quem tem mais chance</h2>
+      <p>Antes de escrever, ele calcula a chance de cada empresa responder, com base no ramo, nas avaliações e no contato encontrado. A conta começa com uma estimativa e se corrige com os resultados reais.</p>
+      <h2>Os limites são parte do projeto</h2>
+      <p>Uma IA que envia emails sozinha precisa saber parar.</p>
+      <ul><li><b>No máximo 3 contatos</b> com cada empresa.</li><li><b>Quem pede para sair</b> não recebe mais nada.</li><li><b>Só emails publicados</b> pela empresa. Ele nunca adivinha um endereço.</li><li><b>Começa com 10 emails por dia</b> e cresce aos poucos. Se muitos voltam, corta o limite pela metade.</li></ul>
       <h2>Você entra na hora certa</h2>
       <p>A busca, a escrita e o acompanhamento ficam com a IA. Você entra quando alguém quer conversar.</p>
       <figure class="shot"><div class="pair pair--bp"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/crm.pt.webp" width="1600" height="1000" alt="Todos os contatos, no computador e no celular." loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/crm-m.pt.webp" width="780" height="1688" alt="Todos os contatos, no computador e no celular." loading="lazy" decoding="async"></div></div></div></div><figcaption>Todos os contatos, no computador e no celular.</figcaption></figure>

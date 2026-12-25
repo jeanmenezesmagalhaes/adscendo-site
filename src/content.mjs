@@ -43,7 +43,7 @@ export const ui = {
     skip: "Skip to content",
     // Strip above the nav on the website and app pages (the prices are theirs); {p} is the largest launch discount in `quote`.
     offer: { label: "Last launch spots", text: "Our first projects are signed, and only a few spots are left at up to {p}% off.", cta: "Claim yours", close: "Close" },
-    readStory: "Read the case study",
+    simulation: "Simulation", measured: "Measured", readStory: "Read the case study",
     learnMore: "Learn more",
     back: "All case studies",
     visit: "Visit site",
@@ -71,7 +71,7 @@ export const ui = {
     menuOpen: "Abrir menu", menuClose: "Fechar menu",
     skip: "Pular para o conteúdo",
     offer: { label: "Últimas vagas de lançamento", text: "Já fechamos os primeiros projetos e restam poucas vagas com até {p}% de desconto.", cta: "Garanta a sua", close: "Fechar" },
-    readStory: "Ler o case",
+    simulation: "Simulação", measured: "Medido", readStory: "Ler o case",
     learnMore: "Saiba mais",
     back: "Todos os cases",
     visit: "Ver site",
@@ -87,21 +87,22 @@ export const ui = {
 };
 
 // The case studies page (/work, /pt/work): the three projects (user decision, 2026-12-23), Tom first. Each one shows at once what
-// changed: three steps, before and now (`card` in `projects`, a shorter version of the table in its story). Then the booking form.
+// changed, in one chart (`gain` in `projects`, repeated in its story). `sim` = a simulation, always labeled as one and with its
+// assumptions beside it (user decision, 2026-12-25); `measured` = something we ran and counted. Then the booking form.
 export const workPage = {
   en: {
     name: "Case studies",
     title: "AI case studies: Tom, Prospector and Sidemed | Adscendo",
     description: "Three operations built by Adscendo and its founder: travel insurance sold in a conversation, customers found by AI and a digital health passport.",
     h1: "Case studies.",
-    lede: "How it was before, and how it works now.", bookId: "schedule", step: "Step", before: "Before", now: "Now",
+    lede: "How it was before, and how it works now.", bookId: "schedule",
   },
   pt: {
     name: "Cases",
     title: "Cases de IA: Tom, Prospector e Sidemed | Adscendo",
     description: "Três operações construídas pela Adscendo e por seu fundador: seguro viagem vendido numa conversa, clientes encontrados por IA e um passaporte de saúde digital.",
     h1: "Cases.",
-    lede: "Como era antes e como funciona agora.", bookId: "agendar", step: "Etapa", before: "Antes", now: "Agora",
+    lede: "Como era antes e como funciona agora.", bookId: "agendar",
   },
 };
 
@@ -1438,8 +1439,8 @@ export const projects = [
       h1: ["Travel insurance,", "fully digital."],
       lede: "Tom quotes, takes the payment and looks after the customer. No paper and no forms.",
       summary: "Travel insurance from quote to support, with no paper and no forms. A Sidemed product.",
-      card: { h: "Tom: digital travel insurance.", p: "The AI agent quotes, sells and looks after the customer. A Sidemed product, built by us.",
-        rows: [["Quote", "A form and a wait", "A conversation with the AI"], ["Payment", "Someone sends the bill and checks it", "All paid inside the app"], ["Support", "Office hours, through the broker", "24 hours a day, answers within 10 seconds"]] },
+      card: { h: "Tom: digital travel insurance.", p: "The AI agent quotes, sells and looks after the customer. A Sidemed product, built by us." },
+      gain: {"chart": "bars", "h": "From 50 hours to under 2", "p": "Team work for every 100 policies sold", "rows": [["By hand", 3000, "50 h"], ["With Tom", 100, "1 h 40", 1]], "sim": "Assumes 15 min per quote, 5 per payment and 10 per support request. With Tom, 1 in 10 customers still talks to a person for 10 min."},
       seoTitle: "Tom case study: travel insurance, fully digital | Adscendo",
       description: "How Tom, a Sidemed product, turned the quote, payment and support of travel insurance into software, to spend less per sale and sell in volume.",
       intro: [
@@ -1455,12 +1456,17 @@ export const projects = [
             ["Support", "In office hours, you talk to the broker, who calls the insurer", "A chat, 24 hours a day. The agent answers within 10 seconds, in 3 languages"],
             ["Cancellation", "Calls and emails", "Requested in the app, with a reference number"],
           ] },
+          { gain: 1 },
           "Coverage and claims stay with the partner insurer. And when a customer wants to talk to a person, Tom calls someone from the team.",
         ] },
         { h: "The quote is a conversation", p: [
           "Tom asks where you're going and when. Then it shows the plans with prices, and you pay in a few taps.",
           { fig: { kind: "phones", imgs: [img("tom/ask-m.webp", 780, 1595), img("tom/plan-m.webp", 780, 1595), img("tom/pay-m.webp", 780, 1595)], cap: "Where to, which plan and the payment, in the same app." } },
         ] },
+        { h: "The hard part was not making things up", p: ["Left alone, an AI sounds sure even when it is wrong. In insurance, a wrong answer costs the customer money. So Tom was designed around what the AI is not allowed to do.", ["<b>Prices and coverage</b> come from the quote system, never from the AI's own text.", "<b>The customer pays</b>, by tapping the button. The AI never confirms a payment.", "<b>For refunds</b>, the AI understands what happened and a program checks dates and coverage. The insurer makes the final decision."]] },
+        { h: "One conversation, four specialists", p: ["Four agents work behind Tom: sales, destination, support and refunds. Each one can only use the tools of its own job. When the subject changes, one hands the conversation to another, and the customer repeats nothing."] },
+        { h: "146 pages, without reading them all", p: ["The insurance rules run to 146 pages. Sending all of them to the AI for every question would be slow and expensive. We built a search that understands everyday words: the customer writes “my phone was stolen” and it finds the rule about smartphones.", {"chart": "bars", "h": "The AI reads 2 pages, not 146", "p": "Pages the AI gets for each question", "rows": [["The whole document", 146, "146"], ["With our search", 2, "about 2", 1]], "measured": "Average of 20 questions, in Portuguese, put to Tom's search in December 2026."}] },
+        { h: "834 automated tests", p: ["They check, for example, that the AI refuses a plan that is not in the quote and that a refund for an expense after the policy ended is stopped. In the latest run, in December 2026, all 834 passed."] },
         { h: "Lower cost, higher volume", p: [
           "When software quotes, charges and answers, selling one more policy adds almost no work for the team. That is Tom's bet: spend less on each sale and sell travel insurance in volume.",
           "Today Tom is in early access on iPhone. Android comes next.",
@@ -1476,8 +1482,8 @@ export const projects = [
       h1: ["Seguro viagem,", "100% digital."],
       lede: "O Tom faz a cotação, recebe o pagamento e atende o cliente. Sem papel e sem formulário.",
       summary: "Seguro viagem da cotação ao atendimento, sem papel e sem formulário. Um produto da Sidemed.",
-      card: { h: "Tom: seguro viagem 100% digital.", p: "O agente de IA cota, vende e atende o cliente. Um produto da Sidemed, construído por nós.",
-        rows: [["Cotação", "Formulário e espera", "Uma conversa com a IA"], ["Pagamento", "Alguém manda a cobrança e confere", "Tudo pago dentro do app"], ["Atendimento", "Horário comercial, pelo corretor", "24 horas por dia, resposta em até 10 segundos"]] },
+      card: { h: "Tom: seguro viagem 100% digital.", p: "O agente de IA cota, vende e atende o cliente. Um produto da Sidemed, construído por nós." },
+      gain: {"chart": "bars", "h": "De 50 horas para menos de 2", "p": "Trabalho da equipe a cada 100 seguros vendidos", "rows": [["Na mão", 3000, "50 h"], ["Com o Tom", 100, "1h40", 1]], "sim": "Contas com 15 min por cotação, 5 por cobrança e 10 por atendimento. Com o Tom, 1 em cada 10 clientes ainda fala 10 min com uma pessoa."},
       seoTitle: "Case Tom: seguro viagem 100% digital | Adscendo",
       description: "Como o Tom, um produto da Sidemed, transformou cotação, pagamento e atendimento em sistema, para gastar menos por venda e vender em volume.",
       intro: [
@@ -1493,12 +1499,17 @@ export const projects = [
             ["Atendimento", "Em horário comercial, você fala com o corretor e ele liga para a seguradora", "Uma conversa no chat, 24 horas por dia. O agente responde em até 10 segundos, em 3 idiomas"],
             ["Cancelamento", "Ligações e emails", "Pedido no app, com protocolo"],
           ] },
+          { gain: 1 },
           "A cobertura e a análise de sinistro continuam com a seguradora parceira. E, quando o cliente quer falar com uma pessoa, o Tom chama alguém do time.",
         ] },
         { h: "A cotação é uma conversa", p: [
           "O Tom pergunta para onde você vai e quando. Depois mostra os planos com o preço, e você paga em poucos toques.",
           { fig: { kind: "phones", imgs: [img("tom/ask-m.pt.webp", 780, 1595), img("tom/plan-m.pt.webp", 780, 1595), img("tom/pay-m.pt.webp", 780, 1595)], cap: "O destino, o plano e o pagamento, no mesmo app." } },
         ] },
+        { h: "O difícil era não inventar", p: ["Uma IA solta responde com segurança mesmo quando está errada. Em seguro, uma resposta errada vira prejuízo para o cliente. Por isso, o Tom foi desenhado em torno do que a IA não pode fazer.", ["<b>Preço e cobertura</b> vêm do sistema de cotação, nunca do texto da IA.", "<b>Quem paga é a pessoa</b>, tocando no botão. A IA não confirma pagamento.", "<b>No reembolso</b>, a IA entende o que aconteceu e um programa confere datas e coberturas. A decisão final é da seguradora."]] },
+        { h: "Uma conversa, quatro especialistas", p: ["Por trás do Tom trabalham quatro agentes: vendas, destino, suporte e reembolso. Cada um só usa as ferramentas do seu trabalho. Quando o assunto muda, um passa a conversa ao outro, e o cliente não repete nada."] },
+        { h: "146 páginas, sem ler todas", p: ["As regras do seguro têm 146 páginas. Mandar tudo para a IA a cada pergunta seria lento e caro. Criamos uma busca que entende palavras do dia a dia: o cliente escreve “roubaram meu celular” e ela acha a regra sobre smartphones.", {"chart": "bars", "h": "A IA lê 2 páginas, não 146", "p": "Páginas que a IA recebe em cada pergunta", "rows": [["O documento inteiro", 146, "146"], ["Com a nossa busca", 2, "cerca de 2", 1]], "measured": "Média de 20 perguntas feitas à busca do Tom em dezembro de 2026."}] },
+        { h: "834 testes automáticos", p: ["Eles conferem, por exemplo, se a IA recusa um plano que não está na cotação e se o reembolso de um gasto feito depois do fim do seguro é barrado. Na última rodada, em dezembro de 2026, os 834 passaram."] },
         { h: "Menos custo, mais volume", p: [
           "Quando o sistema cota, cobra e atende, vender mais um seguro quase não dá mais trabalho à equipe. Essa é a aposta do Tom: gastar menos em cada venda e vender seguro viagem em volume.",
           "Hoje o Tom está em versão antecipada para iPhone. O próximo passo é o Android.",
@@ -1526,8 +1537,8 @@ export const projects = [
       h1: ["AI finds", "the customers."],
       lede: "You say who you sell to. Prospector finds the companies and writes to each one.",
       summary: "Finds companies on the map, writes to each one and calls you when someone wants to talk.",
-      card: { h: "Prospector: AI finds the customers.", p: "It finds the companies, writes to each one and calls you when someone wants to talk. Our own product.",
-        rows: [["Find companies", "Google Maps, one by one", "All on the map, by city and type"], ["Write", "The same text for everyone", "An email for each company"], ["Follow up", "A spreadsheet and memory", "The AI follows up on every contact"]] },
+      card: { h: "Prospector: AI finds the customers.", p: "It finds the companies, writes to each one and calls you when someone wants to talk. Our own product." },
+      gain: {"chart": "bars", "h": "From 25 hours to just over 3", "p": "Work to write to 100 companies", "rows": [["By hand", 1500, "25 h"], ["With Prospector", 200, "3 h 20", 1]], "sim": "Assumes 2 min to find each company, 5 to study its website and 8 to write. With Prospector, 2 min to review each email."},
       seoTitle: "Prospector case study: finding customers with AI | Adscendo",
       description: "How Prospector, Adscendo's own product, handed the search for new customers to AI: it finds companies, studies each one, writes the email and follows up.",
       intro: [
@@ -1542,6 +1553,7 @@ export const projects = [
             ["Write", "The same text for everyone", "A personal email, in each company's language"],
             ["Follow up", "A spreadsheet and memory", "Every contact in one place, and the AI follows up"],
           ] },
+          { gain: 1 },
         ] },
         { h: "It starts on the map", p: [
           "Pick a city, a type of business and a distance. The companies appear with rating, website and phone.",
@@ -1551,6 +1563,9 @@ export const projects = [
           "The AI writes a short email about what it found on that company's site. You review each one before it goes out, or turn on autopilot and it sends them within the limits you set.",
           { fig: { kind: "browser", img: img("prospector/email.webp", 1600, 1000), cap: "A first email, ready for review." } },
         ] },
+        { h: "It learns from every reply", p: ["Prospector has four ways of writing. At first it tries them all. With each reply that comes in, it uses what works more often, and never stops testing the others.", {"chart": "curve", "h": "Same emails, 55% more replies", "p": "Replies received from 1,000 emails", "points": [[0, 0, 0], [100, 8, 6.8], [200, 17.4, 13.5], [300, 27.3, 20.3], [400, 37.5, 27], [500, 48.1, 33.8], [600, 59.1, 40.5], [700, 70.5, 47.3], [800, 81.7, 54], [900, 93.1, 60.8], [1000, 104.6, 67.5]], "ends": ["105", "68"], "names": ["learning", "not learning"], "x": ["0", "1,000 emails"], "sim": "We ran Prospector's own code 800 times, assuming one way of writing gets 12% replies and the other three get 5%."}] },
+        { h: "The best chances come first", p: ["Before writing, it works out how likely each company is to reply, from its type of business, its reviews and the contact it found. The math starts from an estimate and corrects itself with real results."] },
+        { h: "The limits are part of the design", p: ["An AI that sends emails on its own has to know when to stop.", ["<b>At most 3 contacts</b> with each company.", "<b>Anyone who opts out</b> gets nothing more.", "<b>Only emails the company published</b>. It never guesses an address.", "<b>It starts at 10 emails a day</b> and grows slowly. If too many bounce, it cuts the limit in half."]] },
         { h: "You join when it matters", p: [
           "The search, the writing and the follow-up stay with the AI. You come in when someone wants to talk.",
           { fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.webp", 780, 1688), bar: "#fff" }], cap: "Every contact, on a computer and a phone." } },
@@ -1563,8 +1578,8 @@ export const projects = [
       h1: ["A IA procura", "os clientes."],
       lede: "Você diz para quem vende. O Prospector acha as empresas e escreve para cada uma.",
       summary: "Acha empresas no mapa, escreve para cada uma e chama você quando alguém quer conversar.",
-      card: { h: "Prospector: a IA procura os clientes.", p: "Acha as empresas, escreve para cada uma e chama você quando alguém quer conversar. Um produto nosso.",
-        rows: [["Achar empresas", "Google Maps, uma por uma", "Todas no mapa, por cidade e ramo"], ["Escrever", "O mesmo texto para todos", "Um email para cada empresa"], ["Acompanhar", "Planilha e memória", "A IA acompanha cada contato"]] },
+      card: { h: "Prospector: a IA procura os clientes.", p: "Acha as empresas, escreve para cada uma e chama você quando alguém quer conversar. Um produto nosso." },
+      gain: {"chart": "bars", "h": "De 25 horas para pouco mais de 3", "p": "Trabalho para escrever a 100 empresas", "rows": [["Na mão", 1500, "25 h"], ["Com o Prospector", 200, "3h20", 1]], "sim": "Contas com 2 min para achar cada empresa, 5 para estudar o site e 8 para escrever. Com o Prospector, 2 min para revisar cada email."},
       seoTitle: "Case Prospector: achar clientes com IA | Adscendo",
       description: "Como o Prospector, produto da Adscendo, passou a busca por clientes para a IA: ele acha as empresas, estuda cada uma, escreve o email e acompanha.",
       intro: [
@@ -1579,6 +1594,7 @@ export const projects = [
             ["Escrever", "O mesmo texto para todos", "Um email pessoal, no idioma de cada empresa"],
             ["Acompanhar", "Planilha e memória", "Todos os contatos num lugar só, e a IA acompanha"],
           ] },
+          { gain: 1 },
         ] },
         { h: "Tudo começa no mapa", p: [
           "Escolha uma cidade, um ramo e a distância. As empresas aparecem com nota, site e telefone.",
@@ -1588,6 +1604,9 @@ export const projects = [
           "A IA escreve um email curto sobre o que encontrou no site daquela empresa. Você revisa cada um antes de sair, ou liga o piloto automático e ele envia dentro dos limites que você definir.",
           { fig: { kind: "browser", img: img("prospector/email.pt.webp", 1600, 1000), cap: "Um primeiro email, pronto para revisão." } },
         ] },
+        { h: "Ele aprende com cada resposta", p: ["O Prospector tem quatro jeitos de escrever. No começo, testa todos. A cada resposta que chega, usa mais o que funciona, sem parar de testar os outros.", {"chart": "curve", "h": "Os mesmos emails, 55% mais respostas", "p": "Respostas recebidas em 1.000 emails", "points": [[0, 0, 0], [100, 8, 6.8], [200, 17.4, 13.5], [300, 27.3, 20.3], [400, 37.5, 27], [500, 48.1, 33.8], [600, 59.1, 40.5], [700, 70.5, 47.3], [800, 81.7, 54], [900, 93.1, 60.8], [1000, 104.6, 67.5]], "ends": ["105", "68"], "names": ["aprendendo", "sem aprender"], "x": ["0", "1.000 emails"], "sim": "Rodamos o código do Prospector 800 vezes, supondo que um jeito de escrever recebe 12% de respostas e os outros três, 5%."}] },
+        { h: "Primeiro, quem tem mais chance", p: ["Antes de escrever, ele calcula a chance de cada empresa responder, com base no ramo, nas avaliações e no contato encontrado. A conta começa com uma estimativa e se corrige com os resultados reais."] },
+        { h: "Os limites são parte do projeto", p: ["Uma IA que envia emails sozinha precisa saber parar.", ["<b>No máximo 3 contatos</b> com cada empresa.", "<b>Quem pede para sair</b> não recebe mais nada.", "<b>Só emails publicados</b> pela empresa. Ele nunca adivinha um endereço.", "<b>Começa com 10 emails por dia</b> e cresce aos poucos. Se muitos voltam, corta o limite pela metade."]] },
         { h: "Você entra na hora certa", p: [
           "A busca, a escrita e o acompanhamento ficam com a IA. Você entra quando alguém quer conversar.",
           { fig: { kind: "pair", items: [{ kind: "browser", img: img("prospector/crm.pt.webp", 1600, 1000) }, { kind: "phone", img: img("prospector/crm-m.pt.webp", 780, 1688), bar: "#fff" }], cap: "Todos os contatos, no computador e no celular." } },
@@ -1613,8 +1632,8 @@ export const projects = [
       h1: ["A passport", "for your health."],
       lede: "Allergies, medication and exams on your phone, in the doctor's language.",
       summary: "Your medical history on your phone, in the doctor's language. Used in 17 countries.",
-      card: { h: "Sidemed: your health on your phone.", p: "Your medical history in the doctor's language. Created by Adscendo's founder and used in 17 countries.",
-        rows: [["Keep", "Exams in drawers", "Everything in one place"], ["Translate", "Explaining from memory", "English, Spanish or Portuguese"], ["Show", "Papers and photos", "A QR code the doctor opens"]] },
+      card: { h: "Sidemed: your health on your phone.", p: "Your medical history in the doctor's language. Created by Adscendo's founder and used in 17 countries." },
+      gain: {"chart": "bars", "h": "From over 2 hours to 5 minutes", "p": "Time to show 20 exams to a doctor abroad", "rows": [["By hand", 140, "2 h 20"], ["With Sidemed", 5, "5 min", 1]], "sim": "Assumes 2 min to find each exam and 5 to translate it. With Sidemed the exams are already in the app: 5 min to choose and show them."},
       seoTitle: "Sidemed case study: a digital health passport | Adscendo",
       description: "How Sidemed, a free app used in 17 countries, turned papers and exams kept in drawers into a health passport any doctor can read.",
       intro: [
@@ -1629,6 +1648,7 @@ export const projects = [
             ["Show", "Papers and photos", "A QR code the doctor opens without installing anything"],
             ["Protect", "A photo left on someone else's phone", "You choose what the doctor sees and for how long"],
           ] },
+          { gain: 1 },
         ] },
         { h: "One page for the doctor", p: [
           "The doctor gets everything on one page, with allergies first.",
@@ -1646,8 +1666,8 @@ export const projects = [
       h1: ["Um passaporte", "para a sua saúde."],
       lede: "Alergias, remédios e exames no celular, no idioma do médico.",
       summary: "Seu histórico de saúde no celular, no idioma do médico. Usada em 17 países.",
-      card: { h: "Sidemed: sua saúde no celular.", p: "Seu histórico médico no idioma do médico. Criada pelo fundador da Adscendo e usada em 17 países.",
-        rows: [["Guardar", "Exames na gaveta", "Tudo num lugar só"], ["Traduzir", "Explicar de memória", "Inglês, espanhol ou português"], ["Mostrar", "Papéis e fotos", "Um QR code que o médico abre"]] },
+      card: { h: "Sidemed: sua saúde no celular.", p: "Seu histórico médico no idioma do médico. Criada pelo fundador da Adscendo e usada em 17 países." },
+      gain: {"chart": "bars", "h": "De mais de 2 horas para 5 minutos", "p": "Tempo para mostrar 20 exames a um médico de outro país", "rows": [["Na mão", 140, "2h20"], ["Com a Sidemed", 5, "5 min", 1]], "sim": "Contas com 2 min para achar cada exame e 5 para traduzir. Com a Sidemed, os exames já estão no app: 5 min para escolher e mostrar."},
       seoTitle: "Case Sidemed: um passaporte de saúde digital | Adscendo",
       description: "Como a Sidemed, um app grátis usado em 17 países, transformou papéis e exames guardados na gaveta em um passaporte de saúde que qualquer médico lê.",
       intro: [
@@ -1662,6 +1682,7 @@ export const projects = [
             ["Mostrar", "Papéis e fotos", "Um QR code que o médico abre sem instalar nada"],
             ["Proteger", "Uma foto que fica no celular de outra pessoa", "Você escolhe o que o médico vê e por quanto tempo"],
           ] },
+          { gain: 1 },
         ] },
         { h: "Uma página para o médico", p: [
           "O médico recebe tudo em uma página, com as alergias em primeiro lugar.",

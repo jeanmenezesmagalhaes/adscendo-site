@@ -30,8 +30,8 @@ To add a project: add an entry to `projects` in `src/content.mjs`, put its scree
 index.html, work/<slug>/index.html         English pages (generated)
 pt/index.html, pt/work/<slug>/index.html   Portuguese pages (generated)
 ai/, pt/ia/                                AI optimization page: new website + GEO, prices, free AI check (generated from `aiPage` in src/content.mjs; linked from the home SEO section)
-websites/, apps/, pt/sites/, pt/apps/     Service pages: what's included, how we work, work, prices, questions (generated from `servicePages` in src/content.mjs; linked from the footer and the AI consulting page)
-ai-agent-for-orders/, pt/agente-de-ia-para-pedidos/   The order agent, step by step with sample data (generated from `aiGuides.orders`; linked from the home, the AI guides and consulting)
+websites/, apps/, pt/sites/, pt/apps/     Service pages: what's included, how we work, work, prices, questions (generated from `servicePages` in src/content.mjs; linked from the footer and the AI implementation page)
+ai-agent-for-orders/, pt/agente-de-ia-para-pedidos/   The order agent, step by step with sample data (generated from `aiGuides.orders`; linked from the home, the AI guides and AI implementation)
 partners/, pt/parceiros/                   AI partner program: 15% per closed contract (AI first; websites and apps count too), sign-up form to /api/lead (generated from `partnerPage` in src/content.mjs; linked in the footer only)
 privacy/, pt/privacidade/                  Privacy policy (generated from `privacy` in src/content.mjs; linked in the footer and on Google's sign-in screen)
 src/content.mjs                            All copy, EN and PT
@@ -40,12 +40,13 @@ brand/                                     Visual identity v2: guide (html, pdf)
 src/serve.mjs                              Local server with the production URL rules
 assets/site.css, assets/site.js            Shared styles and script
 assets/home.css, assets/home.js            The home only: city hero layout, areas and their example screens, method, work tiles
+assets/implementation.css, assets/implementation.js   The AI implementation page only: the map of one process (today and with AI) and the steps
 assets/city.js                             The home hero: plays the city film, which follows light and dark, and blinks its windows at night (no library)
 assets/city/                               The city film: day and night loops, dusk and dawn between them, and a still of day and night (-tall for phones)
 assets/demo/                               Video of the Prospector demo (the old home hero; no page uses it now)
 assets/demo.js                             The live Prospector demo the video is filmed from (sample data only; pages don't load it)
 src/record-demo.mjs                        Films assets/demo.js into assets/demo/ (see below)
-assets/book.js                             Booking form on the home page: day, time, name, email. Books on Jean's calendar (/api/meeting) and emails the summary (/api/lead)
+assets/book.js                             Booking form on the home and the AI implementation page: day, time, name, email. Books on Jean's calendar (/api/meeting) and emails the summary (/api/lead)
 api/lead.mjs                               Vercel function: emails the booking's summary to Jean through Resend
 api/meeting.mjs                            Vercel function: free times on Jean's Google Calendar, and booking a call
 assets/work/                               Project screenshots (.webp)

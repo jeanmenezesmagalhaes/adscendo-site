@@ -80,13 +80,18 @@
     },
     {
       "source": "/how-we-work",
-      "destination": "/ai-consulting",
+      "destination": "/ai-implementation",
       "permanent": false
     },
     {
       "source": "/faq",
       "destination": "/ai-agents",
       "permanent": false
+    },
+    {
+      "source": "/ai-consulting",
+      "destination": "/ai-implementation",
+      "permanent": true
     },
     {
       "source": "/work/minha-companhia",
@@ -115,13 +120,18 @@
     },
     {
       "source": "/pt/como-trabalhamos",
-      "destination": "/pt/consultoria-ia",
+      "destination": "/pt/implementacao-de-ia",
       "permanent": false
     },
     {
       "source": "/pt/perguntas",
       "destination": "/pt/agentes-de-ia",
       "permanent": false
+    },
+    {
+      "source": "/pt/consultoria-ia",
+      "destination": "/pt/implementacao-de-ia",
+      "permanent": true
     },
     {
       "source": "/pt/work/minha-companhia",

@@ -16,7 +16,7 @@ const GA_ID = "G-9G2FPBFF2S";
 // ads storage is off everywhere, since the site runs no ads.
 const NO_COOKIES = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE GB CH".split(" ");
 // Meta Pixel ID, for the pages that receive Meta (Facebook, Instagram) ads traffic only: those whose copy
-// says `pixel: true` (today the Portuguese AI consulting page). It counts PageView, and Contact when a
+// says `pixel: true` (today the Portuguese AI implementation page). It counts PageView, and Contact when a
 // WhatsApp link is tapped. Empty = no pixel.
 const META_PIXEL = "906744972526359";
 // Meta domain verification for adscendo.pro, on the home page only (Meta reads it at the root).
@@ -45,7 +45,7 @@ const studiesPath = lang => `${base(lang)}/${studies[lang].slug}`;
 const COST_PUBLISHED = "2026-11-10", COST_MODIFIED = "2026-11-10";
 const costPath = lang => `${base(lang)}/${costPage[lang].slug}`;
 const partnerPath = lang => `${base(lang)}/${partnerPage[lang].slug}`;
-// Where a "Services" menu item or a home tile points: the AI page, the AI consulting page, a service page
+// Where a "Services" menu item or a home tile points: the AI page, the AI implementation page, a service page
 // or a home section.
 const toPath = (lang, to) => to === "ai" ? aiPath(lang) : to === "consultoria" ? consultoriaPath(lang) : aiGuides[to] ? guidePath(lang, to) : servicePages[to] ? servicePath(lang, to) : sectionHref(lang, to);
 // A WhatsApp link to Jean with a message already typed.
@@ -172,7 +172,7 @@ ${sheet(lang, altPath, cta)}`;
 // full width, and the tagline, contact buttons and "back to top" fade in underneath (site.js).
 // A card beside the tagline is the partner program's only link on the site (kept out of the nav, which is
 // for clients).
-// With a `cta` of its own (the Portuguese AI consulting page's WhatsApp), the footer drops its separate WhatsApp button.
+// With a `cta` of its own (the Portuguese AI implementation page's WhatsApp), the footer drops its separate WhatsApp button.
 const footer = (lang, altPath, { cta } = {}) => {
   const t = ui[lang], c = ctaLink(lang, cta);
   return `<a class="btn float-cta" href="${c.href}"${c.attrs} hidden>${c.label}</a>
@@ -256,7 +256,7 @@ const duo = (p, lang, eager) => {
   return `<div class="duo">${browser(cover(p, lang), p.host, `${d.name}, ${lang === "en" ? "desktop" : "computador"}`, eager)}${phone(coverPhone(p, lang), `${d.name}, ${lang === "en" ? "phone" : "celular"}`, eager && "eager", p.phoneBar)}</div>`;
 };
 
-// The Meta Pixel, for the pages that receive Meta ads traffic: the Portuguese AI consulting page and the
+// The Meta Pixel, for the pages that receive Meta ads traffic: the Portuguese AI implementation page and the
 // Portuguese home (where /pt/contato lands, with the booking form). It waits for consent (LGPD): nothing
 // loads from Meta until the visitor taps "Aceitar" on the cookie banner, and the choice is remembered in
 // localStorage. Without JavaScript nothing loads at all. Events: PageView; Contact on a tap on any wa.me
@@ -297,6 +297,22 @@ const bookForm = lang => {
       </form>`;
 };
 
+// The last section of the home and of the AI implementation page: the booking form, the other ways to talk and who answers.
+const meeting = (lang, attrs, about = "") => `  <section class="band contact-light" ${attrs}>
+    <div class="wrap talk">
+      <div class="talk-text">
+        <h2 class="h2">${home[lang].contactTitle}</h2>
+        <p class="lede">${home[lang].contactLede}</p>
+        <div class="channels">
+          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
+          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
+        </div>
+        <div class="lead"${about && ` ${about}`}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${home[lang].founderRole.replace(/^F/, "f")}.</b> ${home[lang].founder}</p></div>
+      </div>
+      ${bookForm(lang)}
+    </div>
+  </section>`;
+
 // The home page (copy and idea in content.mjs, `home`). Its own styles are in assets/home.css; the city is real
 // footage (assets/city.js) over a still picture of it, one per theme and per screen shape (assets/city/).
 const homePage = lang => {
@@ -317,7 +333,7 @@ const homePage = lang => {
         email: contact.email, telephone: phoneNumber, foundingDate: "2026-10-27",
         areaServed: [{ "@type": "Country", name: "United States" }, { "@type": "Country", name: "Brazil" }],
         knowsLanguage: ["en", "pt-BR"],
-        knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI consulting", "AI automation", "Workflow automation"],
+        knowsAbout: ["AI agents", "Custom AI agents", "Artificial intelligence", "AI implementation", "AI automation", "Workflow automation"],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", email: contact.email, telephone: phoneNumber, availableLanguage: ["English", "Portuguese"] },
         founder,
         hasOfferCatalog: { "@type": "OfferCatalog", name: lang === "en" ? "AI agents" : "Agentes de IA", itemListElement: [
@@ -375,20 +391,7 @@ const homePage = lang => {
     </div>
   </section>
 
-  <section class="band contact-light" ${sectionAttrs(lang, "contact")}>
-    <div class="wrap talk">
-      <div class="talk-text">
-        <h2 class="h2">${c.contactTitle}</h2>
-        <p class="lede">${c.contactLede}</p>
-        <div class="channels">
-          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>${contact.whatsappLabel}</span></a>
-          <a href="mailto:${contact.email}">Email<span>${contact.email}</span></a>
-        </div>
-        <div class="lead" ${sectionAttrs(lang, "about")}>${founderPhoto ? `<img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy">` : ""}<p><b>Jean Menezes, ${c.founderRole.replace(/^F/, "f")}.</b> ${c.founder}</p></div>
-      </div>
-      ${bookForm(lang)}
-    </div>
-  </section>
+${meeting(lang, sectionAttrs(lang, "contact"), sectionAttrs(lang, "about"))}
 </main>
 <script src="/assets/city.js" defer></script>
 <script src="/assets/home.js" defer></script>
@@ -759,7 +762,7 @@ const costPageHtml = lang => {
 };
 
 // The AI guides (aiGuides): AI automation and AI agents. An article by Jean in the cost guide's layout:
-// sections, questions and a closing call to action, under AI consulting in the breadcrumb. A page with
+// sections, questions and a closing call to action, under AI implementation in the breadcrumb. A page with
 // `service` also describes that service in its structured data.
 const guidePageHtml = (lang, key) => {
   const g = aiGuides[key], d = g[lang], path = guidePath(lang, key), altPath = guidePath(other(lang), key);
@@ -896,12 +899,11 @@ const studiesPageHtml = lang => {
 ` + footer(lang, altPath);
 };
 
-// The AI consulting landing page: problem, what the consulting does, how it works, real projects, who runs
-// it, questions and a closing call to action. With `waText` (Portuguese, for Meta ads) every main button
-// opens WhatsApp; without it (English) they go to the booking form, plus email. Only `pixel: true` loads
-// the Meta Pixel and its cookie banner.
+// The AI implementation page (copy and idea in content.mjs, `consultoriaPage`): how the assessment works, beside a map of one
+// process today and with AI; what comes next and what the client gets; questions; the booking form. Styles and the map's
+// one-time animation are in assets/implementation.css and implementation.js. Only `pixel: true` loads the Meta Pixel and its banner.
 const consultoriaPageHtml = lang => {
-  const d = consultoriaPage[lang], t = ui[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
+  const d = consultoriaPage[lang], path = consultoriaPath(lang), altPath = consultoriaPath(other(lang));
   const lead = projects.find(p => p.slug === "prospector");
   const image = ogImage(cover(lead, lang));
   const org = { "@id": abs("/#org") };
@@ -911,7 +913,7 @@ const consultoriaPageHtml = lang => {
       orgStub(), siteStub(),
       { "@type": "WebPage", "@id": abs(path), url: abs(path), name: d.title, description: d.description, inLanguage: hreflang(lang), isPartOf: { "@id": abs("/#website") }, about: { "@id": abs(`${path}#service`) } },
       {
-        "@type": "Service", "@id": abs(`${path}#service`), name: d.name, serviceType: "AI implementation consulting", url: abs(path), description: d.description, provider: org, audience: smallBusiness(lang),
+        "@type": "Service", "@id": abs(`${path}#service`), name: d.name, serviceType: "AI implementation", url: abs(path), description: d.description, provider: org, audience: smallBusiness(lang),
         areaServed: { "@type": "Country", name: d.areaServed },
       },
       { "@type": "FAQPage", "@id": abs(`${path}#faq`), inLanguage: hreflang(lang), mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
@@ -921,77 +923,52 @@ const consultoriaPageHtml = lang => {
       ] },
     ],
   };
-  // Every WhatsApp button carries the same message, so the conversation shows where the visitor came from. The
-  // href works without JavaScript; the Meta Pixel counts a tap on any wa.me link as Contact. Without
-  // `waText` the main button is the site's booking form, and the nav and footer keep their usual buttons.
-  const wa = d.waText && waHref(d.waText), out = ` target="_blank" rel="noopener"`;
-  const waAd = d.waAdText ? ` data-wa-ad="${esc(d.waAdText)}"` : "";
-  const main = wa ? { href: wa, label: d.ctaWa, attrs: out } : { href: sectionHref(lang, "contact"), label: d.ctaMain, attrs: "" };
-  const mainBtn = (label = main.label, cls = "btn") => `<a class="${cls}" href="${main.href}"${main.attrs}${waAd}>${label}</a>`;
+  // The WhatsApp button's message shows where the visitor came from (site.js swaps it for visits from an ad), and the Meta Pixel
+  // counts a tap on it as Contact.
+  const wa = d.waText ? `<a class="btn btn--ghost" href="${waHref(d.waText)}" target="_blank" rel="noopener" data-wa-ad="${esc(d.waAdText)}">${d.ctaWa}</a>` : "";
+  const book = { href: `#${d.bookId}`, label: d.ctaMain, attrs: "" };
   const pixelOn = d.pixel && META_PIXEL;
-  const pixel = pixelOn ? metaPixel() : "", banner = pixelOn ? cookieBanner(d.cookies) : "";
-  const card = ([h, p]) => `<article class="tile"><h3>${h}</h3><p>${p}</p></article>`;
-  const work = consultoriaPage.work.map(slug => projects.find(p => p.slug === slug)).map(p => projCard(p, lang)).join("\n      ");
-  const steps = d.how.map(([h, s], n) => `<li class="step"><p class="num">${String(n + 1).padStart(2, "0")}</p><h3>${h}</h3><p>${s}</p></li>`).join("\n          ");
+  const m = d.map, kept = m.steps.filter(([, team]) => team).length;
+  const who = ai => `<td><span class="who${ai ? " who--ai" : ""}">${ai ? m.bot : m.team}</span></td>`;
   const questions = d.faq.map(([q, a], n) => `<details name="faq"${n ? "" : " open"}><summary><h3>${q}</h3>${icon("plus")}</summary><p>${a}</p></details>`).join("\n        ");
-  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1, extra: pixel })
-    + nav(lang, altPath) + banner + `
+  return head({ lang, title: d.title, description: d.description, path, altPath, ld, image, imageAlt: d.h1.join(" "), extra: `<link rel="stylesheet" href="/assets/implementation.css">\n${pixelOn ? metaPixel() : ""}` })
+    + nav(lang, altPath, { cta: book }) + (pixelOn ? cookieBanner(d.cookies) : "") + `
 <main id="main">
-  <section class="case-head wrap">
-    <p class="eyebrow">${d.eyebrow}</p>
-    <h1>${d.h1}</h1>
+  <section class="case-head wrap ask-head">
+    <h1>${d.h1[0]} <br>${d.h1[1]}</h1>
     <p class="lede">${d.lede}</p>
-    <div class="actions-row">${mainBtn()}<a class="btn btn--ghost" href="#${d.howId}">${d.ctaHow}</a></div>
-    ${duo(lead, lang, true)}
-    <p class="find-note">${d.heroNote}</p>
-  </section>
-
-  <section class="band band--gray">
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">${d.problemTitle.replace(". ", ".<br>")}</h2>
-      <p class="lede">${d.problemLede}</p>
-      <div class="tiles tiles--plain">
-        ${d.problems.map(card).join("\n        ")}
-      </div>
-    </div>
+    <div class="actions-row"><a class="btn" href="${book.href}">${book.label}</a>${wa}</div>
   </section>
 
   <section class="band">
-    <div class="wrap" data-rise=".h2, .lede, .tile">
-      <h2 class="h2">${d.doTitle}</h2>
-      <p class="lede">${d.doLede}</p>
-      <div class="tiles tiles--plain">
-        ${d.do.map(card).join("\n        ")}
+    <div class="wrap diag" data-rise=".diag-text > *, .pmap">
+      <div class="diag-text">
+        <h2 class="h2">${d.findTitle}</h2>
+        <p class="lede">${d.findLede}</p>
+        <ol class="diag-list">
+          ${d.find.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n          ")}
+        </ol>
+      </div>
+      <div class="pmap" data-map>
+        <table>
+          <caption>${m.title}</caption>
+          <thead><tr><th scope="col"><span class="sr">${m.step}</span></th><th scope="col">${m.today}</th><th scope="col">${m.ai}</th></tr></thead>
+          <tbody>
+            ${m.steps.map(([s, team]) => `<tr><th scope="row">${s}</th>${who(false)}${who(!team)}</tr>`).join("\n            ")}
+          </tbody>
+          <tfoot><tr><th scope="row">${m.total}</th><td>${m.steps.length}</td><td>${kept}</td></tr></tfoot>
+        </table>
+        <p class="pmap-get">${d.findGet}</p>
       </div>
     </div>
   </section>
 
-  <section class="band band--gray" id="${d.howId}">
-    <div class="wrap" data-rise=".h2, .lede, .step, .section-cta">
-      <h2 class="h2">${d.howTitle}</h2>
-      <p class="lede">${d.howLede}</p>
-      <ol class="steps steps--2">
-          ${steps}
-      </ol>
-      <p class="section-cta">${mainBtn(d.howCta)}</p>
-    </div>
-  </section>
-
-  <section class="band" id="${d.workId}">
-    <div class="wrap" data-rise=".h2, .lede, .proj">
-      <h2 class="h2">${d.workTitle}</h2>
-      <p class="lede">${d.workLede}</p>
-      <ul class="projects">
-      ${work}
-      </ul>
-    </div>
-  </section>
-
   <section class="band band--gray">
-    <div class="wrap founder" data-rise=".portrait, .h2, .body">
-      ${founderPhoto ? `<figure class="portrait"><img src="${founderPhoto}" alt="Jean Menezes" width="840" height="1050" loading="lazy"><figcaption><b>Jean Menezes</b><span>${home[lang].founderRole}</span></figcaption></figure>` : ""}
-      <h2 class="h2">${d.aboutTitle}</h2>
-      <div class="body">${d.about.map(p => `<p>${p}</p>`).join("")}<p class="actions-row">${mainBtn()}</p></div>
+    <div class="wrap" data-rise=".h2, .after li">
+      <h2 class="h2">${d.nextTitle}</h2>
+      <ol class="after">
+        ${d.next.map(([h, p, get]) => `<li><h3>${h}</h3><p>${p}</p><p class="gets"><span>${d.getLabel}</span> ${get}</p></li>`).join("\n        ")}
+      </ol>
     </div>
   </section>
 
@@ -1004,14 +981,11 @@ const consultoriaPageHtml = lang => {
     </div>
   </section>
 
-  <section class="band band--black">
-    <div class="wrap cta-strip" data-rise>
-      <div><h2 class="h2">${d.ctaTitle}</h2><p class="lede">${d.ctaText}</p></div>
-      <div class="actions-row">${mainBtn()}<a class="btn btn--ghost" href="mailto:${contact.email}?subject=${encodeURIComponent(d.name)}">${d.ctaEmail}</a></div>
-    </div>
-  </section>
+${meeting(lang, `id="${d.bookId}"`)}
 </main>
-` + footer(lang, altPath, { cta: wa ? main : undefined });
+<script src="/assets/implementation.js" defer></script>
+<script src="/assets/book.js" defer></script>
+` + footer(lang, altPath, { cta: book });
 };
 
 // The case studies page: the three projects as wide cards, Tom first and larger.
@@ -1038,7 +1012,7 @@ const workPageHtml = lang => {
 ` + footer(lang, altPath);
 };
 
-// The partner program, led by AI consulting: the rate, what the client gains, who we work for, who can be a partner, how it works, questions and a sign-up form that emails Jean
+// The partner program, led by AI implementation: the rate, what the client gains, who we work for, who can be a partner, how it works, questions and a sign-up form that emails Jean
 // through /api/lead (he replies with the partner materials). Reached from the footer only, so the nav's
 // launch-offer strip is off and the nav and footer buttons point to the form.
 const partnerPageHtml = lang => {
@@ -1221,7 +1195,7 @@ vercel.rewrites = LANGS.map(lang => ({
   source: `${base(lang)}/(${[...new Set(Object.values(sections).map(s => s[lang]))].join("|")})`,
   destination: homePath(lang),
 }));
-const oldPaths = LANGS.flatMap(lang => Object.entries(moved[lang]).map(([from, to]) => ({ source: `${base(lang)}/${from}`, destination: to === "work" ? workPath(lang) : toPath(lang, to), permanent: false })));
+const oldPaths = LANGS.flatMap(lang => Object.entries(moved[lang]).map(([from, to]) => ({ source: `${base(lang)}/${from}`, destination: to === "work" ? workPath(lang) : toPath(lang, to), permanent: /consult/.test(from) })));
 vercel.redirects = [...(vercel.redirects || []).filter(r => !oldPaths.some(o => o.source === r.source)), ...oldPaths];
 write("vercel.json", JSON.stringify(vercel, null, 2) + "\n");
 

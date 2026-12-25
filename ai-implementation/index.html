@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Implementation for Small Businesses | Adscendo</title>
+<meta name="description" content="AI implementation for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.">
+<meta property="og:site_name" content="Adscendo">
+<meta property="og:title" content="AI Implementation for Small Businesses | Adscendo">
+<meta property="og:description" content="AI implementation for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta property="og:url" content="https://adscendo.pro/ai-implementation">
+<meta property="og:image" content="https://adscendo.pro/assets/og/prospector/globe.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta property="og:image:alt" content="AI implementation, start to finish.">
+<link rel="canonical" href="https://adscendo.pro/ai-implementation">
+<link rel="alternate" hreflang="en" href="https://adscendo.pro/ai-implementation">
+<link rel="alternate" hreflang="pt-BR" href="https://adscendo.pro/pt/implementacao-de-ia">
+<link rel="alternate" hreflang="x-default" href="https://adscendo.pro/ai-implementation">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js");try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;if(localStorage.getItem("offer-spots")==="closed")document.documentElement.classList.add("offer-closed")}catch(e){}</script>
+<script>// Opening a project: its screenshot grows into the case study's own, and shrinks back on the
+// way home (cross-document view transitions; site.css has the timing). build.mjs inlines this file in
+// <head>, because "pagereveal" has to be heard before the new page first paints.
+// Names go only on the project involved, and only for the duration of the transition, since a name
+// must be unique on the page and every card has the same parts.
+(() => {
+  if (!("onpagereveal" in window)) return;
+  const slug = url => { try { return new URL(url, location.href).pathname.match(/\/work\/([^/]+)\/?$/)?.[1]; } catch { return; } };
+  let picked; // the last link clicked, so a project linked twice morphs from the one actually used
+  addEventListener("click", e => { picked = e.target.closest?.("a[href]"); }, true);
+
+  // This page's screenshot and title for project `s`: the story's own head, or the card that opens it.
+  // Arriving home, nothing was clicked here yet, so it is the project's card in "Our work" (on Back the
+  // scroll is restored after this runs, so where things sit on screen can't decide it).
+  const parts = s => {
+    const head = document.querySelector(".post-head");
+    if (head && slug(location.href) === s) return { shot: head.querySelector(".duo .browser") };
+    const boxes = [...document.querySelectorAll(".proj, .made, .browser--link, .next")].filter(b => [...b.querySelectorAll("a[href]")].some(a => slug(a.href) === s));
+    const box = boxes.find(b => b.contains(picked)) || boxes.find(b => b.matches(".proj, .made")) || boxes[0];
+    if (!box) return {};
+    return { shot: box.matches(".browser--link") ? box : box.querySelector(".browser, .made-pic"), name: box.matches(".browser--link") ? null : box.querySelector("h2, h3") };
+  };
+
+  let named = [];
+  const clear = () => { named.forEach(el => el.style.removeProperty("view-transition-name")); named = []; };
+  const mark = (from, to) => {
+    clear();
+    const s = slug(to) || slug(from);
+    if (!s) return;
+    const p = parts(s);
+    for (const k of ["shot", "name"]) if (p[k]) { p[k].style.viewTransitionName = `project-${k}`; named.push(p[k]); }
+  };
+
+  addEventListener("pageswap", e => { if (e.viewTransition && e.activation) mark(location.href, e.activation.entry.url); });
+  addEventListener("pagereveal", e => {
+    if (!e.viewTransition) return;
+    mark(navigation.activation?.from?.url, location.href);
+    // Leaving again before this ends finishes it early: keep the names the way out has set by then.
+    const mine = named;
+    e.viewTransition.finished.finally(() => { if (named === mine) clear(); });
+  });
+})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://adscendo.pro/#org","name":"Adscendo","url":"https://adscendo.pro/","logo":"https://adscendo.pro/apple-touch-icon.png","hasMap":"https://maps.google.com/?cid=2100136628409895635","sameAs":["https://maps.google.com/?cid=2100136628409895635","https://www.instagram.com/adscendo.pro/","https://www.linkedin.com/in/jean-magalhaes/"]},{"@type":"WebSite","@id":"https://adscendo.pro/#website","url":"https://adscendo.pro/","name":"Adscendo","publisher":{"@id":"https://adscendo.pro/#org"}},{"@type":"WebPage","@id":"https://adscendo.pro/ai-implementation","url":"https://adscendo.pro/ai-implementation","name":"AI Implementation for Small Businesses | Adscendo","description":"AI implementation for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.","inLanguage":"en","isPartOf":{"@id":"https://adscendo.pro/#website"},"about":{"@id":"https://adscendo.pro/ai-implementation#service"}},{"@type":"Service","@id":"https://adscendo.pro/ai-implementation#service","name":"AI implementation","serviceType":"AI implementation","url":"https://adscendo.pro/ai-implementation","description":"AI implementation for small businesses, step by step: we map how your team works, find what AI can take over, build it and follow the results. First call free.","provider":{"@id":"https://adscendo.pro/#org"},"audience":{"@type":"BusinessAudience","name":"Small and mid-size businesses"},"areaServed":{"@type":"Country","name":"United States"}},{"@type":"FAQPage","@id":"https://adscendo.pro/ai-implementation#faq","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What can AI do for us?","acceptedAnswer":{"@type":"Answer","text":"Take on whole jobs in your company. It serves customers, sells, handles orders, buys, collects payments, analyzes data and keeps the operation running, day and night. It learns the rules of your business, works in your systems and makes decisions within the limits you set. If the work goes through a computer, AI can almost always help."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"From $3,000 for one task, or $5,000 connected to your ERP or CRM. Optional follow-up starts at $500 a month. WhatsApp and AI usage are separate."}},{"@type":"Question","name":"Does it work for a small business?","acceptedAnswer":{"@type":"Answer","text":"Yes. AI takes on jobs that keep your team busy today, or that nobody has time to do."}},{"@type":"Question","name":"What do you need from us?","acceptedAnswer":{"@type":"Answer","text":"Someone who knows the process, a few real examples and access to your systems."}},{"@type":"Question","name":"Do I need to understand technology?","acceptedAnswer":{"@type":"Answer","text":"No. We handle the technical side."}},{"@type":"Question","name":"What happens to my team?","acceptedAnswer":{"@type":"Answer","text":"AI runs the day to day. Your team decides, approves and handles the exceptions."}},{"@type":"Question","name":"What about our data?","acceptedAnswer":{"@type":"Answer","text":"AI only gets access to what you authorize."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Adscendo","item":"https://adscendo.pro/"},{"@type":"ListItem","position":2,"name":"AI implementation","item":"https://adscendo.pro/ai-implementation"}]}]}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.track=(n,p={})=>{window.gtag&&gtag("event",n,p);va("event",{name:n,data:p})}</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9G2FPBFF2S"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});gtag("consent","default",{analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]});gtag("js",new Date());gtag("config","G-9G2FPBFF2S")</script>
+<link rel="stylesheet" href="/assets/implementation.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="cloud" viewBox="0 0 48 32"><path d="M15 27H37a6.5 6.5 0 0 0 0-13a9.2 9.2 0 0 0-17.6 1.2A6.6 6.6 0 0 0 10 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.3 3.3l1 1M11.7 11.7l1 1M12.7 3.3l-1 1M4.3 11.7l-1 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="moon" viewBox="0 0 16 16"><path d="M13.4 9.7A5.8 5.8 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="out" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="flag-en" viewBox="0 0 30 20"><rect width="30" height="20" fill="#b22234"/><path d="M0 2.3h30M0 5.4h30M0 8.5h30M0 11.6h30M0 14.7h30M0 17.8h30" stroke="#fff" stroke-width="1.54"/><rect width="12" height="10.8" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.8" r=".55"/><circle cx="4.5" cy="1.8" r=".55"/><circle cx="7.4" cy="1.8" r=".55"/><circle cx="10.299999999999999" cy="1.8" r=".55"/><circle cx="1.6" cy="5.3" r=".55"/><circle cx="4.5" cy="5.3" r=".55"/><circle cx="7.4" cy="5.3" r=".55"/><circle cx="10.299999999999999" cy="5.3" r=".55"/><circle cx="1.6" cy="8.8" r=".55"/><circle cx="4.5" cy="8.8" r=".55"/><circle cx="7.4" cy="8.8" r=".55"/><circle cx="10.299999999999999" cy="8.8" r=".55"/></g></symbol>
+  <symbol id="flag-pt" viewBox="0 0 30 20"><rect width="30" height="20" fill="#009b3a"/><path d="M15 2.4 27.2 10 15 17.6 2.8 10z" fill="#fedf00"/><circle cx="15" cy="10" r="4.6" fill="#002776"/><path d="M10.6 9.1c3-.9 6.2-.6 8.8.9" stroke="#fff" stroke-width=".7" fill="none"/></symbol>
+  <symbol id="status" viewBox="0 0 68 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M30 2.2a10.6 10.6 0 0 1 7.6 3.1l1.2-1.2A12.3 12.3 0 0 0 30 .5a12.3 12.3 0 0 0-8.8 3.6l1.2 1.2A10.6 10.6 0 0 1 30 2.2zm0 3.4a7.2 7.2 0 0 1 5.2 2.1l1.2-1.2A8.9 8.9 0 0 0 30 3.9a8.9 8.9 0 0 0-6.4 2.6l1.2 1.2A7.2 7.2 0 0 1 30 5.6zm0 3.4c1 0 1.9.4 2.6 1L30 12.6 27.4 10c.7-.6 1.6-1 2.6-1z"/><rect x="44" y=".75" width="21" height="10.5" rx="3" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="45.75" y="2.5" width="17.5" height="7" rx="1.8"/><path d="M66.3 4.3c.7.3 1.2.9 1.2 1.7s-.5 1.4-1.2 1.7z" fill-opacity=".4"/></g></symbol>
+</svg><a class="btn btn--sm skip" href="#main">Skip to content</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></a>
+    <ul><li><a href="/ai-implementation" aria-current="page">AI implementation</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+    <a class="btn btn--sm" href="#schedule">Schedule a meeting</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Open menu" data-open="Open menu" data-close="Close menu" hidden><i></i><i></i></button>
+  </div>
+</header>
+<div class="sheet" id="nav-sheet" hidden>
+    <nav class="sheet-body wrap" aria-label="Menu">
+      <ul><li><a href="/ai-implementation" aria-current="page">AI implementation</a></li><li><a href="/work">Our work</a></li><li><a href="/ai-studies">AI studies</a></li></ul>
+      <a class="btn sheet-cta" href="#schedule">Schedule a meeting</a>
+    </nav>
+  </div>
+<main id="main">
+  <section class="case-head wrap ask-head">
+    <h1>AI implementation, <br>start to finish.</h1>
+    <p class="lede">We learn how your company works, build the AI and follow the results.</p>
+    <div class="actions-row"><a class="btn" href="#schedule">Schedule a meeting</a></div>
+  </section>
+
+  <section class="band">
+    <div class="wrap diag" data-rise=".diag-text > *, .pmap">
+      <div class="diag-text">
+        <h2 class="h2">It starts with an assessment.</h2>
+        <p class="lede">Before we build anything, we learn how the work gets done.</p>
+        <ol class="diag-list">
+          <li><h3>We listen to who does it</h3><p>The person who types in the order, answers the customer, closes the report.</p></li>
+          <li><h3>We watch it happen</h3><p>We follow real cases from start to finish.</p></li>
+          <li><h3>We count the time</h3><p>How often the task repeats, and how many minutes it takes.</p></li>
+          <li><h3>We choose where to start</h3><p>The task that takes the most hours goes first. If AI isn't worth it, we tell you.</p></li>
+        </ol>
+      </div>
+      <div class="pmap" data-map>
+        <table>
+          <caption>An order by email</caption>
+          <thead><tr><th scope="col"><span class="sr">Step</span></th><th scope="col">Today</th><th scope="col">With AI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Read the email</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+            <tr><th scope="row">Find each product code</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+            <tr><th scope="row">Check stock and price</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+            <tr><th scope="row">Prepare the quote</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+            <tr><th scope="row">Approve</th><td><span class="who">Team</span></td><td><span class="who">Team</span></td></tr>
+            <tr><th scope="row">Enter it in the ERP</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+            <tr><th scope="row">Reply to the customer</th><td><span class="who">Team</span></td><td><span class="who who--ai">AI</span></td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Steps for the team</th><td>7</td><td>1</td></tr></tfoot>
+        </table>
+        <p class="pmap-get"><b>You get this map of your own process:</b> what AI takes over, what stays with your team and what isn't worth changing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--gray">
+    <div class="wrap" data-rise=".h2, .after li">
+      <h2 class="h2">Then we build the AI.</h2>
+      <ol class="after">
+        <li><h3>Proposal</h3><p>We define what the AI will do and the goal it has to meet.</p><p class="gets"><span>You get</span> Price, timeline and goal in writing.</p></li>
+        <li><h3>Build</h3><p>We connect the AI to the systems you already use and test it on orders and messages you already received.</p><p class="gets"><span>You get</span> An AI tested on your own cases.</p></li>
+        <li><h3>Launch</h3><p>At first, your team approves everything the AI does. Later, only the exceptions.</p><p class="gets"><span>You get</span> A trained team, with examples from your day to day.</p></li>
+        <li><h3>Follow-up</h3><p>We put the result next to the goal and fix what falls short.</p><p class="gets"><span>You get</span> Before and after, in numbers.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band faq">
+    <div class="wrap" data-rise=".h2, .faq-list details">
+      <h2 class="h2">Questions.</h2>
+      <div class="faq-list">
+        <details name="faq" open><summary><h3>What can AI do for us?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Take on whole jobs in your company. It <a href="/ai-agents">serves customers, sells</a>, <a href="/ai-agent-for-orders">handles orders</a>, buys, collects payments, analyzes data and <a href="/ai-automation">keeps the operation running</a>, day and night. It learns the rules of your business, works in your systems and makes decisions within the limits you set. If the work goes through a computer, AI can almost always help.</p></details>
+        <details name="faq"><summary><h3>How much does it cost?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>From $3,000 for one task, or $5,000 connected to your ERP or CRM. Optional follow-up starts at $500 a month. WhatsApp and AI usage are separate.</p></details>
+        <details name="faq"><summary><h3>Does it work for a small business?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Yes. AI takes on jobs that keep your team busy today, or that nobody has time to do.</p></details>
+        <details name="faq"><summary><h3>What do you need from us?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Someone who knows the process, a few real examples and access to your systems.</p></details>
+        <details name="faq"><summary><h3>Do I need to understand technology?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>No. We handle the technical side.</p></details>
+        <details name="faq"><summary><h3>What happens to my team?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>AI runs the day to day. Your team decides, approves and handles the exceptions.</p></details>
+        <details name="faq"><summary><h3>What about our data?</h3><svg aria-hidden="true"><use href="#plus"/></svg></summary><p>AI only gets access to what you authorize.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact-light" id="schedule">
+    <div class="wrap talk">
+      <div class="talk-text">
+        <h2 class="h2">Schedule a meeting.</h2>
+        <p class="lede">15 minutes by video, free of charge.</p>
+        <div class="channels">
+          <a id="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp<span>+55 51 99327-1160</span></a>
+          <a href="mailto:jean@adscendo.pro">Email<span>jean@adscendo.pro</span></a>
+        </div>
+        <div class="lead"><img src="/assets/jean.webp" alt="Jean Menezes" width="840" height="1050" loading="lazy"><p><b>Jean Menezes, founder of Adscendo.</b> Has worked on projects for McDonald's, AT&amp;T, Petronas, PagBank and Multilaser, and created Sidemed, a health app used in 17 countries.</p></div>
+      </div>
+      <form class="book is-loading" data-book novalidate>
+        <div class="book-when">
+          <label>Day<select name="day" disabled></select></label>
+          <label>Time<select name="start" disabled></select></label>
+        </div>
+        <label>Your name<input name="name" type="text" autocomplete="name" autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="60" enterkeyhint="next" required></label>
+        <label>Your email<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" enterkeyhint="done" required></label>
+        <p class="book-status" role="status"></p>
+        <button class="btn" type="submit">Confirm meeting</button>
+        <script type="application/json">{"locale":"en-US","day":"Day","time":"Time","name":"Your name","email":"Your email","confirm":"Confirm meeting","confirmAt":"Confirm {when}","ask":"Request a meeting","askAt":"Request {when}","send":"Send","sending":"One moment…","badTime":"Pick a time.","badName":"Enter your name.","badEmail":"Check your email.","taken":"Someone just took that time. Pick another one.","noTimes":"Leave your name and email. We'll reply with times within 6 hours.","booked":"Meeting booked.","bookedText":"{when}. The invite with the Google Meet link is on its way to {email}.","exists":"You already have a meeting with us.","sent":"Got it.","sentText":"We'll write to {email} within 6 hours to set the time.","askedText":"{when}. We'll confirm by email at {email} within 6 hours.","failed":"That didn't go through. Message us on WhatsApp.","title":"Adscendo + {name}","subject":"Meeting booked: {name}","subjectOpen":"Wants a meeting: {name}","labels":{"name":"Name","email":"Email","meeting":"Meeting","wanted":"Time wanted (not booked)","source":"Source","siteSource":"Website pages"}}</script>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/assets/implementation.js" defer></script>
+<script src="/assets/book.js" defer></script>
+<a class="btn float-cta" href="#schedule" hidden>Schedule a meeting</a>
+<footer class="outro">
+  <div class="outro-pin">
+    <p class="outro-sign" role="img" aria-label="Adscendo"><svg aria-hidden="true"><use href="#cloud"/></svg><span>Adscendo.</span></p>
+    <div class="outro-meta wrap">
+      <div class="outro-top">
+      <div class="outro-main">
+      <p class="outro-line">An AI implementation agency.</p>
+      <nav class="outro-links">
+        <a class="btn btn--sm" href="#schedule">Schedule a meeting</a>
+        <a class="btn btn--sm btn--ghost" href="mailto:jean@adscendo.pro">Email</a>
+        
+        <a class="btn btn--sm btn--ghost" href="https://www.instagram.com/adscendo.pro/" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--sm btn--ghost" href="https://www.linkedin.com/in/jean-magalhaes/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn--sm btn--ghost" href="https://maps.google.com/?cid=2100136628409895635" target="_blank" rel="noopener">Google</a>
+      </nav>
+      </div>
+      <a class="outro-partner" href="/partners"><span>Partner program</span><b>Refer clients, earn 15%<svg aria-hidden="true"><use href="#arrow"/></svg></b></a>
+      </div>
+      <div class="outro-row">
+        <span>&copy; 2026 Adscendo</span>
+        <a href="/websites">Websites and apps</a>
+        <a href="/privacy">Privacy</a>
+        <a class="lang" href="/pt/implementacao-de-ia" hreflang="pt" lang="pt" title="Mudar para português">Português</a>
+        <button class="theme" type="button" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#moon"/></svg><svg aria-hidden="true"><use href="#sun"/></svg>Dark mode</button>
+        <a class="to-top" href="#top">Back to top<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

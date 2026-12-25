@@ -116,12 +116,31 @@
       <p>Prospector does that work. It was the first thing Adscendo built.</p>
       <h2>What AI took over</h2>
       <table class="versus"><thead><tr><th scope="col">Step</th><th scope="col">By hand</th><th scope="col">With Prospector</th></tr></thead><tbody><tr><th scope="row">Find companies</th><td data-h="By hand">Google Maps, one by one</td><td data-h="With Prospector">Pick a city and a type of business, and they appear on the map</td></tr><tr><th scope="row">Study each one</th><td data-h="By hand">Open every website</td><td data-h="With Prospector">The AI visits the site and notes what could be better</td></tr><tr><th scope="row">Write</th><td data-h="By hand">The same text for everyone</td><td data-h="With Prospector">A personal email, in each company's language</td></tr><tr><th scope="row">Follow up</th><td data-h="By hand">A spreadsheet and memory</td><td data-h="With Prospector">Every contact in one place, and the AI follows up</td></tr></tbody></table>
+      <figure class="chart">
+        <figcaption><b>From 25 hours to just over 3</b><span>Work to write to 100 companies</span></figcaption>
+        <div class="c-draw c-draw--bars" aria-hidden="true"><div class="c-row"><span>By hand</span><div><i style="width:76%"></i><b>25 h</b></div></div><div class="c-row on"><span>With Prospector</span><div><i style="width:10.1%"></i><b>3 h 20</b></div></div></div>
+        <p class="sr">By hand: 25 h; With Prospector: 3 h 20.</p>
+        <p class="c-src"><b>Simulation.</b> Assumes 2 min to find each company, 5 to study its website and 8 to write. With Prospector, 2 min to review each email.</p>
+      </figure>
       <h2>It starts on the map</h2>
       <p>Pick a city, a type of business and a distance. The companies appear with rating, website and phone.</p>
       <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/map.webp" width="1600" height="1000" alt="Looking for dentists within 10 km of downtown Austin." loading="lazy" decoding="async"></div><figcaption>Looking for dentists within 10 km of downtown Austin.</figcaption></figure>
       <h2>The email writes itself</h2>
       <p>The AI writes a short email about what it found on that company's site. You review each one before it goes out, or turn on autopilot and it sends them within the limits you set.</p>
       <figure class="shot"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/email.webp" width="1600" height="1000" alt="A first email, ready for review." loading="lazy" decoding="async"></div><figcaption>A first email, ready for review.</figcaption></figure>
+      <h2>It learns from every reply</h2>
+      <p>Prospector has four ways of writing. At first it tries them all. With each reply that comes in, it uses what works more often, and never stops testing the others.</p>
+      <figure class="chart">
+        <figcaption><b>Same emails, 55% more replies</b><span>Replies received from 1,000 emails</span></figcaption>
+        <div class="c-draw c-draw--curve" aria-hidden="true"><div class="c-area c-area--curve"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="" d="M0 100L10 93.5L20 87.1L30 80.6L40 74.2L50 67.7L60 61.3L70 54.8L80 48.4L90 41.9L100 35.5"/><path class="on" d="M0 100L10 92.4L20 83.4L30 73.9L40 64.1L50 54L60 43.5L70 32.6L80 21.9L90 11L100 0"/></svg><p class="c-end on" style="top:0%"><b>105</b> learning</p><p class="c-end" style="top:35.5%"><b>68</b> not learning</p></div><div class="c-x c-x--curve"><span>0</span><span>1,000 emails</span></div></div>
+        <p class="sr">learning: 105; not learning: 68.</p>
+        <p class="c-src"><b>Simulation.</b> We ran Prospector's own code 800 times, assuming one way of writing gets 12% replies and the other three get 5%.</p>
+      </figure>
+      <h2>The best chances come first</h2>
+      <p>Before writing, it works out how likely each company is to reply, from its type of business, its reviews and the contact it found. The math starts from an estimate and corrects itself with real results.</p>
+      <h2>The limits are part of the design</h2>
+      <p>An AI that sends emails on its own has to know when to stop.</p>
+      <ul><li><b>At most 3 contacts</b> with each company.</li><li><b>Anyone who opts out</b> gets nothing more.</li><li><b>Only emails the company published</b>. It never guesses an address.</li><li><b>It starts at 10 emails a day</b> and grows slowly. If too many bounce, it cuts the limit in half.</li></ul>
       <h2>You join when it matters</h2>
       <p>The search, the writing and the follow-up stay with the AI. You come in when someone wants to talk.</p>
       <figure class="shot"><div class="pair pair--bp"><div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>prospector.adscendo.pro</span></div><img src="/assets/work/prospector/crm.webp" width="1600" height="1000" alt="Every contact, on a computer and a phone." loading="lazy" decoding="async"></div><div class="phone"><div class="frame"><div class="screen"><div class="status" style="background:#fff" aria-hidden="true"><span>9:41</span><i class="island"></i><svg><use href="#status"/></svg></div><img src="/assets/work/prospector/crm-m.webp" width="780" height="1688" alt="Every contact, on a computer and a phone." loading="lazy" decoding="async"></div></div></div></div><figcaption>Every contact, on a computer and a phone.</figcaption></figure>

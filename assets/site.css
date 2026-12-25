@@ -792,7 +792,7 @@ html.js .rise.in { opacity: 1; transform: none; }
 .findings a { display: grid; align-content: start; gap: 4px; height: 100%; padding: 20px; border-radius: 16px; background: var(--band); color: var(--ink); text-decoration: none; line-height: 1.3; } .findings a:hover { background: var(--pressed); }
 .findings b { font-size: var(--t-block); font-weight: 600; line-height: 1; letter-spacing: -0.05em; margin-bottom: 8px; } .findings span { font-size: var(--t-body); letter-spacing: -0.02em; } .findings small { font-size: var(--t-small); color: var(--graphite); }
 @media (max-width: 720px) { .findings { grid-template-columns: repeat(2, minmax(0, 1fr)); } .findings a { padding: 16px; } }
-.post-cover { display: block; width: 100%; max-width: 840px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; margin: clamp(36px, 5vw, 56px) auto clamp(40px, 6vw, 72px); border-radius: 20px; }
+.post-cover { filter: grayscale(1); display: block; width: 100%; max-width: 840px; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 70%; margin: clamp(36px, 5vw, 56px) auto clamp(40px, 6vw, 72px); border-radius: 20px; }
 .post-text { font-size: var(--t-body); line-height: 1.55; letter-spacing: -0.016em; }
 .post-text h2 { margin: 2em 0 .7em; font-size: var(--t-block); line-height: 1.1; letter-spacing: -0.04em; text-wrap: balance; }
 .post-text p + p, .post-text ul + p { margin-top: 1.1em; }

@@ -1352,17 +1352,21 @@ export const partnerPage = {
 // screen that lets the contact chat book calls on Jean's calendar). Keep it true to what the site does.
 export const privacy = {
   en: {
-    slug: "privacy", title: "Privacy policy", updated: "Last updated December 23, 2026",
+    slug: "privacy", title: "Privacy policy", updated: "Last updated December 29, 2026",
     lede: "What this site collects, why, and what you can ask us to do with it.",
     sections: [
       { h: "Who we are", p: ["Adscendo is the AI implementation agency of Jean Menezes, based in Brazil. For anything about your data, write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "What we collect", p: [
-        "Only what you type when you book a meeting: your name and your email. Nothing leaves the page until you confirm.",
-        "We also keep the time you picked.",
+        "When you book a meeting on the site: your name, your email and the time you picked. Nothing leaves the page until you confirm.",
         "To learn which pages people read and how they found us, we count visits with <b>Google Analytics</b> and <b>Vercel Web Analytics</b>: pages viewed, how you arrived (a search, a link, a post), your approximate country and city, and your kind of device. We also count when someone starts booking, books a meeting or taps WhatsApp or email, never what was typed. Apart from the ad landing pages described below, we use no advertising cookies.",
       ] },
+      { h: "Our ad forms", p: [
+        "Some of our ads on Facebook and Instagram open a form inside the app. It asks for your name and WhatsApp number. Email is optional.",
+        "We use these details only to talk to you, on WhatsApp or by email, about AI implementation in your company. We don't sell them or add you to a mailing list.",
+        "The form belongs to Meta, which receives and stores your answers to pass them to us, and also uses them under its own <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a>. We only message people who filled it in. To stop hearing from us or have your data deleted, reply \"stop\" in the chat or write to <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>.",
+      ] },
       { h: "How we use it", p: [
-        "To reply to you about your project, and to hold the call you booked. We don't sell your data, share what you write with advertisers, or add you to a mailing list.",
+        "To reply to you about your project, to hold the call you booked, and to talk to you when you fill in the form in one of our ads. We don't sell your data, share what you write with advertisers, or add you to a mailing list.",
       ] },
       { h: "Who handles it for us", p: [
         "<b>Resend</b> delivers your name, email and chosen time to our inbox. <b>Google Calendar</b> holds the call you book: the event goes on Jean's calendar with you as a guest, and Google emails you the invite with a Google Meet link. <b>Vercel</b> hosts the site and keeps short-lived technical logs. If you message us on WhatsApp, that conversation follows WhatsApp's own terms.",
@@ -1386,17 +1390,21 @@ export const privacy = {
     ],
   },
   pt: {
-    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 23 de dezembro de 2026",
+    slug: "privacidade", title: "Política de privacidade", updated: "Atualizada em 29 de dezembro de 2026",
     lede: "O que este site coleta, por quê, e o que você pode pedir que a gente faça com isso.",
     sections: [
       { h: "Quem somos", p: ["A Adscendo é a agência de implementação de IA de Jean Menezes, no Brasil. Para qualquer assunto sobre os seus dados, escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>."] },
       { h: "O que coletamos", p: [
-        "Só o que você digita ao agendar uma reunião: seu nome e seu email. Nada sai da página até você confirmar.",
-        "Guardamos também o horário escolhido.",
+        "Ao agendar uma reunião no site: seu nome, seu email e o horário escolhido. Nada sai da página até você confirmar.",
         "Para saber quais páginas as pessoas leem e como nos encontraram, contamos as visitas com o <b>Google Analytics</b> e o <b>Vercel Web Analytics</b>: páginas vistas, como você chegou (uma busca, um link, um post), país e cidade aproximados e o tipo de aparelho. Também contamos quando alguém começa a agendar, marca uma reunião ou toca no WhatsApp ou no email, nunca o que foi digitado. Fora das páginas de anúncio descritas abaixo, não usamos cookies de publicidade.",
       ] },
+      { h: "Formulário dos nossos anúncios", p: [
+        "Alguns dos nossos anúncios no Facebook e no Instagram abrem um formulário dentro do próprio aplicativo. Nele pedimos seu nome e seu WhatsApp. O email é opcional.",
+        "Usamos esses dados só para falar com você, por WhatsApp ou email, sobre implementação de IA na sua empresa. Não vendemos e não colocamos você em lista de email.",
+        "O formulário é da Meta, que recebe e guarda as respostas para nos entregar, e também as usa conforme a <a href=\"https://www.facebook.com/privacy/policy/\" target=\"_blank\" rel=\"noopener\">Política de Privacidade</a> dela. Só enviamos mensagem para quem preencheu. Para parar de receber ou apagar seus dados, responda \"parar\" na conversa ou escreva para <a href=\"mailto:jean@adscendo.pro\">jean@adscendo.pro</a>.",
+      ] },
       { h: "Como usamos", p: [
-        "Para responder sobre o seu projeto e para fazer a chamada que você marcou. Não vendemos seus dados, não compartilhamos o que você escreve com anunciantes e não colocamos você em lista de email.",
+        "Para responder sobre o seu projeto, fazer a chamada que você marcou e falar com você quando preencher o formulário de um anúncio. Não vendemos seus dados, não compartilhamos o que você escreve com anunciantes e não colocamos você em lista de email.",
       ] },
       { h: "Quem cuida disso com a gente", p: [
         "A <b>Resend</b> entrega seu nome, email e horário escolhido no nosso email. O <b>Google Agenda</b> guarda a chamada que você marca: o evento vai para a agenda do Jean com você como convidado, e o Google te manda o convite com o link do Google Meet. A <b>Vercel</b> hospeda o site e guarda registros técnicos por pouco tempo. Se você falar com a gente no WhatsApp, essa conversa segue os termos do próprio WhatsApp.",
